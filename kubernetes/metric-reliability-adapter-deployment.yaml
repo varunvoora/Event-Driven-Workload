@@ -1,0 +1,128 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: metric-reliability-adapter
+  namespace: event-driven-workload
+  labels:
+    app: metric-reliability-adapter
+    app.kubernetes.io/part-of: event-driven-workload
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: metric-reliability-adapter
+  template:
+    metadata:
+      labels:
+        app: metric-reliability-adapter
+    spec:
+      containers:
+        - name: metric-reliability-adapter
+          image: event-driven-workload/metric-reliability-adapter:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+              name: http
+          env:
+            - name: SERVER_PORT
+              value: "8080"
+            - name: METRIC_SOURCE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: event-driven-workload-config
+                  key: METRIC_SOURCE_URL
+            - name: METRIC_SOURCE_HEALTH_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: event-driven-workload-config
+                  key: METRIC_SOURCE_HEALTH_URL
+            - name: POLL_INTERVAL_MS
+              valueFrom:
+                configMapKeyRef:
+                  name: event-driven-workload-config
+                  key: POLL_INTERVAL_MS
+            - name: REQUEST_TIMEOUT_MS
+              valueFrom:
+                configMapKeyRef:
+                  name: event-driven-workload-config
+                  key: REQUEST_TIMEOUT_MS
+            - name: SCHEDULING_ENABLED
+              valueFrom:
+                configMapKeyRef:
+                  name: event-driven-workload-config
+                  key: SCHEDULING_ENABLED
+            - name: PROPAGATE_OUTAGE_AS_HTTP503
+              valueFrom:
+                configMapKeyRef:
+                  name: event-driven-workload-config
+                  key: PROPAGATE_OUTAGE_AS_HTTP503
+            - name: MIN_REPLICAS
+              valueFrom:
+                configMapKeyRef:
+                  name: event-driven-workload-config
+                  key: MIN_REPLICAS
+            - name: MAX_REPLICAS
+              valueFrom:
+                configMapKeyRef:
+                  name: event-driven-workload-config
+                  key: MAX_REPLICAS
+            - name: TARGET_QUEUE_PER_REPLICA
+              valueFrom:
+                configMapKeyRef:
+                  name: event-driven-workload-config
+                  key: TARGET_QUEUE_PER_REPLICA
+            - name: FAILURE_THRESHOLD
+              valueFrom:
+                configMapKeyRef:
+                  name: event-driven-workload-config
+                  key: FAILURE_THRESHOLD
+            - name: STALE_AGE_THRESHOLD_MILLIS
+              valueFrom:
+                configMapKeyRef:
+                  name: event-driven-workload-config
+                  key: STALE_AGE_THRESHOLD_MILLIS
+            - name: FALSE_ZERO_DROP_THRESHOLD
+              valueFrom:
+                configMapKeyRef:
+                  name: event-driven-workload-config
+                  key: FALSE_ZERO_DROP_THRESHOLD
+            - name: FALSE_ZERO_CONFIRMATION_POLLS
+              valueFrom:
+                configMapKeyRef:
+                  name: event-driven-workload-config
+                  key: FALSE_ZERO_CONFIRMATION_POLLS
+            - name: RECOVERY_SUCCESS_THRESHOLD
+              valueFrom:
+                configMapKeyRef:
+                  name: event-driven-workload-config
+                  key: RECOVERY_SUCCESS_THRESHOLD
+            - name: SAFE_FLOOR_QUEUE_DEPTH
+              valueFrom:
+                configMapKeyRef:
+                  name: event-driven-workload-config
+                  key: SAFE_FLOOR_QUEUE_DEPTH
+          startupProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            periodSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+            periodSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            periodSeconds: 15
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 192Mi
+            limits:
+              cpu: 1000m
+              memory: 512Mi

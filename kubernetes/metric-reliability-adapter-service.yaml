@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: metric-reliability-adapter
+  namespace: event-driven-workload
+  labels:
+    app: metric-reliability-adapter
+    app.kubernetes.io/part-of: event-driven-workload
+spec:
+  type: ClusterIP
+  selector:
+    app: metric-reliability-adapter
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080

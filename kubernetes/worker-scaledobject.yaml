@@ -1,0 +1,40 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: worker-scaledobject
+  namespace: event-driven-workload
+  labels:
+    app: worker-service
+    app.kubernetes.io/part-of: event-driven-workload
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: worker-deployment
+  pollingInterval: 5
+  cooldownPeriod: 30
+  minReplicaCount: 1
+  maxReplicaCount: 10
+  fallback:
+    failureThreshold: 3
+    replicas: 2
+    behavior: currentReplicasIfHigher
+  advanced:
+    restoreToOriginalReplicaCount: false
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleDown:
+          stabilizationWindowSeconds: 15
+          policies:
+            - type: Pods
+              value: 1
+              periodSeconds: 10
+  triggers:
+    - type: metrics-api
+      metadata:
+        url: "http://metric-reliability-adapter.event-driven-workload.svc.cluster.local:8080/api/v1/keda/queue-depth"
+        format: "json"
+        valueLocation: "effectiveQueueDepth"
+        targetValue: "10"
+        activationTargetValue: "0"
+        timeout: "2s"

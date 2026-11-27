@@ -1,0 +1,114 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker-deployment
+  namespace: event-driven-workload
+  labels:
+    app: worker-service
+    app.kubernetes.io/part-of: event-driven-workload
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: worker-service
+  template:
+    metadata:
+      labels:
+        app: worker-service
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: worker-service
+          image: event-driven-workload/worker-service:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+              name: http
+          env:
+            - name: SERVER_PORT
+              value: "8080"
+            - name: REDIS_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: event-driven-workload-config
+                  key: REDIS_HOST
+            - name: REDIS_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: event-driven-workload-config
+                  key: REDIS_PORT
+            - name: REDIS_QUEUE_KEY
+              valueFrom:
+                configMapKeyRef:
+                  name: event-driven-workload-config
+                  key: REDIS_QUEUE_KEY
+            - name: REDIS_DLQ_KEY
+              valueFrom:
+                configMapKeyRef:
+                  name: event-driven-workload-config
+                  key: REDIS_DLQ_KEY
+            - name: PROCESSED_KEY_PREFIX
+              valueFrom:
+                configMapKeyRef:
+                  name: event-driven-workload-config
+                  key: PROCESSED_KEY_PREFIX
+            - name: IDEMPOTENCY_TTL_SECONDS
+              valueFrom:
+                configMapKeyRef:
+                  name: event-driven-workload-config
+                  key: IDEMPOTENCY_TTL_SECONDS
+            - name: PROCESSING_DELAY_MS
+              valueFrom:
+                configMapKeyRef:
+                  name: event-driven-workload-config
+                  key: PROCESSING_DELAY_MS
+            - name: JOB_TIMEOUT_MS
+              valueFrom:
+                configMapKeyRef:
+                  name: event-driven-workload-config
+                  key: JOB_TIMEOUT_MS
+            - name: MAX_RETRIES
+              valueFrom:
+                configMapKeyRef:
+                  name: event-driven-workload-config
+                  key: MAX_RETRIES
+            - name: WORKER_CONCURRENCY
+              valueFrom:
+                configMapKeyRef:
+                  name: event-driven-workload-config
+                  key: WORKER_CONCURRENCY
+            - name: POLL_TIMEOUT_SECONDS
+              valueFrom:
+                configMapKeyRef:
+                  name: event-driven-workload-config
+                  key: POLL_TIMEOUT_SECONDS
+            - name: WORKER_AUTO_START
+              valueFrom:
+                configMapKeyRef:
+                  name: event-driven-workload-config
+                  key: WORKER_AUTO_START
+          startupProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            periodSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+            periodSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            periodSeconds: 15
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 192Mi
+            limits:
+              cpu: 1000m
+              memory: 512Mi

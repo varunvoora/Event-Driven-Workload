@@ -1,0 +1,36 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: event-driven-workload-config
+  namespace: event-driven-workload
+  labels:
+    app.kubernetes.io/part-of: event-driven-workload
+data:
+  REDIS_HOST: "redis"
+  REDIS_PORT: "6379"
+  REDIS_QUEUE_KEY: "jobs"
+  REDIS_DLQ_KEY: "jobs:dlq"
+  PROCESSED_KEY_PREFIX: "jobs:processed:"
+  IDEMPOTENCY_TTL_SECONDS: "3600"
+  PROCESSING_DELAY_MS: "800"
+  JOB_TIMEOUT_MS: "5000"
+  MAX_RETRIES: "3"
+  WORKER_CONCURRENCY: "2"
+  POLL_TIMEOUT_SECONDS: "2"
+  WORKER_AUTO_START: "true"
+  MAX_BATCH_SIZE: "1000"
+  METRIC_SOURCE_URL: "http://metric-source.event-driven-workload.svc.cluster.local:8080/metrics/queue-depth"
+  METRIC_SOURCE_HEALTH_URL: "http://metric-source.event-driven-workload.svc.cluster.local:8080/health"
+  POLL_INTERVAL_MS: "2000"
+  REQUEST_TIMEOUT_MS: "1500"
+  SCHEDULING_ENABLED: "true"
+  PROPAGATE_OUTAGE_AS_HTTP503: "true"
+  MIN_REPLICAS: "1"
+  MAX_REPLICAS: "10"
+  TARGET_QUEUE_PER_REPLICA: "10"
+  FAILURE_THRESHOLD: "2"
+  STALE_AGE_THRESHOLD_MILLIS: "10000"
+  FALSE_ZERO_DROP_THRESHOLD: "5"
+  FALSE_ZERO_CONFIRMATION_POLLS: "15"
+  RECOVERY_SUCCESS_THRESHOLD: "2"
+  SAFE_FLOOR_QUEUE_DEPTH: "10"

@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: workload-producer
+  namespace: event-driven-workload
+  labels:
+    app: workload-producer
+    app.kubernetes.io/part-of: event-driven-workload
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: workload-producer
+  template:
+    metadata:
+      labels:
+        app: workload-producer
+    spec:
+      containers:
+        - name: workload-producer
+          image: event-driven-workload/workload-producer:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+              name: http
+          env:
+            - name: SERVER_PORT
+              value: "8080"
+            - name: REDIS_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: event-driven-workload-config
+                  key: REDIS_HOST
+            - name: REDIS_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: event-driven-workload-config
+                  key: REDIS_PORT
+            - name: REDIS_QUEUE_KEY
+              valueFrom:
+                configMapKeyRef:
+                  name: event-driven-workload-config
+                  key: REDIS_QUEUE_KEY
+            - name: MAX_BATCH_SIZE
+              valueFrom:
+                configMapKeyRef:
+                  name: event-driven-workload-config
+                  key: MAX_BATCH_SIZE
+          startupProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            periodSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+            periodSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            periodSeconds: 15
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 192Mi
+            limits:
+              cpu: 1000m
+              memory: 512Mi
