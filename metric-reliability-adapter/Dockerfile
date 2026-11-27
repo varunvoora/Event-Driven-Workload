@@ -16,6 +16,7 @@ FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
 COPY --from=builder /workspace/metric-reliability-adapter/target/*.jar app.jar
+COPY reports /app/reports
 RUN chown -R appuser:appgroup /app
 USER appuser
 EXPOSE 8080

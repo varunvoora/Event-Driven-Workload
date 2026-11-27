@@ -19,7 +19,7 @@
   "faultInjection" : {
     "faultType" : "CONCURRENT_DUPLICATE_AND_TIMEOUT_RETRY",
     "target" : "worker-execution-pipeline",
-    "injectedAt" : "2026-11-27T07:46:13.770108300Z",
+    "injectedAt" : "2026-11-27T09:17:43.341571400Z",
     "parameters" : {
       "threads" : 8,
       "deliveriesPerJob" : 3
@@ -62,15 +62,15 @@
   },
   "passed" : true,
   "failureReason" : null,
-  "startedAt" : "2026-11-27T07:46:13.770108300Z",
-  "finishedAt" : "2026-11-27T07:46:13.860504200Z",
+  "startedAt" : "2026-11-27T09:17:43.341571400Z",
+  "finishedAt" : "2026-11-27T09:17:43.404192900Z",
   "durationMs" : 250,
   "measurements" : [ {
-    "totalConcurrentDeliveries" : 36,
-    "uniqueCompleted" : 12,
     "duplicateExecutions" : 0,
     "retriesHandled" : 2,
-    "duplicatesBlocked" : 24
+    "duplicatesBlocked" : 24,
+    "totalConcurrentDeliveries" : 36,
+    "uniqueCompleted" : 12
   } ],
   "logs" : [ "Concurrent deliveries=36 uniqueCompleted=12 duplicatesBlocked=24 duplicateExecutions=0" ]
 }

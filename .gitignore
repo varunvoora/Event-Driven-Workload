@@ -26,6 +26,8 @@ Thumbs.db
 # Secrets & Credentials
 .env
 .env.*
+!.env.development
+!.env.production
 *.pem
 *.key
 *.pfx
@@ -33,3 +35,7 @@ Thumbs.db
 credentials.json
 *secret*.json
 *secret*.yaml
+
+# Frontend / Dashboard
+dashboard/node_modules/
+dashboard/dist/

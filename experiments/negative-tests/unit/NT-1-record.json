@@ -12,9 +12,9 @@
     "maxReplicas" : 5
   },
   "preconditions" : {
-    "initialMode" : "NORMAL",
     "initialQueueDepth" : 25,
-    "initialRecommendedReplicas" : 3
+    "initialRecommendedReplicas" : 3,
+    "initialMode" : "NORMAL"
   },
   "faultInjection" : {
     "faultType" : "FALSE_ZERO_TELEMETRY",
@@ -62,8 +62,8 @@
   },
   "passed" : true,
   "failureReason" : null,
-  "startedAt" : "2026-11-27T07:46:12.421346500Z",
-  "finishedAt" : "2026-11-27T07:46:12.643838400Z",
+  "startedAt" : "2026-11-27T09:17:42.345321200Z",
+  "finishedAt" : "2026-11-27T09:17:42.527274100Z",
   "durationMs" : 12000,
   "measurements" : [ {
     "state" : "DEGRADED_STALE",

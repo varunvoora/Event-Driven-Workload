@@ -12,9 +12,9 @@
     "maxReplicas" : 5
   },
   "preconditions" : {
-    "mode" : "NORMAL",
     "initialQueueDepth" : 20,
-    "replicas" : 2
+    "replicas" : 2,
+    "mode" : "NORMAL"
   },
   "faultInjection" : {
     "faultType" : "HTTP_503_UNAVAILABLE",
@@ -61,27 +61,27 @@
   },
   "passed" : true,
   "failureReason" : null,
-  "startedAt" : "2026-11-27T07:46:13.675023700Z",
-  "finishedAt" : "2026-11-27T07:46:13.708539100Z",
+  "startedAt" : "2026-11-27T09:17:43.252569100Z",
+  "finishedAt" : "2026-11-27T09:17:43.289582500Z",
   "durationMs" : 6000,
   "measurements" : [ {
-    "safeToExposeMetric" : true,
     "state" : "DEGRADED_STALE",
     "effectiveDepth" : 20,
     "poll" : 1,
-    "recommendedReplicas" : 2
+    "recommendedReplicas" : 2,
+    "safeToExposeMetric" : true
   }, {
-    "safeToExposeMetric" : false,
     "state" : "SAFE_DEGRADED",
     "effectiveDepth" : 20,
     "poll" : 2,
-    "recommendedReplicas" : 2
+    "recommendedReplicas" : 2,
+    "safeToExposeMetric" : false
   }, {
-    "safeToExposeMetric" : false,
     "state" : "SAFE_DEGRADED",
     "effectiveDepth" : 20,
     "poll" : 3,
-    "recommendedReplicas" : 2
+    "recommendedReplicas" : 2,
+    "safeToExposeMetric" : false
   } ],
   "logs" : [ "f1=DEGRADED_STALE effective=20 recommended=2", "f2=SAFE_DEGRADED effective=20 recommended=2 safeExpose=false" ]
 }

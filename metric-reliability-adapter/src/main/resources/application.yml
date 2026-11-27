@@ -25,6 +25,19 @@ reliability:
     safe-floor-queue-depth: ${SAFE_FLOOR_QUEUE_DEPTH:10}
     max-audit-entries: ${MAX_AUDIT_ENTRIES:100}
 
+dashboard:
+  producer-base-url: ${PRODUCER_BASE_URL:http://localhost:18081}
+  worker-base-url: ${WORKER_BASE_URL:http://localhost:18084}
+  metric-source-base-url: ${METRIC_SOURCE_BASE_URL:http://localhost:18082}
+  reports-dir: ${DASHBOARD_REPORTS_DIR:reports}
+  kubernetes-api-url: ${KUBERNETES_API_URL:https://kubernetes.default.svc}
+  kubernetes-proxy-url: ${DASHBOARD_K8S_PROXY_URL:}
+  kubernetes-namespace: ${KUBERNETES_NAMESPACE:event-driven-workload}
+  scaled-object-name: ${SCALED_OBJECT_NAME:worker-scaledobject}
+  hpa-name: ${HPA_NAME:keda-hpa-worker-scaledobject}
+  worker-deployment-name: ${WORKER_DEPLOYMENT_NAME:worker-deployment}
+  request-timeout-ms: ${DASHBOARD_REQUEST_TIMEOUT_MS:1500}
+
 logging:
   pattern:
     console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSX} level=%-5level service=${spring.application.name} thread=%thread logger=%logger{36} mdc=%X %msg%n"

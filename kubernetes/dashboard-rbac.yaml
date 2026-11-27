@@ -1,0 +1,47 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: dashboard-reader
+  namespace: event-driven-workload
+  labels:
+    app: metric-reliability-adapter
+    app.kubernetes.io/part-of: event-driven-workload
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: dashboard-reader-role
+  namespace: event-driven-workload
+  labels:
+    app: metric-reliability-adapter
+    app.kubernetes.io/part-of: event-driven-workload
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "services"]
+    verbs: ["get", "list"]
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["get", "list"]
+  - apiGroups: ["autoscaling"]
+    resources: ["horizontalpodautoscalers"]
+    verbs: ["get", "list"]
+  - apiGroups: ["keda.sh"]
+    resources: ["scaledobjects"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: dashboard-reader-binding
+  namespace: event-driven-workload
+  labels:
+    app: metric-reliability-adapter
+    app.kubernetes.io/part-of: event-driven-workload
+subjects:
+  - kind: ServiceAccount
+    name: dashboard-reader
+    namespace: event-driven-workload
+roleRef:
+  kind: Role
+  name: dashboard-reader-role
+  apiGroup: rbac.authorization.k8s.io

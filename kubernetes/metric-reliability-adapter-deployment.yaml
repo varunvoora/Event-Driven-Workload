@@ -16,6 +16,7 @@ spec:
       labels:
         app: metric-reliability-adapter
     spec:
+      serviceAccountName: dashboard-reader
       containers:
         - name: metric-reliability-adapter
           image: event-driven-workload/metric-reliability-adapter:1.0
@@ -101,6 +102,16 @@ spec:
                 configMapKeyRef:
                   name: event-driven-workload-config
                   key: SAFE_FLOOR_QUEUE_DEPTH
+            - name: PRODUCER_BASE_URL
+              value: "http://workload-producer.event-driven-workload.svc.cluster.local:8080"
+            - name: WORKER_BASE_URL
+              value: "http://worker-service.event-driven-workload.svc.cluster.local:8080"
+            - name: METRIC_SOURCE_BASE_URL
+              value: "http://metric-source.event-driven-workload.svc.cluster.local:8080"
+            - name: DASHBOARD_REPORTS_DIR
+              value: "/app/reports"
+            - name: KUBERNETES_NAMESPACE
+              value: "event-driven-workload"
           startupProbe:
             httpGet:
               path: /actuator/health/liveness

@@ -119,3 +119,5 @@ All metrics below come exclusively from executed runs archived in [`reports/`](r
 - **Guides & Runbooks:** [`docs/OPERATING_GUIDE.md`](docs/OPERATING_GUIDE.md) | [`docs/FAILURE_AND_RECOVERY_GUIDE.md`](docs/FAILURE_AND_RECOVERY_GUIDE.md) | [`docs/KUBERNETES_DEPLOYMENT.md`](docs/KUBERNETES_DEPLOYMENT.md) | [`docs/TESTING_GUIDE.md`](docs/TESTING_GUIDE.md)
 - **Evaluation, Results & Demo:** [`docs/EXPERIMENTAL_METHODOLOGY.md`](docs/EXPERIMENTAL_METHODOLOGY.md) | [`docs/RESULTS_AND_DISCUSSION.md`](docs/RESULTS_AND_DISCUSSION.md) | [`docs/LIMITATIONS_AND_FUTURE_WORK.md`](docs/LIMITATIONS_AND_FUTURE_WORK.md) | [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md)
 - **Final Validation & Checklist:** [`reports/o5-validation-report.md`](reports/o5-validation-report.md) | [`reports/traceability-matrix.csv`](reports/traceability-matrix.csv) | [`reports/final-submission-checklist.md`](reports/final-submission-checklist.md)
+#   E v e n t - D r i v e n - W o r k l o a d  
+ 

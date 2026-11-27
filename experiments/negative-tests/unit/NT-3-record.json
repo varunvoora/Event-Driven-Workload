@@ -12,9 +12,9 @@
     "maxReplicas" : 5
   },
   "preconditions" : {
-    "mode" : "NORMAL",
     "initialQueueDepth" : 15,
-    "observedReplicas" : 2
+    "observedReplicas" : 2,
+    "mode" : "NORMAL"
   },
   "faultInjection" : {
     "faultType" : "STALE_TIMESTAMP_AND_TIMEOUT",
@@ -62,19 +62,19 @@
   },
   "passed" : true,
   "failureReason" : null,
-  "startedAt" : "2026-11-27T07:46:13.728585900Z",
-  "finishedAt" : "2026-11-27T07:46:13.758786500Z",
+  "startedAt" : "2026-11-27T09:17:43.308490800Z",
+  "finishedAt" : "2026-11-27T09:17:43.330753300Z",
   "durationMs" : 5000,
   "measurements" : [ {
-    "state" : "DEGRADED_STALE",
     "replicas" : 2,
     "step" : "stale_frozen",
-    "effectiveDepth" : 15
+    "effectiveDepth" : 15,
+    "state" : "DEGRADED_STALE"
   }, {
-    "state" : "SAFE_DEGRADED",
     "replicas" : 2,
     "step" : "timeout",
-    "effectiveDepth" : 15
+    "effectiveDepth" : 15,
+    "state" : "SAFE_DEGRADED"
   } ],
   "logs" : [ "Incident stale sample rejected reason=STALE_METRIC state=DEGRADED_STALE effectiveDepth=15", "Incident follow-up timeout state=SAFE_DEGRADED safeExpose=false replicas=2" ]
 }

@@ -21,6 +21,9 @@ try {
         "kubernetes/worker-service.yaml",
         "kubernetes/metric-reliability-adapter-deployment.yaml",
         "kubernetes/metric-reliability-adapter-service.yaml",
+        "kubernetes/dashboard-rbac.yaml",
+        "kubernetes/dashboard-deployment.yaml",
+        "kubernetes/dashboard-service.yaml",
         "kubernetes/worker-scaledobject.yaml"
     )
     foreach ($file in $manifests) {
@@ -31,7 +34,7 @@ try {
     }
 
     Write-Host "[DEPLOY] Waiting for deployments to become ready..." -ForegroundColor Cyan
-    $deployments = @("redis", "workload-producer", "metric-source", "worker-deployment", "metric-reliability-adapter")
+    $deployments = @("redis", "workload-producer", "metric-source", "worker-deployment", "metric-reliability-adapter", "workload-dashboard")
     foreach ($dep in $deployments) {
         kubectl rollout status "deployment/$dep" -n event-driven-workload --timeout=240s
         if ($LASTEXITCODE -ne 0) {

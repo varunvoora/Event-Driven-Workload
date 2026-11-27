@@ -1,7 +1,7 @@
 [ {
-  "totalConcurrentDeliveries" : 36,
-  "uniqueCompleted" : 12,
   "duplicateExecutions" : 0,
   "retriesHandled" : 2,
-  "duplicatesBlocked" : 24
+  "duplicatesBlocked" : 24,
+  "totalConcurrentDeliveries" : 36,
+  "uniqueCompleted" : 12
 } ]

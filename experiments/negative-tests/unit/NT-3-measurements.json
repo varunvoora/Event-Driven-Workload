@@ -1,11 +1,11 @@
 [ {
-  "state" : "DEGRADED_STALE",
   "replicas" : 2,
   "step" : "stale_frozen",
-  "effectiveDepth" : 15
+  "effectiveDepth" : 15,
+  "state" : "DEGRADED_STALE"
 }, {
-  "state" : "SAFE_DEGRADED",
   "replicas" : 2,
   "step" : "timeout",
-  "effectiveDepth" : 15
+  "effectiveDepth" : 15,
+  "state" : "SAFE_DEGRADED"
 } ]

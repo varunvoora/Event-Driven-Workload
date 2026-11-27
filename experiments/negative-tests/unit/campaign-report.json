@@ -1,6 +1,6 @@
 {
   "campaignTitle" : "Event-Driven Workload — Unit & Policy Negative Test Report (NT-1 to NT-5)",
-  "generatedAt" : "2026-11-27T07:46:13.928897300Z",
+  "generatedAt" : "2026-11-27T09:17:43.440529900Z",
   "configurationVersion" : "1.0.0-SNAPSHOT/policy-v1",
   "totalTests" : 5,
   "passed" : 5,
@@ -19,9 +19,9 @@
       "maxReplicas" : 5
     },
     "preconditions" : {
-      "initialMode" : "NORMAL",
       "initialQueueDepth" : 25,
-      "initialRecommendedReplicas" : 3
+      "initialRecommendedReplicas" : 3,
+      "initialMode" : "NORMAL"
     },
     "faultInjection" : {
       "faultType" : "FALSE_ZERO_TELEMETRY",
@@ -69,8 +69,8 @@
     },
     "passed" : true,
     "failureReason" : null,
-    "startedAt" : "2026-11-27T07:46:12.421346500Z",
-    "finishedAt" : "2026-11-27T07:46:12.643838400Z",
+    "startedAt" : "2026-11-27T09:17:42.345321200Z",
+    "finishedAt" : "2026-11-27T09:17:42.527274100Z",
     "durationMs" : 12000,
     "measurements" : [ {
       "state" : "DEGRADED_STALE",
@@ -123,9 +123,9 @@
       "maxReplicas" : 5
     },
     "preconditions" : {
-      "mode" : "NORMAL",
       "initialQueueDepth" : 20,
-      "replicas" : 2
+      "replicas" : 2,
+      "mode" : "NORMAL"
     },
     "faultInjection" : {
       "faultType" : "HTTP_503_UNAVAILABLE",
@@ -172,27 +172,27 @@
     },
     "passed" : true,
     "failureReason" : null,
-    "startedAt" : "2026-11-27T07:46:13.675023700Z",
-    "finishedAt" : "2026-11-27T07:46:13.708539100Z",
+    "startedAt" : "2026-11-27T09:17:43.252569100Z",
+    "finishedAt" : "2026-11-27T09:17:43.289582500Z",
     "durationMs" : 6000,
     "measurements" : [ {
-      "safeToExposeMetric" : true,
       "state" : "DEGRADED_STALE",
       "effectiveDepth" : 20,
       "poll" : 1,
-      "recommendedReplicas" : 2
+      "recommendedReplicas" : 2,
+      "safeToExposeMetric" : true
     }, {
-      "safeToExposeMetric" : false,
       "state" : "SAFE_DEGRADED",
       "effectiveDepth" : 20,
       "poll" : 2,
-      "recommendedReplicas" : 2
+      "recommendedReplicas" : 2,
+      "safeToExposeMetric" : false
     }, {
-      "safeToExposeMetric" : false,
       "state" : "SAFE_DEGRADED",
       "effectiveDepth" : 20,
       "poll" : 3,
-      "recommendedReplicas" : 2
+      "recommendedReplicas" : 2,
+      "safeToExposeMetric" : false
     } ],
     "logs" : [ "f1=DEGRADED_STALE effective=20 recommended=2", "f2=SAFE_DEGRADED effective=20 recommended=2 safeExpose=false" ]
   }, {
@@ -209,9 +209,9 @@
       "maxReplicas" : 5
     },
     "preconditions" : {
-      "mode" : "NORMAL",
       "initialQueueDepth" : 15,
-      "observedReplicas" : 2
+      "observedReplicas" : 2,
+      "mode" : "NORMAL"
     },
     "faultInjection" : {
       "faultType" : "STALE_TIMESTAMP_AND_TIMEOUT",
@@ -259,19 +259,19 @@
     },
     "passed" : true,
     "failureReason" : null,
-    "startedAt" : "2026-11-27T07:46:13.728585900Z",
-    "finishedAt" : "2026-11-27T07:46:13.758786500Z",
+    "startedAt" : "2026-11-27T09:17:43.308490800Z",
+    "finishedAt" : "2026-11-27T09:17:43.330753300Z",
     "durationMs" : 5000,
     "measurements" : [ {
-      "state" : "DEGRADED_STALE",
       "replicas" : 2,
       "step" : "stale_frozen",
-      "effectiveDepth" : 15
+      "effectiveDepth" : 15,
+      "state" : "DEGRADED_STALE"
     }, {
-      "state" : "SAFE_DEGRADED",
       "replicas" : 2,
       "step" : "timeout",
-      "effectiveDepth" : 15
+      "effectiveDepth" : 15,
+      "state" : "SAFE_DEGRADED"
     } ],
     "logs" : [ "Incident stale sample rejected reason=STALE_METRIC state=DEGRADED_STALE effectiveDepth=15", "Incident follow-up timeout state=SAFE_DEGRADED safeExpose=false replicas=2" ]
   }, {
@@ -295,7 +295,7 @@
     "faultInjection" : {
       "faultType" : "CONCURRENT_DUPLICATE_AND_TIMEOUT_RETRY",
       "target" : "worker-execution-pipeline",
-      "injectedAt" : "2026-11-27T07:46:13.770108300Z",
+      "injectedAt" : "2026-11-27T09:17:43.341571400Z",
       "parameters" : {
         "threads" : 8,
         "deliveriesPerJob" : 3
@@ -338,15 +338,15 @@
     },
     "passed" : true,
     "failureReason" : null,
-    "startedAt" : "2026-11-27T07:46:13.770108300Z",
-    "finishedAt" : "2026-11-27T07:46:13.860504200Z",
+    "startedAt" : "2026-11-27T09:17:43.341571400Z",
+    "finishedAt" : "2026-11-27T09:17:43.404192900Z",
     "durationMs" : 250,
     "measurements" : [ {
-      "totalConcurrentDeliveries" : 36,
-      "uniqueCompleted" : 12,
       "duplicateExecutions" : 0,
       "retriesHandled" : 2,
-      "duplicatesBlocked" : 24
+      "duplicatesBlocked" : 24,
+      "totalConcurrentDeliveries" : 36,
+      "uniqueCompleted" : 12
     } ],
     "logs" : [ "Concurrent deliveries=36 uniqueCompleted=12 duplicatesBlocked=24 duplicateExecutions=0" ]
   }, {
@@ -363,9 +363,9 @@
       "maxReplicas" : 5
     },
     "preconditions" : {
-      "mode" : "NORMAL",
       "initialQueueDepth" : 10,
-      "minReplicas" : 1
+      "minReplicas" : 1,
+      "mode" : "NORMAL"
     },
     "faultInjection" : {
       "faultType" : "EXTENDED_DEPENDENCY_OUTAGE",
@@ -413,45 +413,45 @@
     },
     "passed" : true,
     "failureReason" : null,
-    "startedAt" : "2026-11-27T07:46:13.875072600Z",
-    "finishedAt" : "2026-11-27T07:46:13.899369800Z",
+    "startedAt" : "2026-11-27T09:17:43.415929800Z",
+    "finishedAt" : "2026-11-27T09:17:43.429109200Z",
     "durationMs" : 4000,
     "measurements" : [ {
-      "mode" : "DEGRADED",
-      "safeToExposeMetric" : true,
       "state" : "DEGRADED_STALE",
       "outagePoll" : 1,
-      "recommendedReplicas" : 1
-    }, {
+      "recommendedReplicas" : 1,
       "mode" : "DEGRADED",
-      "safeToExposeMetric" : false,
+      "safeToExposeMetric" : true
+    }, {
       "state" : "SAFE_DEGRADED",
       "outagePoll" : 2,
-      "recommendedReplicas" : 1
-    }, {
+      "recommendedReplicas" : 1,
       "mode" : "DEGRADED",
-      "safeToExposeMetric" : false,
+      "safeToExposeMetric" : false
+    }, {
       "state" : "SAFE_DEGRADED",
       "outagePoll" : 3,
-      "recommendedReplicas" : 1
-    }, {
+      "recommendedReplicas" : 1,
       "mode" : "DEGRADED",
-      "safeToExposeMetric" : false,
+      "safeToExposeMetric" : false
+    }, {
       "state" : "SAFE_DEGRADED",
       "outagePoll" : 4,
-      "recommendedReplicas" : 1
-    }, {
+      "recommendedReplicas" : 1,
       "mode" : "DEGRADED",
-      "safeToExposeMetric" : false,
+      "safeToExposeMetric" : false
+    }, {
       "state" : "SAFE_DEGRADED",
       "outagePoll" : 5,
-      "recommendedReplicas" : 1
-    }, {
+      "recommendedReplicas" : 1,
       "mode" : "DEGRADED",
-      "safeToExposeMetric" : false,
+      "safeToExposeMetric" : false
+    }, {
       "state" : "SAFE_DEGRADED",
       "outagePoll" : 6,
-      "recommendedReplicas" : 1
+      "recommendedReplicas" : 1,
+      "mode" : "DEGRADED",
+      "safeToExposeMetric" : false
     } ],
     "logs" : [ "outagePoll=1 mode=DEGRADED state=DEGRADED_STALE recommendedReplicas=1", "outagePoll=2 mode=DEGRADED state=SAFE_DEGRADED recommendedReplicas=1", "outagePoll=3 mode=DEGRADED state=SAFE_DEGRADED recommendedReplicas=1", "outagePoll=4 mode=DEGRADED state=SAFE_DEGRADED recommendedReplicas=1", "outagePoll=5 mode=DEGRADED state=SAFE_DEGRADED recommendedReplicas=1", "outagePoll=6 mode=DEGRADED state=SAFE_DEGRADED recommendedReplicas=1" ]
   } ]

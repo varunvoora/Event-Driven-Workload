@@ -1,19 +1,19 @@
 [ {
-  "safeToExposeMetric" : true,
   "state" : "DEGRADED_STALE",
   "effectiveDepth" : 20,
   "poll" : 1,
-  "recommendedReplicas" : 2
+  "recommendedReplicas" : 2,
+  "safeToExposeMetric" : true
 }, {
-  "safeToExposeMetric" : false,
   "state" : "SAFE_DEGRADED",
   "effectiveDepth" : 20,
   "poll" : 2,
-  "recommendedReplicas" : 2
+  "recommendedReplicas" : 2,
+  "safeToExposeMetric" : false
 }, {
-  "safeToExposeMetric" : false,
   "state" : "SAFE_DEGRADED",
   "effectiveDepth" : 20,
   "poll" : 3,
-  "recommendedReplicas" : 2
+  "recommendedReplicas" : 2,
+  "safeToExposeMetric" : false
 } ]

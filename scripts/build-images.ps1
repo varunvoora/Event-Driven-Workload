@@ -5,14 +5,15 @@ Push-Location $RootDir
 try {
     Write-Host "[BUILD] Building Event-Driven Workload Docker images..." -ForegroundColor Cyan
     $images = @(
-        @{ Name = "event-driven-workload/workload-producer:1.0"; Dockerfile = "workload-producer/Dockerfile" },
-        @{ Name = "event-driven-workload/worker-service:1.0"; Dockerfile = "worker-service/Dockerfile" },
-        @{ Name = "event-driven-workload/metric-source:1.0"; Dockerfile = "metric-source/Dockerfile" },
-        @{ Name = "event-driven-workload/metric-reliability-adapter:1.0"; Dockerfile = "metric-reliability-adapter/Dockerfile" }
+        @{ Name = "event-driven-workload/workload-producer:1.0"; Dockerfile = "workload-producer/Dockerfile"; Context = "." },
+        @{ Name = "event-driven-workload/worker-service:1.0"; Dockerfile = "worker-service/Dockerfile"; Context = "." },
+        @{ Name = "event-driven-workload/metric-source:1.0"; Dockerfile = "metric-source/Dockerfile"; Context = "." },
+        @{ Name = "event-driven-workload/metric-reliability-adapter:1.0"; Dockerfile = "metric-reliability-adapter/Dockerfile"; Context = "." },
+        @{ Name = "event-driven-workload/dashboard:1.0"; Dockerfile = "dashboard/Dockerfile"; Context = "dashboard" }
     )
 
     foreach ($img in $images) {
-        docker build -f $img.Dockerfile -t $img.Name .
+        docker build -f $img.Dockerfile -t $img.Name $img.Context
         if ($LASTEXITCODE -ne 0) {
             throw "Docker build failed for $($img.Name)"
         }

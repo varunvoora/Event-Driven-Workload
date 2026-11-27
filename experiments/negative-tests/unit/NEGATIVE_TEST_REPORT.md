@@ -1,6 +1,6 @@
 # Event-Driven Workload — Unit & Policy Negative Test Report (NT-1 to NT-5)
 
-- **Generated At:** `2026-11-27T07:46:13.957732Z`
+- **Generated At:** `2026-11-27T09:17:43.451143200Z`
 - **Configuration Version:** `1.0.0-SNAPSHOT/policy-v1`
 - **Result Summary:** `5/5` passed, `0` failed
 
@@ -20,7 +20,7 @@
 
 - **Configuration Version:** `1.0.0-SNAPSHOT/policy-v1`
 - **Fixture ID / Seed:** `nt1-false-zero-fixture` / `seed-nt1-25jobs`
-- **Preconditions:** `{   "initialMode" : "NORMAL",   "initialQueueDepth" : 25,   "initialRecommendedReplicas" : 3 }`
+- **Preconditions:** `{   "initialQueueDepth" : 25,   "initialRecommendedReplicas" : 3,   "initialMode" : "NORMAL" }`
 - **Fault Injected:** `FALSE_ZERO_TELEMETRY` on `metric-source/false-zero` at `2026-11-26T00:00:02Z`
 - **Expected Behaviour:** Detect sudden 25->0 drop as FALSE_ZERO_ANOMALY, hold effectiveQueueDepth >= 10, keep recommendedReplicas >= 1, and recover cleanly to NORMAL when backlog drains.
 - **Actual Behaviour:** Observed mode=DEGRADED, effectiveDepth=25, minReplicas=3, recoveredMode=NORMAL
@@ -34,7 +34,7 @@
 
 - **Configuration Version:** `1.0.0-SNAPSHOT/policy-v1`
 - **Fixture ID / Seed:** `nt2-http503-fixture` / `seed-nt2-outage`
-- **Preconditions:** `{   "mode" : "NORMAL",   "initialQueueDepth" : 20,   "replicas" : 2 }`
+- **Preconditions:** `{   "initialQueueDepth" : 20,   "replicas" : 2,   "mode" : "NORMAL" }`
 - **Fault Injected:** `HTTP_503_UNAVAILABLE` on `metric-source` at `2026-11-26T00:05:02Z`
 - **Expected Behaviour:** Never substitute 0 for unavailable telemetry; transition DEGRADED_STALE -> SAFE_DEGRADED, expose 503 fallback signal holding >= 2 replicas, and recover via RECOVERING -> NORMAL.
 - **Actual Behaviour:** Poll 1 held depth=20; Poll 2 entered SAFE_DEGRADED with safeExpose=false recommended=2; recovered to HEALTHY
@@ -48,7 +48,7 @@
 
 - **Configuration Version:** `1.0.0-SNAPSHOT/policy-v1`
 - **Fixture ID / Seed:** `nt3-stale-timeout-incident` / `seed-nt3-incident`
-- **Preconditions:** `{   "mode" : "NORMAL",   "initialQueueDepth" : 15,   "observedReplicas" : 2 }`
+- **Preconditions:** `{   "initialQueueDepth" : 15,   "observedReplicas" : 2,   "mode" : "NORMAL" }`
 - **Fault Injected:** `STALE_TIMESTAMP_AND_TIMEOUT` on `metric-source + worker` at `2026-11-26T00:10:03Z`
 - **Expected Behaviour:** Reject stale timestamped 0 metric, escalate stale+timeout to SAFE_DEGRADED without scale-down, and recover once fresh telemetry resumes.
 - **Actual Behaviour:** Stale sample held depth=15; timeout escalated to SAFE_DEGRADED holding 2 replicas; recovered to HEALTHY
@@ -63,7 +63,7 @@
 - **Configuration Version:** `1.0.0-SNAPSHOT/policy-v1`
 - **Fixture ID / Seed:** `nt4-concurrency-retry` / `seed-nt4-dup-race`
 - **Preconditions:** `{   "concurrentThreads" : 8,   "uniqueJobs" : 12,   "totalDeliveries" : 36 }`
-- **Fault Injected:** `CONCURRENT_DUPLICATE_AND_TIMEOUT_RETRY` on `worker-execution-pipeline` at `2026-11-27T07:46:13.770108300Z`
+- **Fault Injected:** `CONCURRENT_DUPLICATE_AND_TIMEOUT_RETRY` on `worker-execution-pipeline` at `2026-11-27T09:17:43.341571400Z`
 - **Expected Behaviour:** Atomic in-flight claim + first-completion guard ensures exactly 1 successful completion per unique jobId (0 duplicate executions).
 - **Actual Behaviour:** Processed 36 concurrent deliveries -> 12 unique completions, 24 duplicates blocked, 0 duplicate executions.
 - **Queue Integrity:** All 12 unique jobs accounted for without corruption.
@@ -76,7 +76,7 @@
 
 - **Configuration Version:** `1.0.0-SNAPSHOT/policy-v1`
 - **Fixture ID / Seed:** `nt5-dependency-outage` / `seed-nt5-bounded-outage`
-- **Preconditions:** `{   "mode" : "NORMAL",   "initialQueueDepth" : 10,   "minReplicas" : 1 }`
+- **Preconditions:** `{   "initialQueueDepth" : 10,   "minReplicas" : 1,   "mode" : "NORMAL" }`
 - **Fault Injected:** `EXTENDED_DEPENDENCY_OUTAGE` on `redis + scaling-control-plane` at `2026-11-26T00:20:02Z`
 - **Expected Behaviour:** While dependency outage persists, stay SAFE_DEGRADED with replicas >= 1 (do not mark recovered early); once dependency restores, converge to NORMAL within bounded recovery threshold (2 polls).
 - **Actual Behaviour:** Held SAFE_DEGRADED for 6 consecutive outage polls with replicas=1; recovered in 2 polls after restore (RECOVERING -> HEALTHY).
