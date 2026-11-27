@@ -1,0 +1,196 @@
+﻿{
+    "capturedAtUtc":  "2026-11-27T06:55:07Z",
+    "health":  {
+                   "producer":  {
+                                    "status":  "UP",
+                                    "service":  "workload-producer",
+                                    "redisStatus":  "UP",
+                                    "queueKey":  "jobs",
+                                    "timestamp":  "2026-11-27T06:54:56.406258738Z"
+                                },
+                   "metricSource":  {
+                                        "status":  "UP",
+                                        "service":  "metric-source",
+                                        "redisStatus":  "UP",
+                                        "failureMode":  false,
+                                        "queueKey":  "jobs",
+                                        "timestamp":  "2026-11-27T06:54:57.001196807Z"
+                                    },
+                   "worker":  {
+                                  "status":  "UP",
+                                  "service":  "worker-service",
+                                  "workerId":  "worker-deployment-7598d44cfb-6bg9j",
+                                  "redisStatus":  "UP",
+                                  "consumerRunning":  true,
+                                  "completedJobs":  0,
+                                  "pendingJobs":  0,
+                                  "failedJobs":  0,
+                                  "timestamp":  "2026-11-27T06:54:58.922309566Z"
+                              },
+                   "adapter":  {
+                                   "metricSourceHealthy":  true,
+                                   "status":  "UP",
+                                   "desiredReplicas":  1,
+                                   "service":  "metric-reliability-adapter",
+                                   "timestamp":  "2026-11-27T06:54:57.074768649Z",
+                                   "mode":  "NORMAL",
+                                   "observedReplicas":  1
+                               }
+               },
+    "workerStats":  {
+                        "workerId":  "worker-deployment-7598d44cfb-6bg9j",
+                        "queueKey":  "jobs",
+                        "running":  true,
+                        "redisConnected":  true,
+                        "completedJobs":  0,
+                        "pendingJobs":  0,
+                        "failedJobs":  0,
+                        "retriedJobs":  0,
+                        "duplicatesSkipped":  0,
+                        "inFlightJobs":  0,
+                        "lastJobId":  null,
+                        "processingDelayMs":  800,
+                        "jobTimeoutMs":  5000,
+                        "maxRetries":  3,
+                        "timestamp":  "2026-11-27T06:54:59.890893081Z"
+                    },
+    "producerStats":  {
+                          "service":  "workload-producer",
+                          "queueKey":  "jobs",
+                          "totalJobsSubmitted":  0,
+                          "currentQueueDepth":  0,
+                          "redisStatus":  "UP",
+                          "timestamp":  "2026-11-27T06:54:59.946902687Z"
+                      },
+    "actuatorMetricsCounts":  {
+                                  "producer":  53,
+                                  "metricSource":  53,
+                                  "worker":  53,
+                                  "adapter":  53
+                              },
+    "smokeJobId":  "491ea64b-1529-42bc-b498-05cd37fb4600",
+    "smokeProcessedKey":  "jobs:processed:491ea64b-1529-42bc-b498-05cd37fb4600",
+    "transitionsTail":  [
+                            {
+                                "timestamp":  "2026-11-27T06:50:37.718538885Z",
+                                "fromMode":  "DEGRADED",
+                                "toMode":  "RECOVERING",
+                                "fromState":  "SAFE_DEGRADED",
+                                "toState":  "RECOVERING",
+                                "failureReason":  "NONE",
+                                "rawQueueDepth":  0,
+                                "effectiveQueueDepth":  0,
+                                "recommendedReplicas":  1,
+                                "message":  "Metric source restored; entering RECOVERING to reconcile queueDepth=0"
+                            },
+                            {
+                                "timestamp":  "2026-11-27T06:50:39.828502267Z",
+                                "fromMode":  "RECOVERING",
+                                "toMode":  "NORMAL",
+                                "fromState":  "RECOVERING",
+                                "toState":  "HEALTHY",
+                                "failureReason":  "NONE",
+                                "rawQueueDepth":  0,
+                                "effectiveQueueDepth":  0,
+                                "recommendedReplicas":  1,
+                                "message":  "Recovery stabilized after 2 healthy polls; returning to HEALTHY"
+                            },
+                            {
+                                "timestamp":  "2026-11-27T06:56:27.502403079Z",
+                                "fromMode":  "NORMAL",
+                                "toMode":  "DEGRADED",
+                                "fromState":  "HEALTHY",
+                                "toState":  "DEGRADED_STALE",
+                                "failureReason":  "HTTP_ERROR",
+                                "rawQueueDepth":  null,
+                                "effectiveQueueDepth":  57,
+                                "recommendedReplicas":  6,
+                                "message":  "[DEGRADED_STALE] HTTP_ERROR: Metric source returned HTTP 503 | holding effectiveQueueDepth=57, protectedReplicas\u003e=6"
+                            },
+                            {
+                                "timestamp":  "2026-11-27T06:56:29.565605749Z",
+                                "fromMode":  "DEGRADED",
+                                "toMode":  "DEGRADED",
+                                "fromState":  "DEGRADED_STALE",
+                                "toState":  "SAFE_DEGRADED",
+                                "failureReason":  "HTTP_ERROR",
+                                "rawQueueDepth":  null,
+                                "effectiveQueueDepth":  57,
+                                "recommendedReplicas":  6,
+                                "message":  "[SAFE_DEGRADED] HTTP_ERROR: Metric source returned HTTP 503 | holding effectiveQueueDepth=57, protectedReplicas\u003e=6"
+                            },
+                            {
+                                "timestamp":  "2026-11-27T06:57:04.858178551Z",
+                                "fromMode":  "DEGRADED",
+                                "toMode":  "RECOVERING",
+                                "fromState":  "SAFE_DEGRADED",
+                                "toState":  "RECOVERING",
+                                "failureReason":  "NONE",
+                                "rawQueueDepth":  31,
+                                "effectiveQueueDepth":  31,
+                                "recommendedReplicas":  4,
+                                "message":  "Metric source restored; entering RECOVERING to reconcile queueDepth=31"
+                            },
+                            {
+                                "timestamp":  "2026-11-27T06:57:06.905378819Z",
+                                "fromMode":  "RECOVERING",
+                                "toMode":  "NORMAL",
+                                "fromState":  "RECOVERING",
+                                "toState":  "HEALTHY",
+                                "failureReason":  "NONE",
+                                "rawQueueDepth":  29,
+                                "effectiveQueueDepth":  29,
+                                "recommendedReplicas":  3,
+                                "message":  "Recovery stabilized after 2 healthy polls; returning to HEALTHY"
+                            }
+                        ],
+    "podLogs":  {
+                    "producer":  "2026-11-27T06:50:18.175Z level=INFO  service=workload-producer thread=http-nio-8080-exec-1 logger=o.a.c.c.C.[Tomcat].[localhost].[/] mdc= Initializing Spring DispatcherServlet \u0027dispatcherServlet\u0027\r\n2026-11-27T06:50:18.204Z level=INFO  service=workload-producer thread=http-nio-8080-exec-1 logger=o.s.web.servlet.DispatcherServlet mdc= Initializing Servlet \u0027dispatcherServlet\u0027\r\n2026-11-27T06:50:18.225Z level=INFO  service=workload-producer thread=http-nio-8080-exec-1 logger=o.s.web.servlet.DispatcherServlet mdc= Completed initialization in 18 ms\r\n2026-11-27T06:55:04.830Z level=INFO  service=workload-producer thread=http-nio-8080-exec-1 logger=c.e.w.p.s.WorkloadProducerService mdc=jobId=491ea64b-1529-42bc-b498-05cd37fb4600 event=job_enqueued queueKey=jobs queueDepth=1 totalSubmitted=1\r\n2026-11-27T06:55:10.213Z level=INFO  service=workload-producer thread=http-nio-8080-exec-6 logger=c.e.w.p.s.WorkloadProducerService mdc=batchId=e5b675c0-2dea-40ed-9339-3d5011e4b2e5 event=batch_enqueued count=45 queueKey=jobs queueDepth=45 totalSubmitted=46\r\n2026-11-27T06:56:16.252Z level=INFO  service=workload-producer thread=http-nio-8080-exec-4 logger=c.e.w.p.s.WorkloadProducerService mdc=batchId=be4f1125-59fa-445e-8fcd-d218eb5fa225 event=batch_enqueued count=65 queueKey=jobs queueDepth=65 totalSubmitted=111",
+                    "worker":  "2026-11-27T06:57:39.640Z level=INFO  service=worker-service thread=worker-async-exec logger=c.e.w.w.service.RedisJobConsumer mdc=jobId=2ad65177-9017-4f0d-af4c-3daeee9754f8 event=job_completed attempt=1 completedJobs=103\r\n2026-11-27T06:57:39.653Z level=INFO  service=worker-service thread=worker-async-exec logger=c.e.w.w.service.RedisJobConsumer mdc=jobId=c9c026e6-5131-4159-b675-cb6b5479ce84 event=job_processing_started attempt=1 workerId=worker-deployment-7598d44cfb-6bg9j\r\n2026-11-27T06:57:39.742Z level=INFO  service=worker-service thread=worker-async-exec logger=c.e.w.w.service.RedisJobConsumer mdc=jobId=c101f288-0e67-4d6a-b8d8-51d5f76e93db event=job_completed attempt=1 completedJobs=104\r\n2026-11-27T06:57:39.757Z level=INFO  service=worker-service thread=worker-async-exec logger=c.e.w.w.service.RedisJobConsumer mdc=jobId=563babcf-3b08-4f86-b011-4539e23ccc35 event=job_processing_started attempt=1 workerId=worker-deployment-7598d44cfb-6bg9j\r\n2026-11-27T06:57:42.462Z level=INFO  service=worker-service thread=worker-async-exec logger=c.e.w.w.service.RedisJobConsumer mdc=jobId=c9c026e6-5131-4159-b675-cb6b5479ce84 event=job_completed attempt=1 completedJobs=105\r\n2026-11-27T06:57:42.563Z level=INFO  service=worker-service thread=worker-async-exec logger=c.e.w.w.service.RedisJobConsumer mdc=jobId=563babcf-3b08-4f86-b011-4539e23ccc35 event=job_completed attempt=1 completedJobs=106",
+                    "metricSource":  "2026-11-27T06:57:36.120Z level=INFO  service=metric-source thread=http-nio-8080-exec-3 logger=c.e.w.m.service.MetricSourceService mdc=seq=198 event=metric_read queueKey=jobs queueDepth=9 timestamp=2026-11-27T06:57:36.120321596Z\r\n2026-11-27T06:57:38.147Z level=INFO  service=metric-source thread=http-nio-8080-exec-7 logger=c.e.w.m.service.MetricSourceService mdc=seq=199 event=metric_read queueKey=jobs queueDepth=5 timestamp=2026-11-27T06:57:38.147246536Z\r\n2026-11-27T06:57:40.172Z level=INFO  service=metric-source thread=http-nio-8080-exec-6 logger=c.e.w.m.service.MetricSourceService mdc=seq=200 event=metric_read queueKey=jobs queueDepth=1 timestamp=2026-11-27T06:57:40.172453490Z\r\n2026-11-27T06:57:42.213Z level=INFO  service=metric-source thread=http-nio-8080-exec-8 logger=c.e.w.m.service.MetricSourceService mdc=seq=201 event=metric_read queueKey=jobs queueDepth=0 timestamp=2026-11-27T06:57:42.213135645Z\r\n2026-11-27T06:57:44.250Z level=INFO  service=metric-source thread=http-nio-8080-exec-4 logger=c.e.w.m.service.MetricSourceService mdc=seq=202 event=metric_read queueKey=jobs queueDepth=0 timestamp=2026-11-27T06:57:44.250584424Z\r\n2026-11-27T06:57:46.318Z level=INFO  service=metric-source thread=http-nio-8080-exec-10 logger=c.e.w.m.service.MetricSourceService mdc=seq=203 event=metric_read queueKey=jobs queueDepth=0 timestamp=2026-11-27T06:57:46.318640502Z",
+                    "adapter":  "2026-11-27T06:57:04.858Z level=INFO  service=metric-reliability-adapter thread=scheduling-1 logger=c.e.w.a.s.ManagedScalingTargetGateway mdc= event=reconciled action=SCALE_DOWN previousObserved=6 newObserved=4 desired=4 mode=RECOVERING\r\n2026-11-27T06:57:04.860Z level=WARN  service=metric-reliability-adapter thread=scheduling-1 logger=c.e.w.a.s.ReliabilityMonitorService mdc=mode=RECOVERING event=state_transition mode=RECOVERING state=RECOVERING reason=NONE rawDepth=31 effectiveDepth=31 observed=4 desired=4 action=SCALE_DOWN idempotencyKey=null\r\n2026-11-27T06:57:06.905Z level=INFO  service=metric-reliability-adapter thread=scheduling-1 logger=c.e.w.a.s.ManagedScalingTargetGateway mdc= event=reconciled action=SCALE_DOWN previousObserved=4 newObserved=3 desired=3 mode=NORMAL\r\n2026-11-27T06:57:06.906Z level=WARN  service=metric-reliability-adapter thread=scheduling-1 logger=c.e.w.a.s.ReliabilityMonitorService mdc=mode=NORMAL event=state_transition mode=NORMAL state=HEALTHY reason=NONE rawDepth=29 effectiveDepth=29 observed=3 desired=3 action=SCALE_DOWN idempotencyKey=null\r\n2026-11-27T06:57:21.460Z level=INFO  service=metric-reliability-adapter thread=scheduling-1 logger=c.e.w.a.s.ManagedScalingTargetGateway mdc= event=reconciled action=SCALE_DOWN previousObserved=3 newObserved=2 desired=2 mode=NORMAL\r\n2026-11-27T06:57:34.089Z level=INFO  service=metric-reliability-adapter thread=scheduling-1 logger=c.e.w.a.s.ManagedScalingTargetGateway mdc= event=reconciled action=SCALE_DOWN previousObserved=2 newObserved=1 desired=1 mode=NORMAL",
+                    "kedaOperator":  "github.com/kedacore/keda/v2/pkg/scaling.(*scaleHandler).getScalerState\r\n\t/workspace/pkg/scaling/scale_handler.go:1197\r\ngithub.com/kedacore/keda/v2/pkg/scaling.(*scaleHandler).getScaledObjectState.func1\r\n\t/workspace/pkg/scaling/scale_handler.go:985\r\n2026-11-27T06:56:58Z\tINFO\tfallback\tSuppressing error, using fallback metrics\t{\"scaledObject.Namespace\": \"event-driven-workload\", \"scaledObject.Name\": \"worker-scaledobject\", \"suppressedError\": \"error requesting metrics endpoint: /api/v1/keda/queue-depth: api returned 503\", \"fallback.behavior\": \"currentReplicasIfHigher\", \"fallback.replicas\": 2, \"workload.currentReplicas\": 5}\r\n2026-11-27T06:56:59Z\tINFO\tfallback\tSuppressing error, using fallback metrics\t{\"scaledObject.Namespace\": \"event-driven-workload\", \"scaledObject.Name\": \"worker-scaledobject\", \"suppressedError\": \"error requesting metrics endpoint: /api/v1/keda/queue-depth: api returned 503\", \"fallback.behavior\": \"currentReplicasIfHigher\", \"fallback.replicas\": 2, \"workload.currentReplicas\": 5}"
+                },
+    "acceptanceResults":  [
+                              {
+                                  "TestId":  "AC-1",
+                                  "TestName":  "Normal queue-based autoscaling",
+                                  "ExpectedResult":  "Queue \u003e 10 drives KEDA Active=True, HPA scales worker-deployment \u003e 1 replicas, all 45 jobs processed uniquely with dlq=0, and minFloor \u003e= 1",
+                                  "ActualResult":  "peakWorkers=5, maxRedis=41, maxAdpEff=41, sawKedaActive=True, drained=True, uniqueProcessed=45/45, dlq=0",
+                                  "Status":  "PASS",
+                                  "DurationMs":  63771,
+                                  "StartedAtUtc":  "2026-11-27T06:55:09Z",
+                                  "FinishedAtUtc":  "2026-11-27T06:56:13Z"
+                              },
+                              {
+                                  "TestId":  "AC-2",
+                                  "TestName":  "Metric-source failure detection",
+                                  "ExpectedResult":  "Adapter detects metric-source HTTP 503 within FAILURE_THRESHOLD=2, transitions NORMAL-\u003eDEGRADED (SAFE_DEGRADED/HTTP_ERROR), and /api/v1/keda/queue-depth returns HTTP 503",
+                                  "ActualResult":  "detectMs=3121, msHealthHttp=503, sawDegraded=True (SAFE_DEGRADED/HTTP_ERROR), sawAdapterKeda503=True",
+                                  "Status":  "PASS",
+                                  "DurationMs":  47828,
+                                  "StartedAtUtc":  "2026-11-27T06:56:16Z",
+                                  "FinishedAtUtc":  "2026-11-27T06:57:03Z"
+                              },
+                              {
+                                  "TestId":  "AC-3",
+                                  "TestName":  "Safe fallback and accumulation-aware replica floor",
+                                  "ExpectedResult":  "KEDA activates Fallback=True (replicas \u003e= 2), worker-deployment stays \u003e= floor (never 0), and workers continue consuming queued jobs during outage",
+                                  "ActualResult":  "fallbackMs=35085, sawFallbackTrue=True, minWorkers=5, minWorkersFallback=5, maxWorkers=5, minAdpEffDepth=57, floorMaintained=True, workersConsumedDuringOutage=True, redisDuringFault=31..55",
+                                  "Status":  "PASS",
+                                  "DurationMs":  38063,
+                                  "StartedAtUtc":  "2026-11-27T06:56:25Z",
+                                  "FinishedAtUtc":  "2026-11-27T06:57:03Z"
+                              },
+                              {
+                                  "TestId":  "AC-4",
+                                  "TestName":  "Recovery after metric-source restoration",
+                                  "ExpectedResult":  "Metric source returns 200 UP, adapter transitions RECOVERING-\u003eNORMAL (HEALTHY), KEDA Fallback changes True-\u003eFalse, backlog drains to 0 with 65/65 unique jobs and dlq=0",
+                                  "ActualResult":  "recoveryMs=12965, msHealthRecHttp=200, sawRecovering=False, returnedNormal=True, fallbackCleared=True, drained=True, uniqueProcessed=65/65, dlq=0, auditTransitions=8",
+                                  "Status":  "PASS",
+                                  "DurationMs":  41129,
+                                  "StartedAtUtc":  "2026-11-27T06:57:03Z",
+                                  "FinishedAtUtc":  "2026-11-27T06:57:45Z"
+                              }
+                          ]
+}

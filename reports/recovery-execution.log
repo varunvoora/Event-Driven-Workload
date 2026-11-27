@@ -1,0 +1,53 @@
+﻿2026-11-26T18:32:36.700Z === Starting Recovery Verification Campaign (R1=HTTP 503, R2=Timeout, R3=Malformed, backlog=75) ===
+2026-11-26T18:32:43.904Z ============================================================
+2026-11-26T18:32:44.010Z [R1] Step 1: Verifying clean healthy baseline...
+2026-11-26T18:32:58.323Z [R1/before_failure] t=0.98s redis=0 processed=0/0 dlq=0 msHttp=200 adapter=NORMAL/HEALTHY eff=0 kedaHttp=200 fb=False failCnt=0 hpaReason=ValidMetricFound cur=1 des=1 spec=1 ready=1
+2026-11-26T18:32:58.870Z [R1] Enqueued 75 jobs (producer queueDepth=75); waiting 4s for healthy backlog detection...
+2026-11-26T18:33:46.621Z [R1/backlog_created] t=11.63s redis=71 processed=4/75 dlq=0 msHttp=200 adapter=NORMAL/HEALTHY eff=51 kedaHttp=200 fb=False failCnt=0 hpaReason=ValidMetricFound cur=5 des=5 spec=5 ready=1
+2026-11-26T18:33:46.896Z [R1] Injected fault at 2026-11-26T18:33:46.7047137Z: {"failureMode":true,"latencyMs":0,"staleMode":false,"staleAgeSeconds":60,"falseZeroMode":false,"malformedMode":false,"lastFreshDepth":43,"failureStartedAt":"2026-11-26T18:33:46.837687496Z","lastRecoveredAt":"2026-11-26T18:18:02.551198633Z","lastOutageDurationMs":195186,"failureActivationCount":3,"timestamp":"2026-11-26T18:33:46.843263644Z"}
+2026-11-26T18:34:00.854Z [R1/degraded] t=59.66s redis=37 processed=40/75 dlq=0 msHttp=503 adapter=DEGRADED/SAFE_DEGRADED eff=43 kedaHttp=503 fb=False failCnt=0 hpaReason=FailedGetExternalMetric cur=5 des=5 spec=5 ready=1
+2026-11-26T18:35:17.610Z [R1/degraded] t=73.62s redis=27 processed=51/75 dlq=0 msHttp=503 adapter=DEGRADED/SAFE_DEGRADED eff=43 kedaHttp=503 fb=True failCnt=6 hpaReason=ValidMetricFound cur=5 des=5 spec=5 ready=5
+2026-11-26T18:35:17.837Z [R1] KEDA Fallback=True confirmed at 2026-11-26T18:35:17.8205486Z
+2026-11-26T18:35:51.455Z [R1/degraded_fallback_active] t=150.98s redis=0 processed=75/75 dlq=0 msHttp=503 adapter=DEGRADED/SAFE_DEGRADED eff=43 kedaHttp=503 fb=True failCnt=12 hpaReason=ValidMetricFound cur=5 des=5 spec=5 ready=5
+2026-11-26T18:35:51.564Z [R1] Restored metric-source at 2026-11-26T18:35:51.4593377Z: {"failureMode":false,"latencyMs":0,"staleMode":false,"staleAgeSeconds":60,"falseZeroMode":false,"malformedMode":false,"lastFreshDepth":43,"failureStartedAt":"2026-11-26T18:33:46.837687496Z","lastRecoveredAt":"2026-11-26T18:35:51.548857669Z","lastOutageDurationMs":124711,"failureActivationCount":3,"timestamp":"2026-11-26T18:35:51.549441004Z"}
+2026-11-26T18:36:34.750Z [R1/recovering_and_draining] t=184.32s redis=0 processed=75/75 dlq=0 msHttp=200 adapter=DEGRADED/SAFE_DEGRADED eff=43 kedaHttp=503 fb=True failCnt=13 hpaReason=ValidMetricFound cur=5 des=5 spec=5 ready=5
+2026-11-26T18:36:35.371Z [R1] Queue drained to 0 with 75/75 unique processed at 2026-11-26T18:36:35.0130489Z
+2026-11-26T18:37:05.635Z [R1/recovering_and_draining] t=228.55s redis=0 processed=75/75 dlq=0 msHttp=200 adapter=NORMAL/HEALTHY eff=0 kedaHttp=200 fb=False failCnt=0 hpaReason=ValidMetricFound cur=4 des=3 spec=2 ready=3
+2026-11-26T18:37:06.095Z [R1] All recovery milestones observed (metric OK, adapter NORMAL, KEDA Fallback=False, HPA active, queue=0).
+2026-11-26T18:37:28.189Z [R1/recovered] t=255.01s redis=0 processed=75/75 dlq=0 msHttp=200 adapter=NORMAL/HEALTHY eff=0 kedaHttp=200 fb=False failCnt=0 hpaReason=ValidMetricFound cur=2 des=1 spec=1 ready=1
+2026-11-26T18:37:35.725Z [R1 SUMMARY] fbActivated=True metricRec=43554ms adapterRec=74504ms kedaClear=74504ms hpaResumed=74504ms drain=43554ms processed=75/75 dupLogs=0 dlq=0 PASS=True
+2026-11-26T18:37:35.768Z ============================================================
+2026-11-26T18:37:35.787Z [R2] Step 1: Verifying clean healthy baseline...
+2026-11-26T18:37:52.971Z [R2/before_failure] t=4.47s redis=0 processed=0/0 dlq=0 msHttp=200 adapter=NORMAL/HEALTHY eff=0 kedaHttp=200 fb=False failCnt=0 hpaReason=ValidMetricFound cur=1 des=1 spec=1 ready=1
+2026-11-26T18:37:53.234Z [R2] Enqueued 75 jobs (producer queueDepth=75); waiting 4s for healthy backlog detection...
+2026-11-26T18:38:11.210Z [R2/backlog_created] t=16.04s redis=69 processed=10/75 dlq=0 msHttp=200 adapter=NORMAL/HEALTHY eff=63 kedaHttp=200 fb=False failCnt=0 hpaReason=ValidMetricFound cur=1 des=5 spec=5 ready=1
+2026-11-26T18:38:11.421Z [R2] Injected fault at 2026-11-26T18:38:11.2208627Z: {"failureMode":false,"latencyMs":3500,"staleMode":false,"staleAgeSeconds":60,"falseZeroMode":false,"malformedMode":false,"lastFreshDepth":63,"failureStartedAt":"2026-11-26T18:33:46.837687496Z","lastRecoveredAt":"2026-11-26T18:35:51.548857669Z","lastOutageDurationMs":124711,"failureActivationCount":3,"timestamp":"2026-11-26T18:38:11.332722723Z"}
+2026-11-26T18:39:16.902Z [R2/degraded] t=34.24s redis=57 processed=18/75 dlq=0 msHttp=408 adapter=DEGRADED/SAFE_DEGRADED eff=63 kedaHttp=503 fb=True failCnt=5 hpaReason=ValidMetricFound cur=5 des=5 spec=5 ready=1
+2026-11-26T18:39:17.433Z [R2] KEDA Fallback=True confirmed at 2026-11-26T18:39:17.4089324Z
+2026-11-26T18:39:50.057Z [R2/degraded_fallback_active] t=100.68s redis=0 processed=75/75 dlq=0 msHttp=408 adapter=DEGRADED/SAFE_DEGRADED eff=63 kedaHttp=503 fb=True failCnt=9 hpaReason=ValidMetricFound cur=5 des=5 spec=5 ready=5
+2026-11-26T18:39:50.343Z [R2] Restored metric-source at 2026-11-26T18:39:50.1457817Z: {"failureMode":false,"latencyMs":0,"staleMode":false,"staleAgeSeconds":60,"falseZeroMode":false,"malformedMode":false,"lastFreshDepth":0,"failureStartedAt":"2026-11-26T18:33:46.837687496Z","lastRecoveredAt":"2026-11-26T18:35:51.548857669Z","lastOutageDurationMs":124711,"failureActivationCount":3,"timestamp":"2026-11-26T18:39:50.261183129Z"}
+2026-11-26T18:40:25.349Z [R2/recovering_and_draining] t=133.41s redis=0 processed=75/75 dlq=0 msHttp=200 adapter=RECOVERING/RECOVERING eff=0 kedaHttp=200 fb=False failCnt=0 hpaReason=ValidMetricFound cur=5 des=4 spec=4 ready=4
+2026-11-26T18:40:25.358Z [R2] Queue drained to 0 with 75/75 unique processed at 2026-11-26T18:40:25.3556420Z
+2026-11-26T18:40:40.704Z [R2/recovering_and_draining] t=168.16s redis=0 processed=75/75 dlq=0 msHttp=200 adapter=NORMAL/HEALTHY eff=0 kedaHttp=200 fb=False failCnt=0 hpaReason=ValidMetricFound cur=4 des=3 spec=3 ready=3
+2026-11-26T18:40:40.727Z [R2] All recovery milestones observed (metric OK, adapter NORMAL, KEDA Fallback=False, HPA active, queue=0).
+2026-11-26T18:40:49.129Z [R2/recovered] t=179.52s redis=0 processed=75/75 dlq=0 msHttp=200 adapter=NORMAL/HEALTHY eff=0 kedaHttp=200 fb=False failCnt=0 hpaReason=ValidMetricFound cur=4 des=3 spec=3 ready=3
+2026-11-26T18:40:59.111Z [R2 SUMMARY] fbActivated=True metricRec=35210ms adapterRec=50577ms kedaClear=35210ms hpaResumed=35210ms drain=35210ms processed=75/75 dupLogs=0 dlq=0 PASS=True
+2026-11-26T18:40:59.163Z ============================================================
+2026-11-26T18:40:59.239Z [R3] Step 1: Verifying clean healthy baseline...
+2026-11-26T18:41:22.552Z [R3/before_failure] t=0.9s redis=0 processed=0/0 dlq=0 msHttp=200 adapter=NORMAL/HEALTHY eff=0 kedaHttp=200 fb=False failCnt=0 hpaReason=ValidMetricFound cur=2 des=1 spec=1 ready=1
+2026-11-26T18:41:22.948Z [R3] Enqueued 75 jobs (producer queueDepth=75); waiting 4s for healthy backlog detection...
+2026-11-26T18:41:34.449Z [R3/backlog_created] t=13.31s redis=69 processed=6/75 dlq=0 msHttp=200 adapter=NORMAL/HEALTHY eff=67 kedaHttp=200 fb=False failCnt=0 hpaReason=ValidMetricFound cur=1 des=1 spec=1 ready=1
+2026-11-26T18:41:34.478Z [R3] Injected fault at 2026-11-26T18:41:34.4606037Z: {"failureMode":false,"latencyMs":0,"staleMode":false,"staleAgeSeconds":60,"falseZeroMode":false,"malformedMode":true,"lastFreshDepth":67,"failureStartedAt":"2026-11-26T18:33:46.837687496Z","lastRecoveredAt":"2026-11-26T18:35:51.548857669Z","lastOutageDurationMs":124711,"failureActivationCount":3,"timestamp":"2026-11-26T18:41:34.468696318Z"}
+2026-11-26T18:41:43.770Z [R3/degraded] t=24.7s redis=63 processed=12/75 dlq=0 msHttp=200 adapter=DEGRADED/SAFE_DEGRADED eff=67 kedaHttp=503 fb=False failCnt=2 hpaReason=FailedGetExternalMetric cur=1 des=1 spec=1 ready=1
+2026-11-26T18:41:57.418Z [R3/degraded] t=34s redis=55 processed=20/75 dlq=0 msHttp=200 adapter=DEGRADED/SAFE_DEGRADED eff=67 kedaHttp=503 fb=True failCnt=4 hpaReason=ValidMetricFound cur=1 des=2 spec=2 ready=1
+2026-11-26T18:41:57.601Z [R3] KEDA Fallback=True confirmed at 2026-11-26T18:41:57.5941900Z
+2026-11-26T18:42:16.185Z [R3/degraded_fallback_active] t=47.9s redis=45 processed=32/75 dlq=0 msHttp=200 adapter=DEGRADED/SAFE_DEGRADED eff=67 kedaHttp=503 fb=True failCnt=6 hpaReason=ValidMetricFound cur=2 des=2 spec=2 ready=1
+2026-11-26T18:42:16.216Z [R3] Restored metric-source at 2026-11-26T18:42:16.1894693Z: {"failureMode":false,"latencyMs":0,"staleMode":false,"staleAgeSeconds":60,"falseZeroMode":false,"malformedMode":false,"lastFreshDepth":67,"failureStartedAt":"2026-11-26T18:33:46.837687496Z","lastRecoveredAt":"2026-11-26T18:35:51.548857669Z","lastOutageDurationMs":124711,"failureActivationCount":3,"timestamp":"2026-11-26T18:42:16.202867064Z"}
+2026-11-26T18:42:25.380Z [R3/recovering_and_draining] t=66.44s redis=33 processed=42/75 dlq=0 msHttp=200 adapter=NORMAL/HEALTHY eff=31 kedaHttp=200 fb=False failCnt=0 hpaReason=ValidMetricFound cur=2 des=4 spec=4 ready=1
+2026-11-26T18:42:33.825Z [R3/recovering_and_draining] t=75.6s redis=27 processed=48/75 dlq=0 msHttp=200 adapter=NORMAL/HEALTHY eff=25 kedaHttp=200 fb=False failCnt=0 hpaReason=ValidMetricFound cur=2 des=4 spec=4 ready=1
+2026-11-26T18:43:32.761Z [R3/recovering_and_draining] t=84.06s redis=13 processed=75/75 dlq=0 msHttp=200 adapter=NORMAL/HEALTHY eff=0 kedaHttp=200 fb=False failCnt=0 hpaReason=ValidMetricFound cur=1 des=1 spec=1 ready=1
+2026-11-26T18:43:47.322Z [R3/recovering_and_draining] t=142.99s redis=0 processed=75/75 dlq=0 msHttp=200 adapter=NORMAL/HEALTHY eff=0 kedaHttp=200 fb=False failCnt=0 hpaReason=ValidMetricFound cur=1 des=1 spec=1 ready=1
+2026-11-26T18:43:47.335Z [R3] Queue drained to 0 with 75/75 unique processed at 2026-11-26T18:43:47.3317125Z
+2026-11-26T18:43:47.357Z [R3] All recovery milestones observed (metric OK, adapter NORMAL, KEDA Fallback=False, HPA active, queue=0).
+2026-11-26T18:44:12.573Z [R3/recovered] t=153.58s redis=0 processed=75/75 dlq=0 msHttp=200 adapter=NORMAL/HEALTHY eff=0 kedaHttp=200 fb=False failCnt=0 hpaReason=ValidMetricFound cur=1 des=1 spec=1 ready=1
+2026-11-26T18:44:19.103Z [R3 SUMMARY] fbActivated=True metricRec=9201ms adapterRec=9201ms kedaClear=9201ms hpaResumed=9201ms drain=91142ms processed=75/75 dupLogs=0 dlq=0 PASS=True

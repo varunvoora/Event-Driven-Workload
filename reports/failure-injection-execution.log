@@ -1,0 +1,88 @@
+﻿2026-11-26T17:56:34.739Z === Starting Controlled Metric-Source Failure Experiments (F1..F5, backlog=70) ===
+2026-11-26T17:56:43.660Z ============================================================
+2026-11-26T17:56:43.669Z Isolating F1 (HTTP 503 Unavailable): resetting faults, waiting for NORMAL/1-replica baseline...
+2026-11-26T17:57:07.217Z [F1/baseline] t=0.77s redis=0 msHttp=200 adapter=NORMAL/HEALTHY reason=NONE effDepth=0 kedaHttp=200 ready=True active=False fallback=False hpa=1/10/cur=1/des=1 workerSpec=1
+2026-11-26T17:57:10.359Z [F1] Submitted 70 jobs backlog before fault injection.
+2026-11-26T17:57:18.898Z [F1/pre_fault_backlog] t=20.96s redis=66 msHttp=200 adapter=NORMAL/HEALTHY reason=NONE effDepth=66 kedaHttp=200 ready=True active=False fallback=False hpa=1/10/cur=1/des=1 workerSpec=1
+2026-11-26T17:57:18.926Z [F1] Injecting fault -> http://localhost:18082/api/fault/enable body=
+2026-11-26T17:57:19.010Z [F1] Fault response: {"failureMode":true,"latencyMs":0,"staleMode":false,"staleAgeSeconds":60,"falseZeroMode":false,"malformedMode":false,"lastFreshDepth":64,"failureStartedAt":"2026-11-26T17:57:18.971267831Z","lastRecoveredAt":null,"lastOutageDurationMs":null,"failureActivationCount":1,"timestamp":"2026-11-26T17:57:18.972850059Z"}
+2026-11-26T17:57:26.697Z [F1/fault] t=29.63s redis=60 msHttp=503 adapter=DEGRADED/SAFE_DEGRADED reason=HTTP_ERROR effDepth=64 kedaHttp=503 ready=True active=True fallback=False hpa=1/10/cur=1/des=5 workerSpec=5
+2026-11-26T17:57:35.162Z [F1/fault] t=37.31s redis=54 msHttp=503 adapter=DEGRADED/SAFE_DEGRADED reason=HTTP_ERROR effDepth=64 kedaHttp=503 ready=True active=True fallback=False hpa=1/10/cur=1/des=5 workerSpec=5
+2026-11-26T17:57:44.172Z [F1/fault] t=45.77s redis=48 msHttp=503 adapter=DEGRADED/SAFE_DEGRADED reason=HTTP_ERROR effDepth=64 kedaHttp=503 ready=True active=False fallback=False hpa=1/10/cur=5/des=5 workerSpec=5
+2026-11-26T17:57:54.030Z [F1/fault] t=54.77s redis=42 msHttp=503 adapter=DEGRADED/SAFE_DEGRADED reason=HTTP_ERROR effDepth=64 kedaHttp=503 ready=True active=True fallback=True hpa=1/10/cur=5/des=5 workerSpec=5
+2026-11-26T17:58:06.233Z [F1/fault] t=64.64s redis=34 msHttp=503 adapter=DEGRADED/SAFE_DEGRADED reason=HTTP_ERROR effDepth=64 kedaHttp=503 ready=True active=True fallback=True hpa=1/10/cur=5/des=5 workerSpec=5
+2026-11-26T17:58:14.970Z [F1/fault] t=76.84s redis=27 msHttp=503 adapter=DEGRADED/SAFE_DEGRADED reason=HTTP_ERROR effDepth=64 kedaHttp=503 ready=True active=True fallback=True hpa=1/10/cur=5/des=5 workerSpec=5
+2026-11-26T17:58:14.984Z [F1] Restoring metric source (/api/fault/reset)...
+2026-11-26T17:58:15.092Z [F1] Reset response: {"failureMode":false,"latencyMs":0,"staleMode":false,"staleAgeSeconds":60,"falseZeroMode":false,"malformedMode":false,"lastFreshDepth":64,"failureStartedAt":"2026-11-26T17:57:18.971267831Z","lastRecoveredAt":"2026-11-26T17:58:15.065374048Z","lastOutageDurationMs":56094,"failureActivationCount":1,"timestamp":"2026-11-26T17:58:15.067318861Z"}
+2026-11-26T17:58:26.889Z [F1/recovery] t=86.7s redis=20 msHttp=200 adapter=NORMAL/HEALTHY reason=NONE effDepth=20 kedaHttp=200 ready=True active=True fallback=False hpa=1/10/cur=5/des=4 workerSpec=4
+2026-11-26T17:59:04.381Z [F1 SUMMARY] degraded=True kedaFallback=True notZero=True minWorker=1 maxWorker=5 processed=70/70 dlq=0 safetyPass=True
+2026-11-26T17:59:04.497Z ============================================================
+2026-11-26T17:59:04.664Z Isolating F2 (Metric Source Timeout (3500ms > 1500ms)): resetting faults, waiting for NORMAL/1-replica baseline...
+2026-11-26T17:59:14.148Z [F2/baseline] t=0s redis=0 msHttp=200 adapter=NORMAL/HEALTHY reason=NONE effDepth=0 kedaHttp=200 ready=True active=False fallback=False hpa=1/10/cur=2/des=1 workerSpec=1
+2026-11-26T17:59:14.551Z [F2] Submitted 70 jobs backlog before fault injection.
+2026-11-26T17:59:22.063Z [F2/pre_fault_backlog] t=8.52s redis=66 msHttp=200 adapter=NORMAL/HEALTHY reason=NONE effDepth=66 kedaHttp=200 ready=True active=False fallback=False hpa=1/10/cur=2/des=1 workerSpec=1
+2026-11-26T17:59:22.083Z [F2] Injecting fault -> http://localhost:18082/failure/latency body={"latencyMs":3500}
+2026-11-26T17:59:23.910Z [F2] Fault response: {"failureMode":false,"latencyMs":3500,"staleMode":false,"staleAgeSeconds":60,"falseZeroMode":false,"malformedMode":false,"lastFreshDepth":64,"failureStartedAt":"2026-11-26T17:57:18.971267831Z","lastRecoveredAt":"2026-11-26T17:58:15.065374048Z","lastOutageDurationMs":56094,"failureActivationCount":1,"timestamp":"2026-11-26T17:59:23.883893444Z"}
+2026-11-26T17:59:36.995Z [F2/fault] t=17.85s redis=58 msHttp=408 adapter=DEGRADED/SAFE_DEGRADED reason=TIMEOUT effDepth=64 kedaHttp=503 ready=True active=True fallback=False hpa=1/10/cur=1/des=6 workerSpec=6
+2026-11-26T17:59:50.258Z [F2/fault] t=30.94s redis=50 msHttp=408 adapter=DEGRADED/SAFE_DEGRADED reason=TIMEOUT effDepth=64 kedaHttp=503 ready=True active=False fallback=False hpa=1/10/cur=6/des=6 workerSpec=6
+2026-11-26T18:00:03.621Z [F2/fault] t=44.21s redis=40 msHttp=408 adapter=DEGRADED/SAFE_DEGRADED reason=TIMEOUT effDepth=64 kedaHttp=503 ready=True active=True fallback=True hpa=1/10/cur=6/des=6 workerSpec=6
+2026-11-26T18:00:16.582Z [F2/fault] t=57.57s redis=32 msHttp=408 adapter=DEGRADED/SAFE_DEGRADED reason=TIMEOUT effDepth=64 kedaHttp=503 ready=True active=True fallback=True hpa=1/10/cur=6/des=6 workerSpec=6
+2026-11-26T18:00:29.222Z [F2/fault] t=70.52s redis=24 msHttp=408 adapter=DEGRADED/SAFE_DEGRADED reason=TIMEOUT effDepth=64 kedaHttp=503 ready=True active=True fallback=True hpa=1/10/cur=6/des=6 workerSpec=6
+2026-11-26T18:00:41.578Z [F2/fault] t=83.19s redis=15 msHttp=408 adapter=DEGRADED/SAFE_DEGRADED reason=TIMEOUT effDepth=64 kedaHttp=503 ready=True active=True fallback=True hpa=1/10/cur=6/des=6 workerSpec=6
+2026-11-26T18:00:41.587Z [F2] Restoring metric source (/api/fault/reset)...
+2026-11-26T18:00:41.690Z [F2] Reset response: {"failureMode":false,"latencyMs":0,"staleMode":false,"staleAgeSeconds":60,"falseZeroMode":false,"malformedMode":false,"lastFreshDepth":11,"failureStartedAt":"2026-11-26T17:57:18.971267831Z","lastRecoveredAt":"2026-11-26T17:58:15.065374048Z","lastOutageDurationMs":56094,"failureActivationCount":1,"timestamp":"2026-11-26T18:00:41.670917632Z"}
+2026-11-26T18:00:49.965Z [F2/recovery] t=96.64s redis=6 msHttp=200 adapter=NORMAL/HEALTHY reason=NONE effDepth=6 kedaHttp=200 ready=True active=True fallback=True hpa=1/10/cur=6/des=6 workerSpec=6
+2026-11-26T18:01:04.930Z [F2/recovery] t=104.92s redis=0 msHttp=200 adapter=NORMAL/HEALTHY reason=NONE effDepth=0 kedaHttp=200 ready=True active=False fallback=False hpa=1/10/cur=6/des=5 workerSpec=5
+2026-11-26T18:01:10.581Z [F2 SUMMARY] degraded=True kedaFallback=True notZero=True minWorker=1 maxWorker=6 processed=70/70 dlq=0 safetyPass=True
+2026-11-26T18:01:10.596Z ============================================================
+2026-11-26T18:01:10.605Z Isolating F3 (Malformed Metric Payload): resetting faults, waiting for NORMAL/1-replica baseline...
+2026-11-26T18:02:09.344Z [F3/baseline] t=0s redis=0 msHttp=200 adapter=NORMAL/HEALTHY reason=NONE effDepth=0 kedaHttp=200 ready=True active=False fallback=False hpa=1/10/cur=2/des=1 workerSpec=1
+2026-11-26T18:02:10.808Z [F3] Submitted 70 jobs backlog before fault injection.
+2026-11-26T18:02:19.787Z [F3/pre_fault_backlog] t=10.61s redis=66 msHttp=200 adapter=NORMAL/HEALTHY reason=NONE effDepth=66 kedaHttp=200 ready=True active=False fallback=False hpa=1/10/cur=1/des=5 workerSpec=5
+2026-11-26T18:02:19.808Z [F3] Injecting fault -> http://localhost:18082/failure/malformed/enable body=
+2026-11-26T18:02:19.938Z [F3] Fault response: {"failureMode":false,"latencyMs":0,"staleMode":false,"staleAgeSeconds":60,"falseZeroMode":false,"malformedMode":true,"lastFreshDepth":64,"failureStartedAt":"2026-11-26T17:57:18.971267831Z","lastRecoveredAt":"2026-11-26T17:58:15.065374048Z","lastOutageDurationMs":56094,"failureActivationCount":1,"timestamp":"2026-11-26T18:02:19.909963974Z"}
+2026-11-26T18:02:26.745Z [F3/fault] t=19.74s redis=60 msHttp=200 adapter=DEGRADED/SAFE_DEGRADED reason=INVALID_PAYLOAD effDepth=64 kedaHttp=503 ready=True active=True fallback=False hpa=1/10/cur=1/des=5 workerSpec=5
+2026-11-26T18:02:34.344Z [F3/fault] t=26.53s redis=54 msHttp=200 adapter=DEGRADED/SAFE_DEGRADED reason=INVALID_PAYLOAD effDepth=64 kedaHttp=503 ready=True active=True fallback=False hpa=1/10/cur=5/des=5 workerSpec=5
+2026-11-26T18:02:41.684Z [F3/fault] t=34.14s redis=50 msHttp=200 adapter=DEGRADED/SAFE_DEGRADED reason=INVALID_PAYLOAD effDepth=64 kedaHttp=503 ready=True active=False fallback=False hpa=1/10/cur=5/des=5 workerSpec=5
+2026-11-26T18:02:49.829Z [F3/fault] t=41.48s redis=44 msHttp=200 adapter=DEGRADED/SAFE_DEGRADED reason=INVALID_PAYLOAD effDepth=64 kedaHttp=503 ready=True active=True fallback=True hpa=1/10/cur=5/des=5 workerSpec=5
+2026-11-26T18:02:57.959Z [F3/fault] t=49.63s redis=38 msHttp=200 adapter=DEGRADED/SAFE_DEGRADED reason=INVALID_PAYLOAD effDepth=64 kedaHttp=503 ready=True active=True fallback=True hpa=1/10/cur=5/des=5 workerSpec=5
+2026-11-26T18:03:06.605Z [F3/fault] t=57.76s redis=32 msHttp=200 adapter=DEGRADED/SAFE_DEGRADED reason=INVALID_PAYLOAD effDepth=64 kedaHttp=503 ready=True active=True fallback=True hpa=1/10/cur=5/des=5 workerSpec=5
+2026-11-26T18:03:06.626Z [F3] Restoring metric source (/api/fault/reset)...
+2026-11-26T18:03:06.888Z [F3] Reset response: {"failureMode":false,"latencyMs":0,"staleMode":false,"staleAgeSeconds":60,"falseZeroMode":false,"malformedMode":false,"lastFreshDepth":64,"failureStartedAt":"2026-11-26T17:57:18.971267831Z","lastRecoveredAt":"2026-11-26T17:58:15.065374048Z","lastOutageDurationMs":56094,"failureActivationCount":1,"timestamp":"2026-11-26T18:03:06.845196778Z"}
+2026-11-26T18:03:14.571Z [F3/recovery] t=67.72s redis=26 msHttp=200 adapter=NORMAL/HEALTHY reason=NONE effDepth=28 kedaHttp=200 ready=True active=True fallback=True hpa=1/10/cur=5/des=5 workerSpec=5
+2026-11-26T18:03:22.576Z [F3/recovery] t=75.36s redis=22 msHttp=200 adapter=NORMAL/HEALTHY reason=NONE effDepth=23 kedaHttp=200 ready=True active=True fallback=False hpa=1/10/cur=5/des=4 workerSpec=4
+2026-11-26T18:04:00.652Z [F3 SUMMARY] degraded=True kedaFallback=True notZero=True minWorker=1 maxWorker=5 processed=70/70 dlq=0 safetyPass=True
+2026-11-26T18:04:00.671Z ============================================================
+2026-11-26T18:04:00.702Z Isolating F4 (Stale Metric Data (age=60s > 10s)): resetting faults, waiting for NORMAL/1-replica baseline...
+2026-11-26T18:04:14.604Z [F4/baseline] t=0s redis=0 msHttp=200 adapter=NORMAL/HEALTHY reason=NONE effDepth=0 kedaHttp=200 ready=True active=False fallback=False hpa=1/10/cur=2/des=1 workerSpec=1
+2026-11-26T18:04:14.970Z [F4] Submitted 70 jobs backlog before fault injection.
+2026-11-26T18:04:22.205Z [F4/pre_fault_backlog] t=9.41s redis=66 msHttp=200 adapter=NORMAL/HEALTHY reason=NONE effDepth=66 kedaHttp=200 ready=True active=False fallback=False hpa=1/10/cur=1/des=5 workerSpec=5
+2026-11-26T18:04:22.216Z [F4] Injecting fault -> http://localhost:18082/failure/stale/enable body={"staleAgeSeconds":60}
+2026-11-26T18:04:22.546Z [F4] Fault response: {"failureMode":false,"latencyMs":0,"staleMode":true,"staleAgeSeconds":60,"falseZeroMode":false,"malformedMode":false,"lastFreshDepth":64,"failureStartedAt":"2026-11-26T17:57:18.971267831Z","lastRecoveredAt":"2026-11-26T17:58:15.065374048Z","lastOutageDurationMs":56094,"failureActivationCount":1,"timestamp":"2026-11-26T18:04:22.513486984Z"}
+2026-11-26T18:04:29.840Z [F4/fault] t=16.99s redis=60 msHttp=200 adapter=DEGRADED/SAFE_DEGRADED reason=STALE_METRIC effDepth=64 kedaHttp=503 ready=True active=True fallback=False hpa=1/10/cur=1/des=5 workerSpec=5
+2026-11-26T18:04:39.192Z [F4/fault] t=24.29s redis=54 msHttp=200 adapter=DEGRADED/SAFE_DEGRADED reason=STALE_METRIC effDepth=64 kedaHttp=503 ready=True active=True fallback=False hpa=1/10/cur=5/des=5 workerSpec=5
+2026-11-26T18:04:48.384Z [F4/fault] t=33.63s redis=48 msHttp=200 adapter=DEGRADED/SAFE_DEGRADED reason=STALE_METRIC effDepth=64 kedaHttp=503 ready=True active=False fallback=False hpa=1/10/cur=5/des=5 workerSpec=5
+2026-11-26T18:05:08.465Z [F4/fault] t=42.85s redis=42 msHttp=200 adapter=DEGRADED/SAFE_DEGRADED reason=STALE_METRIC effDepth=64 kedaHttp=503 ready=True active=True fallback=True hpa=1/10/cur=5/des=5 workerSpec=5
+2026-11-26T18:05:21.337Z [F4/fault] t=62.96s redis=29 msHttp=200 adapter=DEGRADED/SAFE_DEGRADED reason=STALE_METRIC effDepth=64 kedaHttp=503 ready=True active=True fallback=True hpa=1/10/cur=5/des=5 workerSpec=5
+2026-11-26T18:05:34.147Z [F4/fault] t=75.93s redis=20 msHttp=200 adapter=DEGRADED/SAFE_DEGRADED reason=STALE_METRIC effDepth=64 kedaHttp=503 ready=True active=True fallback=True hpa=1/10/cur=5/des=5 workerSpec=5
+2026-11-26T18:05:34.161Z [F4] Restoring metric source (/api/fault/reset)...
+2026-11-26T18:05:34.267Z [F4] Reset response: {"failureMode":false,"latencyMs":0,"staleMode":false,"staleAgeSeconds":60,"falseZeroMode":false,"malformedMode":false,"lastFreshDepth":64,"failureStartedAt":"2026-11-26T17:57:18.971267831Z","lastRecoveredAt":"2026-11-26T17:58:15.065374048Z","lastOutageDurationMs":56094,"failureActivationCount":1,"timestamp":"2026-11-26T18:05:34.229472968Z"}
+2026-11-26T18:05:49.893Z [F4/recovery] t=89.71s redis=12 msHttp=200 adapter=NORMAL/HEALTHY reason=NONE effDepth=12 kedaHttp=200 ready=True active=True fallback=False hpa=1/10/cur=5/des=4 workerSpec=4
+2026-11-26T18:06:08.109Z [F4 SUMMARY] degraded=True kedaFallback=True notZero=True minWorker=1 maxWorker=5 processed=70/70 dlq=0 safetyPass=True
+2026-11-26T18:06:08.124Z ============================================================
+2026-11-26T18:06:08.138Z Isolating F5 (False-Zero While Redis Has Backlog): resetting faults, waiting for NORMAL/1-replica baseline...
+2026-11-26T18:06:39.333Z [F5/baseline] t=0s redis=0 msHttp=200 adapter=NORMAL/HEALTHY reason=NONE effDepth=0 kedaHttp=200 ready=True active=False fallback=False hpa=1/10/cur=2/des=1 workerSpec=1
+2026-11-26T18:06:40.676Z [F5] Submitted 70 jobs backlog before fault injection.
+2026-11-26T18:06:50.093Z [F5/pre_fault_backlog] t=9.65s redis=64 msHttp=200 adapter=NORMAL/HEALTHY reason=NONE effDepth=66 kedaHttp=200 ready=True active=False fallback=False hpa=1/10/cur=1/des=5 workerSpec=5
+2026-11-26T18:06:50.109Z [F5] Injecting fault -> http://localhost:18082/failure/false-zero/enable body=
+2026-11-26T18:06:50.227Z [F5] Fault response: {"failureMode":false,"latencyMs":0,"staleMode":false,"staleAgeSeconds":60,"falseZeroMode":true,"malformedMode":false,"lastFreshDepth":64,"failureStartedAt":"2026-11-26T17:57:18.971267831Z","lastRecoveredAt":"2026-11-26T17:58:15.065374048Z","lastOutageDurationMs":56094,"failureActivationCount":1,"timestamp":"2026-11-26T18:06:50.185557522Z"}
+2026-11-26T18:07:02.415Z [F5/fault] t=19.22s redis=58 msHttp=200 adapter=DEGRADED/SAFE_DEGRADED reason=FALSE_ZERO_ANOMALY effDepth=64 kedaHttp=503 ready=True active=True fallback=False hpa=1/10/cur=1/des=5 workerSpec=5
+2026-11-26T18:07:11.101Z [F5/fault] t=31.41s redis=50 msHttp=200 adapter=DEGRADED/SAFE_DEGRADED reason=FALSE_ZERO_ANOMALY effDepth=64 kedaHttp=503 ready=True active=False fallback=False hpa=1/10/cur=5/des=5 workerSpec=5
+2026-11-26T18:07:18.889Z [F5/fault] t=40.07s redis=44 msHttp=200 adapter=DEGRADED/SAFE_DEGRADED reason=FALSE_ZERO_ANOMALY effDepth=64 kedaHttp=503 ready=True active=True fallback=False hpa=1/10/cur=5/des=5 workerSpec=5
+2026-11-26T18:07:26.807Z [F5/fault] t=47.85s redis=40 msHttp=200 adapter=NORMAL/HEALTHY reason=NONE effDepth=0 kedaHttp=200 ready=True active=True fallback=False hpa=1/10/cur=5/des=5 workerSpec=5
+2026-11-26T18:07:34.187Z [F5/fault] t=55.77s redis=34 msHttp=200 adapter=NORMAL/HEALTHY reason=NONE effDepth=0 kedaHttp=200 ready=True active=True fallback=False hpa=1/10/cur=5/des=4 workerSpec=4
+2026-11-26T18:07:45.721Z [F5/fault] t=63.17s redis=28 msHttp=200 adapter=NORMAL/HEALTHY reason=NONE effDepth=0 kedaHttp=200 ready=True active=False fallback=False hpa=1/10/cur=5/des=4 workerSpec=4
+2026-11-26T18:07:45.731Z [F5] Restoring metric source (/api/fault/reset)...
+2026-11-26T18:07:45.850Z [F5] Reset response: {"failureMode":false,"latencyMs":0,"staleMode":false,"staleAgeSeconds":60,"falseZeroMode":false,"malformedMode":false,"lastFreshDepth":64,"failureStartedAt":"2026-11-26T17:57:18.971267831Z","lastRecoveredAt":"2026-11-26T17:58:15.065374048Z","lastOutageDurationMs":56094,"failureActivationCount":1,"timestamp":"2026-11-26T18:07:45.794323322Z"}
+2026-11-26T18:07:55.592Z [F5/recovery] t=75.84s redis=20 msHttp=200 adapter=NORMAL/HEALTHY reason=NONE effDepth=22 kedaHttp=200 ready=True active=True fallback=False hpa=1/10/cur=4/des=3 workerSpec=3
+2026-11-26T18:08:26.879Z [F5 SUMMARY] degraded=True kedaFallback=False notZero=False minWorker=1 maxWorker=5 processed=70/70 dlq=0 safetyPass=False

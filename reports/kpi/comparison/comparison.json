@@ -1,0 +1,83 @@
+{
+  "generatedAt" : "2026-11-26T19:37:43.990381900Z",
+  "syntheticFixture" : false,
+  "rubricVersion" : "KPI2-RUBRIC-v1.0.0",
+  "rubricChecksum" : "fa51f5719309ef1dac9e8e53eb444b921e20c7d05b2393952e38e2d935500b32",
+  "o2Executed" : true,
+  "o3Executed" : false,
+  "o2ConfigurationVersion" : "keda-2.21.0+k8s-authoritative-v1",
+  "o3ConfigurationVersion" : "keda-2.21.0+k8s-authoritative-v1",
+  "kpis" : [ {
+    "kpi" : "KPI-1",
+    "title" : "Safe behaviour under metric failure",
+    "o2Status" : "FAIL",
+    "o2Value" : 90.0,
+    "o2MeasuredTrials" : 10,
+    "o3Status" : "NOT_EXECUTED_INSUFFICIENT_EVIDENCE",
+    "o3Value" : null,
+    "o3MeasuredTrials" : 0,
+    "unit" : "% safe trials",
+    "delta" : null,
+    "syntheticFixture" : false
+  }, {
+    "kpi" : "KPI-2",
+    "title" : "Work accumulated during blindness",
+    "o2Status" : "INSUFFICIENT_EVIDENCE",
+    "o2Value" : null,
+    "o2MeasuredTrials" : 10,
+    "o3Status" : "NOT_EXECUTED_INSUFFICIENT_EVIDENCE",
+    "o3Value" : null,
+    "o3MeasuredTrials" : 0,
+    "unit" : "score (0-100)",
+    "delta" : null,
+    "syntheticFixture" : false
+  }, {
+    "kpi" : "KPI-3",
+    "title" : "Scaling responsiveness",
+    "o2Status" : "INSUFFICIENT_EVIDENCE",
+    "o2Value" : 74504.0,
+    "o2MeasuredTrials" : 6,
+    "o3Status" : "NOT_EXECUTED_INSUFFICIENT_EVIDENCE",
+    "o3Value" : null,
+    "o3MeasuredTrials" : 0,
+    "unit" : "ms (p95)",
+    "delta" : null,
+    "syntheticFixture" : false
+  }, {
+    "kpi" : "KPI-4",
+    "title" : "Successful recovery rate under fault injection",
+    "o2Status" : "INSUFFICIENT_EVIDENCE",
+    "o2Value" : 100.0,
+    "o2MeasuredTrials" : 8,
+    "o3Status" : "NOT_EXECUTED_INSUFFICIENT_EVIDENCE",
+    "o3Value" : null,
+    "o3MeasuredTrials" : 0,
+    "unit" : "% recovered",
+    "delta" : null,
+    "syntheticFixture" : false
+  }, {
+    "kpi" : "KPI-5",
+    "title" : "Service error rate at declared load",
+    "o2Status" : "INSUFFICIENT_EVIDENCE",
+    "o2Value" : null,
+    "o2MeasuredTrials" : 0,
+    "o3Status" : "NOT_EXECUTED_INSUFFICIENT_EVIDENCE",
+    "o3Value" : null,
+    "o3MeasuredTrials" : 0,
+    "unit" : "% errors",
+    "delta" : null,
+    "syntheticFixture" : false
+  }, {
+    "kpi" : "KPI-6",
+    "title" : "Request latency p95",
+    "o2Status" : "INSUFFICIENT_EVIDENCE",
+    "o2Value" : null,
+    "o2MeasuredTrials" : 0,
+    "o3Status" : "NOT_EXECUTED_INSUFFICIENT_EVIDENCE",
+    "o3Value" : null,
+    "o3MeasuredTrials" : 0,
+    "unit" : "ms (p95)",
+    "delta" : null,
+    "syntheticFixture" : false
+  } ]
+}

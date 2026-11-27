@@ -1,0 +1,291 @@
+﻿2026-11-26T17:18:02.710Z === Starting Normal Workload Experiment (D1=0, D2=10, D3=30, D4=70, D5=100, jobSleepMs=2800) ===
+2026-11-26T17:18:11.294Z Port-forwards healthy: producer=UP metricSource=UP adapter=UP worker=UP
+2026-11-26T17:18:18.232Z ------------------------------------------------------------
+2026-11-26T17:18:18.237Z Condition D1: Target initial queue depth = 0
+2026-11-26T17:18:33.606Z [D1/precondition] t=0.09s redisDepth=0 msDepth=0 adapterMode=NORMAL effective=0 kedaActive=False fallback=False hpaDesired=1 hpaCurrent=1 workerSpec=1 workerReady=1 processedUnique=0 workerCpu=6.01% workerMem=182.3MB
+2026-11-26T17:18:47.931Z [D1/observe] t=13.97s redisDepth=0 msDepth=0 adapterMode=NORMAL effective=0 kedaActive=False fallback=False hpaDesired=1 hpaCurrent=1 workerSpec=1 workerReady=1 processedUnique=0 workerCpu=5.5% workerMem=182.5MB
+2026-11-26T17:19:18.289Z [D1/observe] t=27.86s redisDepth=0 msDepth=0 adapterMode=NORMAL effective=0 kedaActive=False fallback=False hpaDesired=1 hpaCurrent=1 workerSpec=1 workerReady=1 processedUnique=0 workerCpu=4.28% workerMem=182.8MB
+2026-11-26T17:19:35.836Z [D1/observe] t=58.59s redisDepth=0 msDepth=0 adapterMode=NORMAL effective=0 kedaActive=False fallback=False hpaDesired=1 hpaCurrent=1 workerSpec=1 workerReady=1 processedUnique=0 workerCpu=1.6% workerMem=183.5MB
+2026-11-26T17:19:49.764Z [D1/observe] t=75.74s redisDepth=0 msDepth=0 adapterMode=NORMAL effective=0 kedaActive=False fallback=False hpaDesired=1 hpaCurrent=1 workerSpec=1 workerReady=1 processedUnique=0 workerCpu=0.62% workerMem=183.7MB
+2026-11-26T17:19:50.149Z Condition D1 SUMMARY: maxQueue=0 maxHpaDesired=1 maxReady=1 finalReplicas=1 processed=0/0 peakCpu=6.01% peakMem=183.7MB minFloorOk=True
+2026-11-26T17:19:50.300Z ------------------------------------------------------------
+2026-11-26T17:19:50.341Z Condition D2: Target initial queue depth = 10
+2026-11-26T17:20:01.763Z [D2/precondition] t=0s redisDepth=0 msDepth=0 adapterMode=NORMAL effective=0 kedaActive=False fallback=False hpaDesired=1 hpaCurrent=1 workerSpec=1 workerReady=1 processedUnique=0 workerCpu=3.46% workerMem=183.9MB
+2026-11-26T17:20:05.102Z Submitted 10 jobs via scripts/run-load.ps1 at 2026-11-26T17:20:01.771Z: {
+    "jobsCreated":  10,
+    "jobIds":  [
+                   "97d6a922-9ccd-491e-93b5-ac6e91d107f4",
+                   "dc3f920b-ffdd-4832-bc90-7282448a7e5d",
+                   "d1d46f69-fc1f-4ca9-a2d8-15290326adc0",
+                   "c220b8d5-ce66-4207-a36a-10e47c527066",
+                   "c20bda2c-b9fc-4dd7-8e4f-304082124d0e",
+                   "c7f0c3f6-f087-4599-8fdb-a307782e12d7",
+                   "e06e07a4-4599-41b7-8f8c-1c949e40ff92",
+                   "20a0afa7-3389-42da-b9de-f4b284fdd8b2",
+                   "1e49be87-2a62-466b-816d-2449c26676a4",
+                   "cc1f3649-2927-4530-afee-60894aa37ed1"
+               ],
+    "queueKey":  "jobs",
+    "queueDepth":  10,
+    "submittedAt":  "2026-11-26T17:20:04.441021031Z"
+}
+2026-11-26T17:20:15.464Z [D2/submitted] t=9.62s redisDepth=8 msDepth=9 adapterMode=NORMAL effective=0 kedaActive=False fallback=False hpaDesired=1 hpaCurrent=1 workerSpec=1 workerReady=1 processedUnique=2 workerCpu=7.96% workerMem=185.7MB
+2026-11-26T17:20:26.990Z [D2/active] t=24s redisDepth=0 msDepth=2 adapterMode=NORMAL effective=2 kedaActive=False fallback=False hpaDesired=1 hpaCurrent=1 workerSpec=1 workerReady=1 processedUnique=10 workerCpu=0.59% workerMem=185.7MB
+2026-11-26T17:20:27.000Z Condition D2 drained 0 remaining queueDepth, uniqueProcessed=10/10 at 2026-11-26T17:20:26.999Z
+2026-11-26T17:20:31.816Z [D2/cooldown] t=31.5s redisDepth=0 msDepth=0 adapterMode=NORMAL effective=0 kedaActive=False fallback=False hpaDesired=1 hpaCurrent=1 workerSpec=1 workerReady=1 processedUnique=10 workerCpu=0.52% workerMem=185.7MB
+2026-11-26T17:20:31.841Z Condition D2 SUMMARY: maxQueue=8 maxHpaDesired=1 maxReady=1 finalReplicas=1 processed=10/10 peakCpu=7.96% peakMem=185.7MB minFloorOk=True
+2026-11-26T17:20:31.846Z ------------------------------------------------------------
+2026-11-26T17:20:31.854Z Condition D3: Target initial queue depth = 30
+2026-11-26T17:20:39.815Z [D3/precondition] t=0s redisDepth=0 msDepth=0 adapterMode=NORMAL effective=0 kedaActive=False fallback=False hpaDesired=1 hpaCurrent=1 workerSpec=1 workerReady=1 processedUnique=0 workerCpu=1.96% workerMem=185.7MB
+2026-11-26T17:20:40.072Z Submitted 30 jobs via scripts/run-load.ps1 at 2026-11-26T17:20:39.833Z: {
+    "jobsCreated":  30,
+    "jobIds":  [
+                   "f9546880-917b-44c6-bf11-f586f90090b7",
+                   "516ba00b-29f5-4dea-b5ad-e43572e42f10",
+                   "d73f5acd-f51f-4a05-9ec0-25cd72af2cd7",
+                   "8741f00e-e824-4623-bccc-95fc8dfe6868",
+                   "f29e6fe5-c2d8-43aa-81bf-c543a5896d95",
+                   "55f29f9f-4f29-4888-85ca-0296a61859d1",
+                   "75973486-09b5-489d-957d-77e636814f67",
+                   "d7768425-1380-476a-9ef9-4e609c6934f1",
+                   "81bdbfba-e609-4dff-9906-23f14c21d450",
+                   "39142048-30c2-499e-b95f-c26a372d979d",
+                   "c323f076-41bf-4243-be55-41cf932038b1",
+                   "ca6ab72e-d66e-496b-ae6d-09cced479a25",
+                   "1f31c041-6631-408a-b05f-f455e06f5b22",
+                   "72904cdb-a0e3-455b-8e28-fbcccdd05f87",
+                   "2728ce60-c176-4481-b0f6-aca65500b607",
+                   "61c5af0a-de6c-40f2-89bd-16b95771b5c8",
+                   "03aa3d21-9fd4-469c-8041-92d10c667d5f",
+                   "50d562b8-fe74-4220-95bf-a3afc42758ed",
+                   "61a24be5-5a36-41db-945e-971c2e3923be",
+                   "b8a1bd3c-fee4-4d33-b1f6-6c4cda319006",
+                   "c68e761d-a865-4a0e-b73c-4fac119ed842",
+                   "806ff1b3-abc9-43e6-b82b-e60ebdecc9cf",
+                   "d5277e4c-1023-4c31-9b56-8cc302f2be5e",
+                   "e530bc9d-f9ca-4a9c-9ec0-af017495b33f",
+                   "45160a51-f123-4bb2-9797-949b76b662e5",
+                   "afd49971-e3de-4013-bad3-f31c4af336be",
+                   "c9a12db2-41b9-4f7d-8426-515c11cb1730",
+                   "16c20765-722f-45fb-89e4-2c07b4576476",
+                   "7c8fa144-8cdb-4820-943c-e0885840f59f",
+                   "4b1da2c7-df66-4a0f-8669-153ce1dbf3d6"
+               ],
+    "queueKey":  "jobs",
+    "queueDepth":  30,
+    "submittedAt":  "2026-11-26T17:20:39.978972591Z"
+}
+2026-11-26T17:20:46.396Z [D3/submitted] t=5.52s redisDepth=28 msDepth=28 adapterMode=NORMAL effective=0 kedaActive=False fallback=False hpaDesired=1 hpaCurrent=1 workerSpec=1 workerReady=1 processedUnique=2 workerCpu=7.27% workerMem=185.7MB
+2026-11-26T17:20:54.423Z [D3/active] t=15.85s redisDepth=22 msDepth=22 adapterMode=NORMAL effective=22 kedaActive=False fallback=False hpaDesired=1 hpaCurrent=1 workerSpec=3 workerReady=1 processedUnique=8 workerCpu=0.9% workerMem=185.7MB
+2026-11-26T17:21:08.188Z [D3/active] t=23.89s redisDepth=14 msDepth=16 adapterMode=NORMAL effective=16 kedaActive=True fallback=False hpaDesired=3 hpaCurrent=1 workerSpec=3 workerReady=1 processedUnique=16 workerCpu=101.51% workerMem=252.06MB
+2026-11-26T17:21:19.216Z [D3/active] t=37.64s redisDepth=6 msDepth=6 adapterMode=NORMAL effective=8 kedaActive=True fallback=False hpaDesired=2 hpaCurrent=3 workerSpec=2 workerReady=1 processedUnique=24 workerCpu=96.91% workerMem=267.13MB
+2026-11-26T17:21:30.054Z [D3/active] t=48.66s redisDepth=0 msDepth=0 adapterMode=NORMAL effective=0 kedaActive=False fallback=False hpaDesired=1 hpaCurrent=2 workerSpec=1 workerReady=1 processedUnique=30 workerCpu=88.79% workerMem=293MB
+2026-11-26T17:21:30.184Z Condition D3 drained 0 remaining queueDepth, uniqueProcessed=30/30 at 2026-11-26T17:21:30.175Z
+2026-11-26T17:21:40.941Z [D3/cooldown] t=55.92s redisDepth=0 msDepth=0 adapterMode=NORMAL effective=0 kedaActive=False fallback=False hpaDesired=1 hpaCurrent=2 workerSpec=1 workerReady=1 processedUnique=30 workerCpu=101.89% workerMem=321.1MB
+2026-11-26T17:21:40.969Z Condition D3 SUMMARY: maxQueue=28 maxHpaDesired=3 maxReady=1 finalReplicas=1 processed=30/30 peakCpu=101.89% peakMem=321.1MB minFloorOk=True
+2026-11-26T17:21:41.003Z ------------------------------------------------------------
+2026-11-26T17:21:41.049Z Condition D4: Target initial queue depth = 70
+2026-11-26T17:21:49.083Z [D4/precondition] t=0s redisDepth=0 msDepth=0 adapterMode=NORMAL effective=0 kedaActive=False fallback=False hpaDesired=1 hpaCurrent=1 workerSpec=1 workerReady=1 processedUnique=0 workerCpu=103.18% workerMem=339.1MB
+2026-11-26T17:21:49.337Z Submitted 70 jobs via scripts/run-load.ps1 at 2026-11-26T17:21:49.094Z: {
+    "jobsCreated":  70,
+    "jobIds":  [
+                   "4de66d70-e085-4f6e-b02f-df3359c265d2",
+                   "46cd3fd0-b45d-4a88-93eb-bdad8490d59e",
+                   "d2357be6-7ce9-4ae4-820d-1cc550bddec9",
+                   "152a5d16-7c57-4fac-911e-8a6966803117",
+                   "af013380-4ee2-41af-a0e9-c5fe57e37d93",
+                   "60eea3b5-d443-4ded-b104-c3d6c71e9d5f",
+                   "f5625540-8b6a-4fa6-96b0-e91d94c30eb8",
+                   "ded0df0f-e074-4129-a0f9-c0f9cac3d2c9",
+                   "988644d4-46dd-4c25-b947-3aa01f79d42c",
+                   "8a835603-dae9-4c34-80b4-d2d7b2ae3881",
+                   "77a4b01f-bf06-4705-a26c-73f06f9904c0",
+                   "1a54cd5a-4a69-425e-b24b-31276d56240b",
+                   "8399ac70-0255-400d-86bd-c41271cb5632",
+                   "e84e2e34-23a2-4003-9597-5fcbbdfd7363",
+                   "a0f3e9c2-8b9d-47ff-8ae6-a04514e81c6d",
+                   "efdcab19-2f8d-46ae-a69f-78a65b546866",
+                   "fb1ad1cd-f12c-4f45-9ca0-937427d35093",
+                   "23fb9a59-db04-4983-870e-db00002797c5",
+                   "d4adacdf-8ccd-4e60-af20-4fcef91a433d",
+                   "c3214d9b-7c9a-4d1e-8fb9-7ae1a2a936c2",
+                   "191b0a97-f9ca-4469-8942-b54c689d6187",
+                   "3ac31640-d293-4ceb-9dfa-9652f8be5931",
+                   "137f9518-c609-4a6f-bb55-830758392b40",
+                   "b1c734dd-5e2d-4af6-bad5-a40411f51a27",
+                   "dbb5cf49-b22c-4dac-a919-3b87f81a42a5",
+                   "223c3ab5-4b07-46f0-8ba3-dc15441057b4",
+                   "0af7b8c5-605d-4dde-a708-abafecae7aeb",
+                   "0ea4b366-e572-4f1a-9eb7-c2afc07cf136",
+                   "c6e66e9c-67cf-4ef0-8be9-c470d8d77bbd",
+                   "bc625ceb-2d2e-449a-9b22-2bef85088d74",
+                   "9049a457-29cb-4ba5-b30d-551423f7e2ef",
+                   "2a8ae0a1-80e3-4087-abef-b06825619876",
+                   "1edc01ea-0278-4e24-b4b4-b0c6573f14b4",
+                   "148340cb-f85d-422c-ad07-d010aeb08f4a",
+                   "da006478-6909-4690-a7ec-44f55700af20",
+                   "0fba078b-7d71-4bf8-beed-b9a8b39d3663",
+                   "f3bd2b32-dce4-4240-aa45-59daa171db7c",
+                   "04cbe713-1120-40c7-93f6-cf1383f9efcd",
+                   "ad99dfcb-5e76-49dd-8c1a-11d9708d4143",
+                   "8af5edfa-f3e2-479c-b417-ced1b7cfe348",
+                   "de65eb2d-f8d5-4c39-a457-f18c028170b8",
+                   "20369317-166a-44e5-855f-5aa18630c546",
+                   "ecc6c793-97ec-4c5f-bcce-b1e98ca25dd7",
+                   "a492e434-f326-46c1-88da-b14bf99551b6",
+                   "342349b7-e5af-4a1b-ba8f-54c9f5d712e3",
+                   "eca39ea8-f7d3-4b07-ab7d-98c45b6e0856",
+                   "a4a2e4dc-e6a3-4805-a063-303400a2dae0",
+                   "d0dbda37-83d7-4338-adcc-56077ccdf390",
+                   "a31886ef-f65e-435f-829a-bd35c42e3eb5",
+                   "cbdc5878-87ca-4828-9455-f7f8d064d5be",
+                   "b7bfda80-f00c-4718-a14f-b9d00ac29da6",
+                   "5c240f05-c756-4a03-b70a-3b98c09964b7",
+                   "b38d18cc-2064-4465-b02f-28cbdb6d9d76",
+                   "88713193-eb09-4dbf-a0e6-e66f35366958",
+                   "0a5172e9-d8ec-499d-8403-a3501d8e12e5",
+                   "cd6dd048-5fc7-4f4d-9644-9386a3c9ed86",
+                   "01b1671a-06d4-4abd-8e5b-ea5a47a2d4c6",
+                   "d1cb0089-4735-4008-a615-fb9311ff1956",
+                   "67e665b1-c610-47d2-83c3-674b66760f79",
+                   "f534da24-5be8-4bcd-af97-30e0a457d687",
+                   "bd83c702-1021-4559-bbe3-861b896f4a23",
+                   "07f32cc8-10aa-423f-9454-298ac99e281b",
+                   "ce219be0-7ae8-4255-bbce-97f84ff724e0",
+                   "89106908-bc24-4b62-865b-4094ef5de3b8",
+                   "024ff296-a509-4fbb-8603-95c676106a71",
+                   "8773142f-df1f-463b-a7d1-330a693d0a40",
+                   "43d6a06b-cc14-435a-ac89-664b14b49f8d",
+                   "b90abcaf-7e19-47ad-851d-41d23d45f01d",
+                   "c9cce152-6fe7-45a5-81e9-c3f982b85979",
+                   "d144ceae-ed33-428a-b661-4d3e7515dd32"
+               ],
+    "queueKey":  "jobs",
+    "queueDepth":  70,
+    "submittedAt":  "2026-11-26T17:21:49.204268565Z"
+}
+2026-11-26T17:21:58.023Z [D4/submitted] t=4.84s redisDepth=68 msDepth=68 adapterMode=NORMAL effective=0 kedaActive=False fallback=False hpaDesired=1 hpaCurrent=1 workerSpec=1 workerReady=1 processedUnique=1 workerCpu=8.31% workerMem=186.2MB
+2026-11-26T17:22:27.674Z [D4/active] t=17.41s redisDepth=56 msDepth=60 adapterMode=NORMAL effective=62 kedaActive=True fallback=False hpaDesired=6 hpaCurrent=5 workerSpec=6 workerReady=1 processedUnique=22 workerCpu=482.73% workerMem=557.02MB
+2026-11-26T17:23:45.857Z [D4/active] t=47.03s redisDepth=38 msDepth=40 adapterMode=NORMAL effective=42 kedaActive=True fallback=False hpaDesired=5 hpaCurrent=6 workerSpec=3 workerReady=1 processedUnique=70 workerCpu=4.54% workerMem=187.2MB
+2026-11-26T17:24:17.126Z [D4/active] t=125.24s redisDepth=0 msDepth=0 adapterMode=NORMAL effective=0 kedaActive=False fallback=False hpaDesired=1 hpaCurrent=1 workerSpec=1 workerReady=1 processedUnique=70 workerCpu=1.4% workerMem=187.3MB
+2026-11-26T17:24:17.231Z Condition D4 drained 0 remaining queueDepth, uniqueProcessed=70/70 at 2026-11-26T17:24:17.229Z
+2026-11-26T17:24:36.504Z [D4/cooldown] t=152.6s redisDepth=0 msDepth=0 adapterMode=NORMAL effective=0 kedaActive=False fallback=False hpaDesired=1 hpaCurrent=1 workerSpec=1 workerReady=1 processedUnique=70 workerCpu=0.53% workerMem=187.4MB
+2026-11-26T17:24:36.551Z Condition D4 SUMMARY: maxQueue=68 maxHpaDesired=6 maxReady=1 finalReplicas=1 processed=70/70 peakCpu=482.73% peakMem=557.02MB minFloorOk=True
+2026-11-26T17:24:36.562Z ------------------------------------------------------------
+2026-11-26T17:24:36.571Z Condition D5: Target initial queue depth = 100
+2026-11-26T17:24:54.068Z [D5/precondition] t=0s redisDepth=0 msDepth=0 adapterMode=NORMAL effective=0 kedaActive=False fallback=False hpaDesired=1 hpaCurrent=1 workerSpec=1 workerReady=1 processedUnique=0 workerCpu=4.96% workerMem=187.8MB
+2026-11-26T17:24:54.465Z Submitted 100 jobs via scripts/run-load.ps1 at 2026-11-26T17:24:54.096Z: {
+    "jobsCreated":  100,
+    "jobIds":  [
+                   "28f024b9-ca6f-4000-8723-8effecf41571",
+                   "8706b0ca-3086-4f76-860b-1a0619f85b85",
+                   "3ed390d2-188e-4522-a441-7c78fa42735f",
+                   "a42bd047-3e39-4364-a4e0-b67077797cbc",
+                   "83039494-a161-4085-8c6a-0d6fedb1475f",
+                   "c5291592-f412-4821-9d6d-df6d6c975648",
+                   "7b1ac844-9301-45ab-937e-7bf4a64fd437",
+                   "359923b9-29c9-42d0-989d-e9522635bbf3",
+                   "93533418-d923-4d73-8b12-5feee90fea7b",
+                   "43becbdb-da7c-4abf-a3c4-968b8346202a",
+                   "64f6b1d9-9636-4eb4-b3b9-bf08b02a564f",
+                   "b37a4107-8053-4edd-b7e5-31ec5105b1f3",
+                   "e8918727-b031-45d2-a359-cc0fd6ab5381",
+                   "97055989-93fa-4251-90a7-21f9605ed88f",
+                   "318e9fa7-30d4-4a6d-9da5-9b7311cd580c",
+                   "c9838327-8aff-4987-87f4-a17a41c3e5e2",
+                   "fb5d46df-948b-49a1-86b0-947275b30312",
+                   "52d37143-f31f-4a0a-b41d-c12e0e4ad2dd",
+                   "9e57547e-4c37-45e6-8f21-0a2c5075c9ee",
+                   "dbee7ea4-c0c0-4a61-8c40-3895b5575f01",
+                   "3c289dd4-fbee-465e-b9ef-5876913da3d6",
+                   "05a0cedb-fa24-4107-9e88-79f14e793c8e",
+                   "5996c772-9e5b-4816-948a-9e2e5178b53b",
+                   "b04d859f-2284-47e5-8fc6-9a0dfdbf01c7",
+                   "a912466f-4e89-4032-97b0-81c9263f213d",
+                   "621f725d-caec-4131-8d66-61f2fe5de9c6",
+                   "c327ee42-e141-4bee-bfb2-4cfece231f81",
+                   "6c39a537-9b94-4486-8050-3e795960a657",
+                   "ee45b530-549d-4076-bfad-7ee1cf38f58f",
+                   "0a7ad313-0625-4649-9a13-5f9d40754f11",
+                   "74dd1eed-52c7-48df-814f-2cc09285f8f5",
+                   "c8e3c3a1-707f-4aea-bcf1-05905461da90",
+                   "c70d9524-99ee-4552-8315-bb6f9a2f4cae",
+                   "7622ece7-fc61-44e2-93e8-cf7ba2d33daf",
+                   "a682e8ee-498c-4595-8144-ba880e19b40f",
+                   "5baeaf4f-1281-450e-b6ae-28c7656c76e5",
+                   "527b186d-ac66-407d-9b44-e9021d46d1b0",
+                   "58dabc5d-5c46-4160-9eaa-8dc032203eb4",
+                   "d0940a81-9217-44be-bdb2-8b55a30f203a",
+                   "2cc3f939-c256-4bdc-92d2-6f392b63e73c",
+                   "f55a5d68-d38a-4c70-bdc2-2ed052fd8ee0",
+                   "f9f9eaf7-7b79-4e61-92f3-72ba452643bc",
+                   "62e4df7b-056b-4b14-8b38-ece135b8b8db",
+                   "aa55510d-2859-4ea3-b4b0-7dcc7373bd99",
+                   "db1e91fb-76c2-4541-9525-461220b7551f",
+                   "e4811236-9fd2-4bd7-8517-66b4aaeae7a9",
+                   "ad63a6d5-2fa7-4f51-b9ab-a6e89c1657c2",
+                   "2b7bbd0e-401c-4d8a-af79-c7e3274183e7",
+                   "04f8ab90-22bf-4aaf-9a19-0ba2baee0763",
+                   "96508738-a685-49bb-9c22-079eacad0722",
+                   "efbd63b7-66be-4c37-a3ca-f5a55828b287",
+                   "496c5661-7090-4c6e-ad60-d5c85e3a3f7b",
+                   "54c5b390-9829-4b29-96b7-86b711c1988a",
+                   "ea27199e-0e92-40f9-bb16-c2ac9409419e",
+                   "22aeddc0-c862-4a79-9c8e-e669e748e716",
+                   "828633cd-ac3c-4e54-91b4-1b2dedebfd19",
+                   "a4208729-78af-46b3-88a4-7da7e89f9171",
+                   "069e019b-a8ac-4566-9422-55734669460c",
+                   "29e32044-d4fb-4080-a637-d2960b0d9618",
+                   "84b45602-3602-4fec-8167-337ace807c67",
+                   "18c55f70-815b-4bf1-895a-2648e9e940f6",
+                   "1dab4b98-152c-402b-a99a-525b7b2de20f",
+                   "cc9688cd-fa61-4db6-8438-2db3e1ce5b0a",
+                   "e6d6e2a9-3955-46bd-8480-8ce1ab1221df",
+                   "65b2d617-ccbb-435e-83fe-215803f196e4",
+                   "b99bd0e6-ee85-452f-b829-e652c22454b1",
+                   "da3af32c-32c4-4d01-8eeb-8bdaf61349b9",
+                   "3fb906a6-5c11-4305-99ad-a4a8baaf7477",
+                   "9ffbea61-31f8-4ad3-b621-19ed8c14eba0",
+                   "9eae4e5f-9fda-49f8-998d-74884d757aae",
+                   "8578cbaa-555b-4951-8d1c-12d4a3cddb89",
+                   "5ed7f968-3b95-4a38-9d76-f908fae51398",
+                   "1d42fdb1-7113-4f2c-8410-13471ec36e5d",
+                   "3bf26e72-dd08-447a-9c79-fdf6f7b2363a",
+                   "54880581-fcc7-45cd-b22f-7493ecbd97b9",
+                   "713ac2c1-057e-4f28-9808-a72f9c147034",
+                   "9d390dc9-f070-4429-b030-a5928e23d263",
+                   "b1bd3761-ec0d-446f-9d7b-7955f34863f5",
+                   "79e28b7e-28e3-4a49-8c1b-bfd32e4cfba4",
+                   "767581e1-f119-4ae9-95e1-6641c2f8bf51",
+                   "7b85d3dc-4257-49d5-96ea-5678ae921cbc",
+                   "18c96182-61b2-4ade-aa3e-229c08927476",
+                   "b002fa6d-f10f-4941-b2d3-d2d81caebba2",
+                   "13a956ad-013f-45eb-a1a5-ebe49184ec4c",
+                   "e200db43-6b46-47ce-9cdf-8e0dbf93e29c",
+                   "4705300a-f49f-496c-8710-683a09994609",
+                   "f3350ebd-c69a-4451-baa9-273c6fdedd66",
+                   "5d886ed3-dbd6-49c9-bc4e-707f77e96d85",
+                   "335c3ea0-32dc-4586-8468-e8b65fa4b26d",
+                   "7076cd55-88a7-479f-8ae9-366762cab47d",
+                   "21c37872-c5dc-4b23-9a85-e5ccb1bff227",
+                   "b1ecee56-f18a-4706-bae3-552f31e88073",
+                   "c699566d-3409-48ec-81a1-71379968a5ef",
+                   "8ed3de8f-7136-4a19-aa3c-fdd3b13d99d0",
+                   "66cf87aa-aa87-426b-909e-d21a07cef412",
+                   "fddfaa22-1149-4e6d-aff6-0bb02ae5b08b",
+                   "96e8e90c-f918-4f99-961a-c7dc1b59f82f",
+                   "b6f50872-3051-4787-992b-0ec92b4af7bc",
+                   "1983c1f2-8193-4dab-b824-e34ae62a3043",
+                   "87649a4e-b3a5-47c2-ae48-436db40c70c1"
+               ],
+    "queueKey":  "jobs",
+    "queueDepth":  100,
+    "submittedAt":  "2026-11-26T17:24:54.329920484Z"
+}
+2026-11-26T17:25:36.305Z [D5/submitted] t=13.48s redisDepth=92 msDepth=98 adapterMode=NORMAL effective=0 kedaActive=True fallback=False hpaDesired=9 hpaCurrent=5 workerSpec=9 workerReady=1 processedUnique=24 workerCpu=394.3% workerMem=605.85MB
+2026-11-26T17:26:11.801Z [D5/active] t=59.48s redisDepth=66 msDepth=68 adapterMode=NORMAL effective=70 kedaActive=True fallback=False hpaDesired=7 hpaCurrent=8 workerSpec=6 workerReady=1 processedUnique=46 workerCpu=531.13% workerMem=852.87MB
+2026-11-26T17:27:11.994Z [D5/active] t=94.84s redisDepth=42 msDepth=46 adapterMode=NORMAL effective=46 kedaActive=True fallback=False hpaDesired=3 hpaCurrent=4 workerSpec=2 workerReady=2 processedUnique=100 workerCpu=2.56% workerMem=369MB
+2026-11-26T17:27:51.924Z [D5/active] t=155.12s redisDepth=0 msDepth=0 adapterMode=NORMAL effective=0 kedaActive=False fallback=False hpaDesired=1 hpaCurrent=1 workerSpec=1 workerReady=1 processedUnique=100 workerCpu=0.52% workerMem=189.2MB
+2026-11-26T17:27:51.937Z Condition D5 drained 0 remaining queueDepth, uniqueProcessed=100/100 at 2026-11-26T17:27:51.936Z
+2026-11-26T17:27:58.128Z [D5/cooldown] t=190.93s redisDepth=0 msDepth=0 adapterMode=NORMAL effective=0 kedaActive=False fallback=False hpaDesired=1 hpaCurrent=1 workerSpec=1 workerReady=1 processedUnique=100 workerCpu=2.76% workerMem=189.3MB
+2026-11-26T17:27:58.174Z Condition D5 SUMMARY: maxQueue=92 maxHpaDesired=9 maxReady=2 finalReplicas=1 processed=100/100 peakCpu=531.13% peakMem=852.87MB minFloorOk=True

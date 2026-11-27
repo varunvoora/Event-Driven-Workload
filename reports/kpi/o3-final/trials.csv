@@ -1,0 +1,1 @@
+trial_id,phase,condition,trial_index,status,started_at,finished_at,request_latency_ms,scaling_responsiveness_ms,http_requests_total,http_requests_failed,recovered,safety_violated,worker_cpu_pct,worker_mem_mb,worker_replicas_observed,redis_queue_depth_peak,unseen_accumulated_work,synthetic_fixture,evidence_source,notes

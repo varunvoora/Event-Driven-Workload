@@ -1,0 +1,43 @@
+﻿2026-11-27T06:54:48.648Z === STEP 1: Verify Service Startup, Endpoints, Readiness, and Actuator Telemetry ===
+2026-11-27T06:54:49.075Z Endpoints:
+NAME                         ENDPOINTS          AGE
+metric-reliability-adapter   10.244.0.11:8080   35h
+metric-source                10.244.0.7:8080    35h
+redis                        10.244.0.6:6379    35h
+worker-service               10.244.0.8:8080    35h
+workload-producer            10.244.0.10:8080   35h
+2026-11-27T06:55:00.049Z Health UP check: producer=UP metricSource=UP adapter=UP worker=UP
+2026-11-27T06:55:00.069Z Actuator metric names count: producer=53 metricSource=53 adapter=53 worker=53
+2026-11-27T06:55:04.930Z Single job submitted via POST /api/jobs -> jobId=491ea64b-1529-42bc-b498-05cd37fb4600 queueKey=jobs
+2026-11-27T06:55:07.724Z Verified processed idempotency key in Redis: jobs:processed:491ea64b-1529-42bc-b498-05cd37fb4600
+2026-11-27T06:55:07.731Z === AC-1: Normal Queue-Based Autoscaling ===
+2026-11-27T06:55:10.317Z [AC-1] Submitted 45 jobs: created=45 queueDepth=45
+2026-11-27T06:55:17.158Z [AC-1] q=41 msDepth=41 adp=NORMAL/eff=41 kedaHttp=200 active=True fb=False wSpec=5 hpaDes=5
+2026-11-27T06:55:22.943Z [AC-1] q=35 msDepth=35 adp=NORMAL/eff=37 kedaHttp=200 active=True fb=False wSpec=5 hpaDes=5
+2026-11-27T06:55:29.336Z [AC-1] q=31 msDepth=31 adp=NORMAL/eff=33 kedaHttp=200 active=True fb=False wSpec=5 hpaDes=4
+2026-11-27T06:55:34.768Z [AC-1] q=27 msDepth=26 adp=NORMAL/eff=27 kedaHttp=200 active=True fb=False wSpec=4 hpaDes=4
+2026-11-27T06:55:40.450Z [AC-1] q=22 msDepth=22 adp=NORMAL/eff=23 kedaHttp=200 active=True fb=False wSpec=4 hpaDes=4
+2026-11-27T06:55:46.662Z [AC-1] q=17 msDepth=17 adp=NORMAL/eff=17 kedaHttp=200 active=True fb=False wSpec=3 hpaDes=3
+2026-11-27T06:55:52.195Z [AC-1] q=13 msDepth=13 adp=NORMAL/eff=13 kedaHttp=200 active=True fb=False wSpec=3 hpaDes=3
+2026-11-27T06:55:57.416Z [AC-1] q=9 msDepth=9 adp=NORMAL/eff=10 kedaHttp=200 active=True fb=False wSpec=3 hpaDes=3
+2026-11-27T06:56:04.814Z [AC-1] q=4 msDepth=3 adp=NORMAL/eff=5 kedaHttp=200 active=True fb=False wSpec=2 hpaDes=2
+2026-11-27T06:56:10.919Z [AC-1] q=0 msDepth=0 adp=NORMAL/eff=0 kedaHttp=200 active=True fb=False wSpec=2 hpaDes=2
+2026-11-27T06:56:13.796Z === AC-2 / AC-3 / AC-4 Combined Continuous Lifecycle Test ===
+2026-11-27T06:56:25.921Z [AC-2] Injected HTTP 503 failure at q=57; metric-source /health -> HTTP 503
+2026-11-27T06:56:31.194Z [AC-2/AC-3 poll=1] q=55 msHttp=503 adp=DEGRADED/DEGRADED_STALE/eff=57 kedaHttp=200 fb=False wSpec=5 wReady=1 hpaDes=5
+2026-11-27T06:56:36.484Z [AC-2/AC-3 poll=2] q=51 msHttp=503 adp=DEGRADED/SAFE_DEGRADED/eff=57 kedaHttp=503 fb=False wSpec=5 wReady=1 hpaDes=5
+2026-11-27T06:56:41.931Z [AC-2/AC-3 poll=3] q=47 msHttp=503 adp=DEGRADED/SAFE_DEGRADED/eff=57 kedaHttp=503 fb=False wSpec=5 wReady=1 hpaDes=5
+2026-11-27T06:56:47.381Z [AC-2/AC-3 poll=4] q=43 msHttp=503 adp=DEGRADED/SAFE_DEGRADED/eff=57 kedaHttp=503 fb=False wSpec=5 wReady=1 hpaDes=5
+2026-11-27T06:56:52.689Z [AC-2/AC-3 poll=5] q=39 msHttp=503 adp=DEGRADED/SAFE_DEGRADED/eff=57 kedaHttp=503 fb=False wSpec=5 wReady=1 hpaDes=5
+2026-11-27T06:56:57.886Z [AC-2/AC-3 poll=6] q=35 msHttp=503 adp=DEGRADED/SAFE_DEGRADED/eff=57 kedaHttp=503 fb=False wSpec=5 wReady=1 hpaDes=5
+2026-11-27T06:57:03.870Z [AC-2/AC-3 poll=7] q=31 msHttp=503 adp=DEGRADED/SAFE_DEGRADED/eff=57 kedaHttp=503 fb=True wSpec=5 wReady=1 hpaDes=5
+2026-11-27T06:57:03.893Z === AC-4: Recovery After Metric-Source Restoration ===
+2026-11-27T06:57:04.087Z [AC-4] Metric source restored (/api/fault/reset), /health -> HTTP 200
+2026-11-27T06:57:08.753Z [AC-4] q=29 adp=NORMAL/HEALTHY/eff=29 kedaHttp=200 fb=True wSpec=5
+2026-11-27T06:57:13.849Z [AC-4] q=25 adp=NORMAL/HEALTHY/eff=25 kedaHttp=200 fb=True wSpec=5
+2026-11-27T06:57:18.806Z [AC-4] q=21 adp=NORMAL/HEALTHY/eff=23 kedaHttp=200 fb=False wSpec=4
+2026-11-27T06:57:24.333Z [AC-4] q=17 adp=NORMAL/HEALTHY/eff=19 kedaHttp=200 fb=False wSpec=4
+2026-11-27T06:57:28.944Z [AC-4] q=13 adp=NORMAL/HEALTHY/eff=15 kedaHttp=200 fb=False wSpec=4
+2026-11-27T06:57:34.342Z [AC-4] q=11 adp=NORMAL/HEALTHY/eff=11 kedaHttp=200 fb=False wSpec=3
+2026-11-27T06:57:38.762Z [AC-4] q=5 adp=NORMAL/HEALTHY/eff=9 kedaHttp=200 fb=False wSpec=3
+2026-11-27T06:57:43.109Z [AC-4] q=0 adp=NORMAL/HEALTHY/eff=1 kedaHttp=200 fb=False wSpec=3

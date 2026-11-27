@@ -1,0 +1,2 @@
+phase=o3-final datasetId=o3-final-not-executed configVersion=keda-2.21.0+k8s-authoritative-v1 executed=false capturedAt=2026-11-26T19:37:43.967530Z
+[INFO] Phase o3-final NOT EXECUTED — awaiting approval.

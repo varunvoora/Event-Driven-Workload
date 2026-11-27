@@ -1,0 +1,37 @@
+{
+  "phase" : "O2_BASELINE",
+  "datasetId" : "o2-baseline-existing-evidence",
+  "configurationVersion" : "keda-2.21.0+k8s-authoritative-v1",
+  "clusterContext" : "docker-desktop",
+  "namespace" : "event-driven-workload",
+  "authoritativeManifestDir" : "k8s/",
+  "workloadProfile" : {
+    "normalSweepDepths" : "D1=0,D2=10,D3=30,D4=70,D5=100",
+    "faultBacklogJobs" : 70,
+    "highBacklogJobs" : 100,
+    "declaredLoadBatchSize" : 100,
+    "jobProcessingSleepMs" : 2500,
+    "warmupTrialsPerLatencyCondition" : 5
+  },
+  "resourceEnvelope" : {
+    "minReplicas" : 1,
+    "maxReplicas" : 10,
+    "targetQueuePerReplica" : 10,
+    "adapterFailureThreshold" : 3,
+    "kedaFallbackFailureThreshold" : 3,
+    "kedaFallbackReplicas" : 2,
+    "workerCpuRequest" : "100m",
+    "workerCpuLimit" : "500m",
+    "workerMemoryRequest" : "256Mi",
+    "workerMemoryLimit" : "512Mi"
+  },
+  "statisticalRequirements" : {
+    "minStochasticTrialsPerCondition" : 3,
+    "minMeasuredLatencyTrialsPerCondition" : 30,
+    "excludeWarmupMeasurements" : true,
+    "neverSubstituteMissingWithZero" : true
+  },
+  "capturedAt" : "2026-11-26T19:37:43.493497Z",
+  "syntheticFixture" : false,
+  "notes" : "Assembled strictly from verified existing O2 report artifacts without fabricating missing metrics."
+}

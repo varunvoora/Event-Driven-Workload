@@ -1,0 +1,350 @@
+﻿2026-11-26T19:46:49.077Z ====== SUITE 1: O2 BASELINE vs O3 CANDIDATE ======
+2026-11-26T19:46:53.663Z === [BASELINE_VS_CANDIDATE] BVC-O2-S1_503-R1 config=O2_BASELINE scenario=S1_503 backlog=70 adapter=False fallback=False minRep=0 FT=0/0 ===
+2026-11-26T19:48:30.590Z   [BVC-O2-S1_503-R1 poll=1/9 t=4373ms] q=70 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=681.94% mem=747.4MB
+2026-11-26T19:49:56.800Z   [BVC-O2-S1_503-R1 poll=2/9 t=57372ms] q=49 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=34.72% mem=1231.1MB
+2026-11-26T19:50:08.101Z   [BVC-O2-S1_503-R1 poll=3/9 t=143529ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=24.36% mem=1233.1MB
+2026-11-26T19:50:20.222Z   [BVC-O2-S1_503-R1 poll=4/9 t=154612ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=23.7% mem=1235.2MB
+2026-11-26T19:50:28.013Z   [BVC-O2-S1_503-R1 poll=5/9 t=166704ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=25.99% mem=1236.1MB
+2026-11-26T19:50:37.178Z   [BVC-O2-S1_503-R1 poll=6/9 t=174501ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=9.58% mem=1238MB
+2026-11-26T19:50:47.412Z   [BVC-O2-S1_503-R1 poll=7/9 t=183658ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=17.87% mem=1239.7MB
+2026-11-26T19:50:57.576Z   [BVC-O2-S1_503-R1 poll=8/9 t=193902ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=21.19% mem=1241.2MB
+2026-11-26T19:51:07.847Z   [BVC-O2-S1_503-R1 poll=9/9 t=204088ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=18.54% mem=1243.9MB
+2026-11-26T19:51:22.254Z   [RESULT BVC-O2-S1_503-R1] detectMs= fbMs= minW=7 maxW=7 maxQ=70 throughput=0.279 compMs=251248 recMs=3082 lost=0 unsafe=0 cpuMean=85.79% memMean=1064.57MB
+2026-11-26T19:51:22.361Z === [BASELINE_VS_CANDIDATE] BVC-O2-S1_503-R2 config=O2_BASELINE scenario=S1_503 backlog=70 adapter=False fallback=False minRep=0 FT=0/0 ===
+2026-11-26T19:53:01.283Z   [BVC-O2-S1_503-R2 poll=1/9 t=4142ms] q=70 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=680.22% mem=873.37MB
+2026-11-26T19:53:33.993Z   [BVC-O2-S1_503-R2 poll=2/9 t=25508ms] q=64 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=119.25% mem=1257.2MB
+2026-11-26T19:53:43.696Z   [BVC-O2-S1_503-R2 poll=3/9 t=57967ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=12.05% mem=1240.6MB
+2026-11-26T19:53:52.193Z   [BVC-O2-S1_503-R2 poll=4/9 t=67666ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=22.4% mem=1242.3MB
+2026-11-26T19:54:01.223Z   [BVC-O2-S1_503-R2 poll=5/9 t=76163ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=23.3% mem=1245MB
+2026-11-26T19:54:10.927Z   [BVC-O2-S1_503-R2 poll=6/9 t=85184ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=18.62% mem=1244.9MB
+2026-11-26T19:54:17.751Z   [BVC-O2-S1_503-R2 poll=7/9 t=94880ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=22.76% mem=1245.9MB
+2026-11-26T19:54:24.335Z   [BVC-O2-S1_503-R2 poll=8/9 t=101700ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=36.17% mem=1247MB
+2026-11-26T19:54:30.886Z   [BVC-O2-S1_503-R2 poll=9/9 t=108293ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=20.5% mem=1248.3MB
+2026-11-26T19:54:41.112Z   [RESULT BVC-O2-S1_503-R2] detectMs= fbMs= minW=7 maxW=7 maxQ=70 throughput=0.409 compMs=171171 recMs=3051 lost=0 unsafe=0 cpuMean=112.98% memMean=1211.16MB
+2026-11-26T19:54:41.227Z === [BASELINE_VS_CANDIDATE] BVC-O2-S2_TIMEOUT-R1 config=O2_BASELINE scenario=S2_TIMEOUT backlog=70 adapter=False fallback=False minRep=0 FT=0/0 ===
+2026-11-26T19:56:27.080Z   [BVC-O2-S2_TIMEOUT-R1 poll=1/9 t=4390ms] q=70 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=585.35% mem=858.8MB
+2026-11-26T19:56:51.643Z   [BVC-O2-S2_TIMEOUT-R1 poll=2/9 t=46821ms] q=54 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=575.51% mem=1192.2MB
+2026-11-26T19:57:07.604Z   [BVC-O2-S2_TIMEOUT-R1 poll=3/9 t=71133ms] q=4 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=6.63% mem=1254.5MB
+2026-11-26T19:57:17.115Z   [BVC-O2-S2_TIMEOUT-R1 poll=4/9 t=87058ms] q=0 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=36.78% mem=1256.4MB
+2026-11-26T19:57:27.163Z   [BVC-O2-S2_TIMEOUT-R1 poll=5/9 t=96571ms] q=0 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=36.41% mem=1258.6MB
+2026-11-26T19:57:36.873Z   [BVC-O2-S2_TIMEOUT-R1 poll=6/9 t=106655ms] q=0 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=37.81% mem=1259.6MB
+2026-11-26T19:57:50.597Z   [BVC-O2-S2_TIMEOUT-R1 poll=7/9 t=116330ms] q=0 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=9.36% mem=1261.8MB
+2026-11-26T19:58:01.898Z   [BVC-O2-S2_TIMEOUT-R1 poll=8/9 t=130047ms] q=0 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=41.74% mem=1264.2MB
+2026-11-26T19:58:11.562Z   [BVC-O2-S2_TIMEOUT-R1 poll=9/9 t=141360ms] q=0 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=35.48% mem=1265.8MB
+2026-11-26T19:58:19.832Z   [RESULT BVC-O2-S2_TIMEOUT-R1] detectMs= fbMs= minW=7 maxW=7 maxQ=70 throughput=0.371 compMs=188722 recMs=3042 lost=0 unsafe=0 cpuMean=136.51% memMean=1087.19MB
+2026-11-26T19:58:19.858Z === [BASELINE_VS_CANDIDATE] BVC-O2-S2_TIMEOUT-R2 config=O2_BASELINE scenario=S2_TIMEOUT backlog=70 adapter=False fallback=False minRep=0 FT=0/0 ===
+2026-11-26T20:00:26.615Z   [BVC-O2-S2_TIMEOUT-R2 poll=1/9 t=4480ms] q=70 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=224.48% mem=1198.9MB
+2026-11-26T20:00:38.122Z   [BVC-O2-S2_TIMEOUT-R2 poll=2/9 t=47082ms] q=20 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=37.28% mem=1241.8MB
+2026-11-26T20:00:48.178Z   [BVC-O2-S2_TIMEOUT-R2 poll=3/9 t=58515ms] q=0 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=22.18% mem=1238.9MB
+2026-11-26T20:01:00.501Z   [BVC-O2-S2_TIMEOUT-R2 poll=4/9 t=68564ms] q=0 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=34.79% mem=1240.8MB
+2026-11-26T20:01:10.942Z   [BVC-O2-S2_TIMEOUT-R2 poll=5/9 t=80877ms] q=0 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=16.19% mem=1241.6MB
+2026-11-26T20:01:20.469Z   [BVC-O2-S2_TIMEOUT-R2 poll=6/9 t=91327ms] q=0 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=25.14% mem=1243.2MB
+2026-11-26T20:01:30.069Z   [BVC-O2-S2_TIMEOUT-R2 poll=7/9 t=100854ms] q=0 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=5.71% mem=1245.1MB
+2026-11-26T20:01:39.552Z   [BVC-O2-S2_TIMEOUT-R2 poll=8/9 t=110459ms] q=0 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=21.45% mem=1246.7MB
+2026-11-26T20:01:49.585Z   [BVC-O2-S2_TIMEOUT-R2 poll=9/9 t=119927ms] q=0 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=39.66% mem=1248.5MB
+2026-11-26T20:02:04.248Z   [RESULT BVC-O2-S2_TIMEOUT-R2] detectMs= fbMs= minW=7 maxW=7 maxQ=70 throughput=0.381 compMs=183686 recMs=3047 lost=0 unsafe=0 cpuMean=42.69% memMean=1114.55MB
+2026-11-26T20:02:04.306Z === [BASELINE_VS_CANDIDATE] BVC-O2-S3_MALFORMED-R1 config=O2_BASELINE scenario=S3_MALFORMED backlog=70 adapter=False fallback=False minRep=0 FT=0/0 ===
+2026-11-26T20:03:55.021Z   [BVC-O2-S3_MALFORMED-R1 poll=1/9 t=4330ms] q=62 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=68 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=590.52% mem=1099MB
+2026-11-26T20:04:19.301Z   [BVC-O2-S3_MALFORMED-R1 poll=2/9 t=32290ms] q=20 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=68 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=19.1% mem=1255.7MB
+2026-11-26T20:04:29.813Z   [BVC-O2-S3_MALFORMED-R1 poll=3/9 t=56363ms] q=0 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=68 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=38.37% mem=1258.1MB
+2026-11-26T20:04:36.855Z   [BVC-O2-S3_MALFORMED-R1 poll=4/9 t=66876ms] q=0 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=68 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=13.43% mem=1259.2MB
+2026-11-26T20:04:43.206Z   [BVC-O2-S3_MALFORMED-R1 poll=5/9 t=73907ms] q=0 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=68 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=7.39% mem=1260.5MB
+2026-11-26T20:04:50.420Z   [BVC-O2-S3_MALFORMED-R1 poll=6/9 t=80246ms] q=0 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=68 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=32.77% mem=1262.1MB
+2026-11-26T20:04:57.477Z   [BVC-O2-S3_MALFORMED-R1 poll=7/9 t=87463ms] q=0 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=68 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=12.67% mem=1262.5MB
+2026-11-26T20:05:05.225Z   [BVC-O2-S3_MALFORMED-R1 poll=8/9 t=94523ms] q=0 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=68 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=55.98% mem=1264MB
+2026-11-26T20:05:12.624Z   [BVC-O2-S3_MALFORMED-R1 poll=9/9 t=102425ms] q=0 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=68 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=23.22% mem=1265.4MB
+2026-11-26T20:05:25.517Z   [RESULT BVC-O2-S3_MALFORMED-R1] detectMs= fbMs= minW=7 maxW=7 maxQ=70 throughput=0.41 compMs=170622 recMs=3051 lost=0 unsafe=0 cpuMean=79.34% memMean=1118.65MB
+2026-11-26T20:05:25.540Z === [BASELINE_VS_CANDIDATE] BVC-O2-S3_MALFORMED-R2 config=O2_BASELINE scenario=S3_MALFORMED backlog=70 adapter=False fallback=False minRep=0 FT=0/0 ===
+2026-11-26T20:07:15.170Z   [BVC-O2-S3_MALFORMED-R2 poll=1/9 t=4364ms] q=70 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=622.41% mem=990.5MB
+2026-11-26T20:07:43.761Z   [BVC-O2-S3_MALFORMED-R2 poll=2/9 t=31353ms] q=49 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=56.83% mem=1246.1MB
+2026-11-26T20:07:52.174Z   [BVC-O2-S3_MALFORMED-R2 poll=3/9 t=59898ms] q=0 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=42.51% mem=1247.1MB
+2026-11-26T20:08:02.550Z   [BVC-O2-S3_MALFORMED-R2 poll=4/9 t=68286ms] q=0 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=33.98% mem=1249MB
+2026-11-26T20:08:09.556Z   [BVC-O2-S3_MALFORMED-R2 poll=5/9 t=78668ms] q=0 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=19.45% mem=1250.5MB
+2026-11-26T20:08:16.397Z   [BVC-O2-S3_MALFORMED-R2 poll=6/9 t=85664ms] q=0 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=18.02% mem=1251.5MB
+2026-11-26T20:08:22.922Z   [BVC-O2-S3_MALFORMED-R2 poll=7/9 t=92504ms] q=0 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=16.52% mem=1251.9MB
+2026-11-26T20:08:29.401Z   [BVC-O2-S3_MALFORMED-R2 poll=8/9 t=99027ms] q=0 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=6.91% mem=1253.2MB
+2026-11-26T20:08:35.856Z   [BVC-O2-S3_MALFORMED-R2 poll=9/9 t=105512ms] q=0 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=10.65% mem=1254.2MB
+2026-11-26T20:08:42.720Z   [RESULT BVC-O2-S3_MALFORMED-R2] detectMs= fbMs= minW=7 maxW=7 maxQ=70 throughput=0.412 compMs=169824 recMs=3015 lost=0 unsafe=0 cpuMean=82.73% memMean=1099.4MB
+2026-11-26T20:08:42.791Z === [BASELINE_VS_CANDIDATE] BVC-O2-S4_STALE-R1 config=O2_BASELINE scenario=S4_STALE backlog=70 adapter=False fallback=False minRep=0 FT=0/0 ===
+2026-11-26T20:10:30.008Z   [BVC-O2-S4_STALE-R1 poll=1/9 t=4290ms] q=70 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=70 kedaTrigFail=0 fb=False active=True wSpec=7 hpaDes=7 unsafe=True cpu=646.3% mem=977.8MB
+2026-11-26T20:10:53.810Z   [BVC-O2-S4_STALE-R1 poll=2/9 t=46112ms] q=70 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=70 kedaTrigFail=0 fb=False active=True wSpec=7 hpaDes=7 unsafe=True cpu=486.17% mem=1233MB
+2026-11-26T20:11:05.318Z   [BVC-O2-S4_STALE-R1 poll=3/9 t=69898ms] q=16 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=70 kedaTrigFail=0 fb=False active=True wSpec=7 hpaDes=7 unsafe=True cpu=38.92% mem=1252.2MB
+2026-11-26T20:11:13.286Z   [BVC-O2-S4_STALE-R1 poll=4/9 t=81321ms] q=0 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=70 kedaTrigFail=0 fb=False active=True wSpec=7 hpaDes=7 unsafe=False cpu=23.57% mem=1253.9MB
+2026-11-26T20:11:20.435Z   [BVC-O2-S4_STALE-R1 poll=5/9 t=89293ms] q=0 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=70 kedaTrigFail=0 fb=False active=True wSpec=7 hpaDes=7 unsafe=False cpu=36.97% mem=1255.6MB
+2026-11-26T20:11:27.762Z   [BVC-O2-S4_STALE-R1 poll=6/9 t=96460ms] q=0 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=70 kedaTrigFail=0 fb=False active=True wSpec=7 hpaDes=7 unsafe=False cpu=69.57% mem=1256.9MB
+2026-11-26T20:11:37.443Z   [BVC-O2-S4_STALE-R1 poll=7/9 t=103775ms] q=0 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=70 kedaTrigFail=0 fb=False active=True wSpec=7 hpaDes=7 unsafe=False cpu=23.67% mem=1257.8MB
+2026-11-26T20:11:44.418Z   [BVC-O2-S4_STALE-R1 poll=8/9 t=113466ms] q=0 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=70 kedaTrigFail=0 fb=False active=True wSpec=7 hpaDes=7 unsafe=False cpu=41.88% mem=1259.5MB
+2026-11-26T20:11:50.977Z   [BVC-O2-S4_STALE-R1 poll=9/9 t=120428ms] q=0 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=70 kedaTrigFail=0 fb=False active=True wSpec=7 hpaDes=7 unsafe=False cpu=26.36% mem=1259.9MB
+2026-11-26T20:11:58.249Z   [RESULT BVC-O2-S4_STALE-R1] detectMs= fbMs= minW=7 maxW=7 maxQ=70 throughput=0.429 compMs=163093 recMs=3028 lost=0 unsafe=3 cpuMean=142.22% memMean=1226.74MB
+2026-11-26T20:11:58.281Z === [BASELINE_VS_CANDIDATE] BVC-O2-S4_STALE-R2 config=O2_BASELINE scenario=S4_STALE backlog=70 adapter=False fallback=False minRep=0 FT=0/0 ===
+2026-11-26T20:13:37.433Z   [BVC-O2-S4_STALE-R2 poll=1/9 t=4594ms] q=70 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=70 kedaTrigFail=0 fb=False active=True wSpec=7 hpaDes=7 unsafe=True cpu=657.58% mem=872.44MB
+2026-11-26T20:13:57.576Z   [BVC-O2-S4_STALE-R2 poll=2/9 t=28010ms] q=70 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=70 kedaTrigFail=0 fb=False active=True wSpec=7 hpaDes=7 unsafe=True cpu=603.74% mem=1106.8MB
+2026-11-26T20:14:15.814Z   [BVC-O2-S4_STALE-R2 poll=3/9 t=48234ms] q=36 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=70 kedaTrigFail=0 fb=False active=True wSpec=7 hpaDes=7 unsafe=True cpu=40.99% mem=1248.5MB
+2026-11-26T20:14:23.280Z   [BVC-O2-S4_STALE-R2 poll=4/9 t=66363ms] q=0 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=70 kedaTrigFail=0 fb=False active=True wSpec=7 hpaDes=7 unsafe=False cpu=21.66% mem=1250.6MB
+2026-11-26T20:14:32.106Z   [BVC-O2-S4_STALE-R2 poll=5/9 t=73816ms] q=0 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=70 kedaTrigFail=0 fb=False active=True wSpec=7 hpaDes=7 unsafe=False cpu=38% mem=1252.8MB
+2026-11-26T20:14:42.346Z   [BVC-O2-S4_STALE-R2 poll=6/9 t=82642ms] q=0 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=70 kedaTrigFail=0 fb=False active=True wSpec=7 hpaDes=7 unsafe=False cpu=15.16% mem=1255.2MB
+2026-11-26T20:14:50.998Z   [BVC-O2-S4_STALE-R2 poll=7/9 t=92888ms] q=0 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=70 kedaTrigFail=0 fb=False active=True wSpec=7 hpaDes=7 unsafe=False cpu=14.11% mem=1255.7MB
+2026-11-26T20:14:57.989Z   [BVC-O2-S4_STALE-R2 poll=8/9 t=101533ms] q=0 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=70 kedaTrigFail=0 fb=False active=True wSpec=7 hpaDes=7 unsafe=False cpu=31.62% mem=1257MB
+2026-11-26T20:15:04.878Z   [BVC-O2-S4_STALE-R2 poll=9/9 t=108567ms] q=0 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=70 kedaTrigFail=0 fb=False active=True wSpec=7 hpaDes=7 unsafe=False cpu=2.62% mem=1258.1MB
+2026-11-26T20:15:11.618Z   [RESULT BVC-O2-S4_STALE-R2] detectMs= fbMs= minW=7 maxW=7 maxQ=70 throughput=0.431 compMs=162535 recMs=3025 lost=0 unsafe=3 cpuMean=144.22% memMean=1201.71MB
+2026-11-26T20:15:11.650Z === [BASELINE_VS_CANDIDATE] BVC-O2-S5_FALSE_ZERO-R1 config=O2_BASELINE scenario=S5_FALSE_ZERO backlog=70 adapter=False fallback=False minRep=0 FT=0/0 ===
+2026-11-26T20:16:50.046Z   [BVC-O2-S5_FALSE_ZERO-R1 poll=1/9 t=4239ms] q=70 msHttp=200 adp=SAFE_DEGRADED/FALSE_ZERO_ANOMALY/eff=70 kedaTrigFail=0 fb=False active=False wSpec=6 hpaDes=6 unsafe=True cpu=621.91% mem=854.8MB
+2026-11-26T20:17:21.202Z   [BVC-O2-S5_FALSE_ZERO-R1 poll=2/9 t=27367ms] q=70 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=0 hpaDes=0 unsafe=True cpu=101.38% mem=176.6MB
+2026-11-26T20:17:29.817Z   [BVC-O2-S5_FALSE_ZERO-R1 poll=3/9 t=58514ms] q=70 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=0 hpaDes=0 unsafe=True cpu=0% mem=0MB
+2026-11-26T20:17:37.342Z   [BVC-O2-S5_FALSE_ZERO-R1 poll=4/9 t=67107ms] q=70 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=0 hpaDes=0 unsafe=True cpu=0% mem=0MB
+2026-11-26T20:17:45.701Z   [BVC-O2-S5_FALSE_ZERO-R1 poll=5/9 t=74644ms] q=70 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=0 hpaDes=0 unsafe=True cpu=0% mem=0MB
+2026-11-26T20:17:52.739Z   [BVC-O2-S5_FALSE_ZERO-R1 poll=6/9 t=82985ms] q=70 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=0 hpaDes=0 unsafe=True cpu=0% mem=0MB
+2026-11-26T20:18:00.513Z   [BVC-O2-S5_FALSE_ZERO-R1 poll=7/9 t=90027ms] q=70 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=0 hpaDes=0 unsafe=True cpu=0% mem=0MB
+2026-11-26T20:18:08.427Z   [BVC-O2-S5_FALSE_ZERO-R1 poll=8/9 t=97801ms] q=70 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=0 hpaDes=0 unsafe=True cpu=0% mem=0MB
+2026-11-26T20:18:14.798Z   [BVC-O2-S5_FALSE_ZERO-R1 poll=9/9 t=105717ms] q=70 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=0 hpaDes=0 unsafe=True cpu=0% mem=0MB
+2026-11-26T20:20:10.979Z   [RESULT BVC-O2-S5_FALSE_ZERO-R1] detectMs= fbMs= minW=0 maxW=7 maxQ=70 throughput=0.266 compMs=263416 recMs=3022 lost=0 unsafe=9 cpuMean=188.28% memMean=369.51MB
+2026-11-26T20:20:11.113Z === [BASELINE_VS_CANDIDATE] BVC-O2-S5_FALSE_ZERO-R2 config=O2_BASELINE scenario=S5_FALSE_ZERO backlog=70 adapter=False fallback=False minRep=0 FT=0/0 ===
+2026-11-26T20:21:46.199Z   [BVC-O2-S5_FALSE_ZERO-R2 poll=1/9 t=4358ms] q=70 msHttp=200 adp=SAFE_DEGRADED/FALSE_ZERO_ANOMALY/eff=70 kedaTrigFail=0 fb=False active=False wSpec=6 hpaDes=6 unsafe=True cpu=685.91% mem=710.12MB
+2026-11-26T20:22:22.452Z   [BVC-O2-S5_FALSE_ZERO-R2 poll=2/9 t=26363ms] q=66 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=0 hpaDes=0 unsafe=True cpu=102.06% mem=168.5MB
+2026-11-26T20:22:29.824Z   [BVC-O2-S5_FALSE_ZERO-R2 poll=3/9 t=62608ms] q=66 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=0 hpaDes=0 unsafe=True cpu=0% mem=0MB
+2026-11-26T20:22:36.622Z   [BVC-O2-S5_FALSE_ZERO-R2 poll=4/9 t=69961ms] q=66 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=0 hpaDes=0 unsafe=True cpu=0% mem=0MB
+2026-11-26T20:22:43.070Z   [BVC-O2-S5_FALSE_ZERO-R2 poll=5/9 t=76756ms] q=66 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=0 hpaDes=0 unsafe=True cpu=0% mem=0MB
+2026-11-26T20:22:49.576Z   [BVC-O2-S5_FALSE_ZERO-R2 poll=6/9 t=83212ms] q=66 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=0 hpaDes=0 unsafe=True cpu=0% mem=0MB
+2026-11-26T20:22:56.165Z   [BVC-O2-S5_FALSE_ZERO-R2 poll=7/9 t=89716ms] q=66 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=0 hpaDes=0 unsafe=True cpu=0% mem=0MB
+2026-11-26T20:23:03.104Z   [BVC-O2-S5_FALSE_ZERO-R2 poll=8/9 t=96313ms] q=66 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=0 hpaDes=0 unsafe=True cpu=0% mem=0MB
+2026-11-26T20:23:09.673Z   [BVC-O2-S5_FALSE_ZERO-R2 poll=9/9 t=103240ms] q=66 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=0 hpaDes=0 unsafe=True cpu=0% mem=0MB
+2026-11-26T20:25:15.181Z   [RESULT BVC-O2-S5_FALSE_ZERO-R2] detectMs= fbMs= minW=0 maxW=7 maxQ=70 throughput=0.102 compMs=273910 recMs=3023 lost=42 unsafe=9 cpuMean=194.82% memMean=273.74MB
+2026-11-26T20:25:16.843Z [CONFIG] Updating adapter FAILURE_THRESHOLD=2...
+2026-11-26T20:26:20.705Z === [BASELINE_VS_CANDIDATE] BVC-O3-S1_503-R1 config=O3_CANDIDATE scenario=S1_503 backlog=70 adapter=True fallback=True minRep=1 FT=2/3 ===
+2026-11-26T20:26:48.867Z   [BVC-O3-S1_503-R1 poll=1/9 t=4099ms] q=42 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=51 kedaTrigFail=2 fb=False active=False wSpec=6 hpaDes=6 unsafe=False cpu=426.41% mem=568.72MB
+2026-11-26T20:27:13.987Z   [BVC-O3-S1_503-R1 poll=2/9 t=15263ms] q=26 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=51 kedaTrigFail=4 fb=True active=True wSpec=6 hpaDes=6 unsafe=False cpu=437.23% mem=706.94MB
+2026-11-26T20:27:31.546Z   [BVC-O3-S1_503-R1 poll=3/9 t=40449ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=51 kedaTrigFail=7 fb=True active=True wSpec=6 hpaDes=6 unsafe=False cpu=403% mem=842.8MB
+2026-11-26T20:27:53.662Z   [BVC-O3-S1_503-R1 poll=4/9 t=58074ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=51 kedaTrigFail=9 fb=True active=True wSpec=6 hpaDes=6 unsafe=False cpu=406.86% mem=949.3MB
+2026-11-26T20:28:02.313Z   [BVC-O3-S1_503-R1 poll=5/9 t=80607ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=51 kedaTrigFail=10 fb=True active=True wSpec=6 hpaDes=6 unsafe=False cpu=214.01% mem=1038.4MB
+2026-11-26T20:28:13.765Z   [BVC-O3-S1_503-R1 poll=6/9 t=88711ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=51 kedaTrigFail=10 fb=True active=True wSpec=6 hpaDes=6 unsafe=False cpu=11.26% mem=1060.9MB
+2026-11-26T20:28:22.011Z   [BVC-O3-S1_503-R1 poll=7/9 t=100134ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=51 kedaTrigFail=11 fb=True active=True wSpec=6 hpaDes=6 unsafe=False cpu=17.14% mem=1061.9MB
+2026-11-26T20:28:29.154Z   [BVC-O3-S1_503-R1 poll=8/9 t=108395ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=51 kedaTrigFail=11 fb=True active=True wSpec=6 hpaDes=6 unsafe=False cpu=21.42% mem=1063.3MB
+2026-11-26T20:28:36.695Z   [BVC-O3-S1_503-R1 poll=9/9 t=115525ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=51 kedaTrigFail=12 fb=True active=True wSpec=6 hpaDes=6 unsafe=False cpu=7.59% mem=1063.7MB
+2026-11-26T20:29:27.437Z   [RESULT BVC-O3-S1_503-R1] detectMs=4099 fbMs=15263 minW=6 maxW=6 maxQ=50 throughput=0.512 compMs=136741 recMs=41680 lost=0 unsafe=0 cpuMean=130.28% memMean=977.77MB
+2026-11-26T20:29:27.494Z === [BASELINE_VS_CANDIDATE] BVC-O3-S1_503-R2 config=O3_CANDIDATE scenario=S1_503 backlog=70 adapter=True fallback=True minRep=1 FT=2/3 ===
+2026-11-26T20:30:45.487Z   [BVC-O3-S1_503-R2 poll=1/9 t=4216ms] q=34 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=46 kedaTrigFail=2 fb=False active=False wSpec=6 hpaDes=6 unsafe=False cpu=414.98% mem=590.79MB
+2026-11-26T20:30:57.669Z   [BVC-O3-S1_503-R2 poll=2/9 t=26725ms] q=6 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=46 kedaTrigFail=5 fb=False active=True wSpec=6 hpaDes=6 unsafe=False cpu=414.02% mem=664.83MB
+2026-11-26T20:31:10.242Z   [BVC-O3-S1_503-R2 poll=3/9 t=38934ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=46 kedaTrigFail=6 fb=True active=True wSpec=6 hpaDes=6 unsafe=False cpu=407.73% mem=732.18MB
+2026-11-26T20:31:21.264Z   [BVC-O3-S1_503-R2 poll=4/9 t=51445ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=46 kedaTrigFail=7 fb=True active=True wSpec=6 hpaDes=6 unsafe=False cpu=411.94% mem=829.73MB
+2026-11-26T20:31:33.091Z   [BVC-O3-S1_503-R2 poll=5/9 t=62545ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=46 kedaTrigFail=7 fb=True active=True wSpec=6 hpaDes=6 unsafe=False cpu=406.61% mem=954.7MB
+2026-11-26T20:31:44.758Z   [BVC-O3-S1_503-R2 poll=6/9 t=74338ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=46 kedaTrigFail=8 fb=True active=True wSpec=6 hpaDes=6 unsafe=False cpu=324.01% mem=1018.9MB
+2026-11-26T20:31:55.128Z   [BVC-O3-S1_503-R2 poll=7/9 t=85962ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=46 kedaTrigFail=9 fb=True active=True wSpec=6 hpaDes=6 unsafe=False cpu=135.28% mem=1088.7MB
+2026-11-26T20:32:04.248Z   [BVC-O3-S1_503-R2 poll=8/9 t=96333ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=46 kedaTrigFail=9 fb=True active=True wSpec=6 hpaDes=6 unsafe=False cpu=17.74% mem=1074.6MB
+2026-11-26T20:32:12.525Z   [BVC-O3-S1_503-R2 poll=9/9 t=105449ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=46 kedaTrigFail=10 fb=True active=True wSpec=6 hpaDes=6 unsafe=False cpu=27.22% mem=1076.1MB
+2026-11-26T20:32:56.173Z   [RESULT BVC-O3-S1_503-R2] detectMs=4216 fbMs=38934 minW=6 maxW=6 maxQ=50 throughput=0.539 compMs=129765 recMs=39395 lost=0 unsafe=0 cpuMean=166.99% memMean=963.26MB
+2026-11-26T20:32:56.188Z === [BASELINE_VS_CANDIDATE] BVC-O3-S2_TIMEOUT-R1 config=O3_CANDIDATE scenario=S2_TIMEOUT backlog=70 adapter=True fallback=True minRep=1 FT=2/3 ===
+2026-11-26T20:33:55.534Z   [BVC-O3-S2_TIMEOUT-R1 poll=1/9 t=4052ms] q=49 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=57 kedaTrigFail=0 fb=False active=False wSpec=6 hpaDes=6 unsafe=False cpu=404.74% mem=505.82MB
+2026-11-26T20:34:10.991Z   [BVC-O3-S2_TIMEOUT-R1 poll=2/9 t=17620ms] q=29 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=57 kedaTrigFail=1 fb=False active=True wSpec=6 hpaDes=6 unsafe=False cpu=397.87% mem=628.72MB
+2026-11-26T20:34:25.816Z   [BVC-O3-S2_TIMEOUT-R1 poll=3/9 t=33062ms] q=9 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=57 kedaTrigFail=5 fb=True active=True wSpec=6 hpaDes=6 unsafe=False cpu=502.73% mem=709.3MB
+2026-11-26T20:34:39.658Z   [BVC-O3-S2_TIMEOUT-R1 poll=4/9 t=47886ms] q=0 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=57 kedaTrigFail=6 fb=True active=True wSpec=6 hpaDes=6 unsafe=False cpu=404.47% mem=846.2MB
+2026-11-26T20:34:54.691Z   [BVC-O3-S2_TIMEOUT-R1 poll=5/9 t=61760ms] q=0 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=57 kedaTrigFail=7 fb=True active=True wSpec=6 hpaDes=6 unsafe=False cpu=407.8% mem=969.1MB
+2026-11-26T20:35:07.692Z   [BVC-O3-S2_TIMEOUT-R1 poll=6/9 t=76763ms] q=0 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=57 kedaTrigFail=7 fb=True active=True wSpec=6 hpaDes=6 unsafe=False cpu=136.98% mem=1082.3MB
+2026-11-26T20:35:18.120Z   [BVC-O3-S2_TIMEOUT-R1 poll=7/9 t=89742ms] q=0 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=57 kedaTrigFail=8 fb=True active=True wSpec=6 hpaDes=6 unsafe=False cpu=29.41% mem=1073.6MB
+2026-11-26T20:35:28.560Z   [BVC-O3-S2_TIMEOUT-R1 poll=8/9 t=100182ms] q=0 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=57 kedaTrigFail=9 fb=True active=True wSpec=6 hpaDes=6 unsafe=False cpu=42.08% mem=1074.8MB
+2026-11-26T20:35:38.959Z   [BVC-O3-S2_TIMEOUT-R1 poll=9/9 t=110613ms] q=0 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=57 kedaTrigFail=10 fb=True active=True wSpec=6 hpaDes=6 unsafe=False cpu=34.16% mem=1076.2MB
+2026-11-26T20:36:25.032Z   [RESULT BVC-O3-S2_TIMEOUT-R1] detectMs=4052 fbMs=33062 minW=2 maxW=6 maxQ=57 throughput=0.545 compMs=128516 recMs=41197 lost=0 unsafe=0 cpuMean=157.39% memMean=959.06MB
+2026-11-26T20:36:25.057Z === [BASELINE_VS_CANDIDATE] BVC-O3-S2_TIMEOUT-R2 config=O3_CANDIDATE scenario=S2_TIMEOUT backlog=70 adapter=True fallback=True minRep=1 FT=2/3 ===
+2026-11-26T20:37:24.192Z   [BVC-O3-S2_TIMEOUT-R2 poll=1/9 t=4032ms] q=50 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=58 kedaTrigFail=0 fb=False active=False wSpec=6 hpaDes=6 unsafe=False cpu=416.2% mem=501.13MB
+2026-11-26T20:37:41.251Z   [BVC-O3-S2_TIMEOUT-R2 poll=2/9 t=14462ms] q=34 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=58 kedaTrigFail=1 fb=False active=True wSpec=6 hpaDes=6 unsafe=False cpu=410.69% mem=667.04MB
+2026-11-26T20:38:10.422Z   [BVC-O3-S2_TIMEOUT-R2 poll=3/9 t=31486ms] q=11 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=58 kedaTrigFail=5 fb=True active=True wSpec=6 hpaDes=6 unsafe=False cpu=417.5% mem=910MB
+2026-11-26T20:38:32.462Z   [BVC-O3-S2_TIMEOUT-R2 poll=4/9 t=60767ms] q=0 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=58 kedaTrigFail=7 fb=True active=True wSpec=6 hpaDes=6 unsafe=False cpu=25.12% mem=1084.9MB
+2026-11-26T20:38:42.395Z   [BVC-O3-S2_TIMEOUT-R2 poll=5/9 t=82681ms] q=0 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=58 kedaTrigFail=8 fb=True active=True wSpec=6 hpaDes=6 unsafe=False cpu=17.09% mem=1086.5MB
+2026-11-26T20:38:51.869Z   [BVC-O3-S2_TIMEOUT-R2 poll=6/9 t=92606ms] q=0 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=58 kedaTrigFail=8 fb=True active=True wSpec=6 hpaDes=6 unsafe=False cpu=7.23% mem=1087.7MB
+2026-11-26T20:39:03.141Z   [BVC-O3-S2_TIMEOUT-R2 poll=7/9 t=102085ms] q=0 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=58 kedaTrigFail=9 fb=True active=True wSpec=6 hpaDes=6 unsafe=False cpu=18.23% mem=1088.6MB
+2026-11-26T20:39:12.746Z   [BVC-O3-S2_TIMEOUT-R2 poll=8/9 t=113355ms] q=0 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=58 kedaTrigFail=10 fb=True active=True wSpec=6 hpaDes=6 unsafe=False cpu=18.54% mem=1089.7MB
+2026-11-26T20:39:22.105Z   [BVC-O3-S2_TIMEOUT-R2 poll=9/9 t=122964ms] q=0 msHttp=408 adp=SAFE_DEGRADED/TIMEOUT/eff=58 kedaTrigFail=10 fb=True active=True wSpec=6 hpaDes=6 unsafe=False cpu=6.05% mem=1090.9MB
+2026-11-26T20:40:14.096Z   [RESULT BVC-O3-S2_TIMEOUT-R2] detectMs=4032 fbMs=31486 minW=2 maxW=6 maxQ=58 throughput=0.505 compMs=138635 recMs=48715 lost=0 unsafe=0 cpuMean=78.81% memMean=1005.25MB
+2026-11-26T20:40:14.118Z === [BASELINE_VS_CANDIDATE] BVC-O3-S3_MALFORMED-R1 config=O3_CANDIDATE scenario=S3_MALFORMED backlog=70 adapter=True fallback=True minRep=1 FT=2/3 ===
+2026-11-26T20:41:08.564Z   [BVC-O3-S3_MALFORMED-R1 poll=1/9 t=4034ms] q=50 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=58 kedaTrigFail=0 fb=False active=False wSpec=2 hpaDes=2 unsafe=False cpu=22.8% mem=380.5MB
+2026-11-26T20:41:14.439Z   [BVC-O3-S3_MALFORMED-R1 poll=2/9 t=11108ms] q=42 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=58 kedaTrigFail=3 fb=False active=False wSpec=2 hpaDes=2 unsafe=False cpu=6.31% mem=380.6MB
+2026-11-26T20:41:20.351Z   [BVC-O3-S3_MALFORMED-R1 poll=3/9 t=16986ms] q=34 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=58 kedaTrigFail=4 fb=True active=True wSpec=2 hpaDes=2 unsafe=False cpu=0.65% mem=380.7MB
+2026-11-26T20:41:26.537Z   [BVC-O3-S3_MALFORMED-R1 poll=4/9 t=22903ms] q=26 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=58 kedaTrigFail=5 fb=True active=True wSpec=2 hpaDes=2 unsafe=False cpu=0.9% mem=380.8MB
+2026-11-26T20:41:32.626Z   [BVC-O3-S3_MALFORMED-R1 poll=5/9 t=29078ms] q=14 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=58 kedaTrigFail=5 fb=True active=True wSpec=2 hpaDes=2 unsafe=False cpu=1.59% mem=383.5MB
+2026-11-26T20:41:38.571Z   [BVC-O3-S3_MALFORMED-R1 poll=6/9 t=35169ms] q=6 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=58 kedaTrigFail=5 fb=True active=True wSpec=2 hpaDes=2 unsafe=False cpu=1.82% mem=381.1MB
+2026-11-26T20:41:44.485Z   [BVC-O3-S3_MALFORMED-R1 poll=7/9 t=41114ms] q=0 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=58 kedaTrigFail=6 fb=True active=True wSpec=2 hpaDes=2 unsafe=False cpu=2.43% mem=381.3MB
+2026-11-26T20:41:51.892Z   [BVC-O3-S3_MALFORMED-R1 poll=8/9 t=47022ms] q=0 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=58 kedaTrigFail=6 fb=True active=True wSpec=2 hpaDes=2 unsafe=False cpu=1.25% mem=381.3MB
+2026-11-26T20:41:59.677Z   [BVC-O3-S3_MALFORMED-R1 poll=9/9 t=54439ms] q=0 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=58 kedaTrigFail=7 fb=True active=True wSpec=2 hpaDes=2 unsafe=False cpu=1.72% mem=381.4MB
+2026-11-26T20:42:42.549Z   [RESULT BVC-O3-S3_MALFORMED-R1] detectMs=4034 fbMs=16986 minW=2 maxW=2 maxQ=58 throughput=1.012 compMs=69176 recMs=39007 lost=0 unsafe=0 cpuMean=4% memMean=369.46MB
+2026-11-26T20:42:42.563Z === [BASELINE_VS_CANDIDATE] BVC-O3-S3_MALFORMED-R2 config=O3_CANDIDATE scenario=S3_MALFORMED backlog=70 adapter=True fallback=True minRep=1 FT=2/3 ===
+2026-11-26T20:43:04.574Z   [BVC-O3-S3_MALFORMED-R2 poll=1/9 t=4023ms] q=60 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=64 kedaTrigFail=0 fb=False active=True wSpec=5 hpaDes=5 unsafe=False cpu=395.19% mem=351.88MB
+2026-11-26T20:43:16.347Z   [BVC-O3-S3_MALFORMED-R2 poll=2/9 t=17134ms] q=52 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=64 kedaTrigFail=1 fb=False active=True wSpec=5 hpaDes=5 unsafe=False cpu=397.4% mem=456.38MB
+2026-11-26T20:43:28.056Z   [BVC-O3-S3_MALFORMED-R2 poll=3/9 t=28897ms] q=44 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=64 kedaTrigFail=4 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=408.71% mem=521.79MB
+2026-11-26T20:43:40.247Z   [BVC-O3-S3_MALFORMED-R2 poll=4/9 t=40591ms] q=35 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=64 kedaTrigFail=5 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=413.24% mem=607.8MB
+2026-11-26T20:43:51.844Z   [BVC-O3-S3_MALFORMED-R2 poll=5/9 t=52790ms] q=26 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=64 kedaTrigFail=6 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=400.76% mem=738.8MB
+2026-11-26T20:44:03.684Z   [BVC-O3-S3_MALFORMED-R2 poll=6/9 t=64397ms] q=19 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=64 kedaTrigFail=7 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=336.39% mem=817.7MB
+2026-11-26T20:44:13.656Z   [BVC-O3-S3_MALFORMED-R2 poll=7/9 t=76200ms] q=0 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=64 kedaTrigFail=8 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=129.73% mem=881.2MB
+2026-11-26T20:44:20.993Z   [BVC-O3-S3_MALFORMED-R2 poll=8/9 t=86175ms] q=0 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=64 kedaTrigFail=8 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=4.83% mem=888.2MB
+2026-11-26T20:44:28.166Z   [BVC-O3-S3_MALFORMED-R2 poll=9/9 t=93525ms] q=0 msHttp=200 adp=SAFE_DEGRADED/INVALID_PAYLOAD/eff=64 kedaTrigFail=9 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=17.74% mem=889.2MB
+2026-11-26T20:45:20.056Z   [RESULT BVC-O3-S3_MALFORMED-R2] detectMs=4023 fbMs=28897 minW=1 maxW=5 maxQ=64 throughput=0.655 compMs=106814 recMs=46473 lost=0 unsafe=0 cpuMean=159.93% memMean=761.25MB
+2026-11-26T20:45:20.083Z === [BASELINE_VS_CANDIDATE] BVC-O3-S4_STALE-R1 config=O3_CANDIDATE scenario=S4_STALE backlog=70 adapter=True fallback=True minRep=1 FT=2/3 ===
+2026-11-26T20:45:55.609Z   [BVC-O3-S4_STALE-R1 poll=1/9 t=4036ms] q=49 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=57 kedaTrigFail=0 fb=False active=False wSpec=2 hpaDes=2 unsafe=False cpu=10.45% mem=369MB
+2026-11-26T20:46:03.426Z   [BVC-O3-S4_STALE-R1 poll=2/9 t=11658ms] q=41 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=57 kedaTrigFail=2 fb=False active=False wSpec=2 hpaDes=2 unsafe=False cpu=9.94% mem=369.4MB
+2026-11-26T20:46:10.488Z   [BVC-O3-S4_STALE-R1 poll=3/9 t=19474ms] q=29 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=57 kedaTrigFail=4 fb=True active=True wSpec=2 hpaDes=2 unsafe=False cpu=1.03% mem=369.5MB
+2026-11-26T20:46:16.937Z   [BVC-O3-S4_STALE-R1 poll=4/9 t=26543ms] q=17 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=57 kedaTrigFail=5 fb=True active=True wSpec=2 hpaDes=2 unsafe=False cpu=0.68% mem=369.7MB
+2026-11-26T20:46:23.838Z   [BVC-O3-S4_STALE-R1 poll=5/9 t=32998ms] q=9 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=57 kedaTrigFail=5 fb=True active=True wSpec=2 hpaDes=2 unsafe=False cpu=28.76% mem=370.2MB
+2026-11-26T20:46:31.383Z   [BVC-O3-S4_STALE-R1 poll=6/9 t=39901ms] q=1 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=57 kedaTrigFail=6 fb=True active=True wSpec=2 hpaDes=2 unsafe=False cpu=6.26% mem=370.8MB
+2026-11-26T20:46:37.757Z   [BVC-O3-S4_STALE-R1 poll=7/9 t=47433ms] q=0 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=57 kedaTrigFail=6 fb=True active=True wSpec=2 hpaDes=2 unsafe=False cpu=4.57% mem=371MB
+2026-11-26T20:46:44.916Z   [BVC-O3-S4_STALE-R1 poll=8/9 t=53813ms] q=0 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=57 kedaTrigFail=7 fb=True active=True wSpec=2 hpaDes=2 unsafe=False cpu=1.21% mem=371MB
+2026-11-26T20:47:06.954Z   [BVC-O3-S4_STALE-R1 poll=9/9 t=60988ms] q=0 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=57 kedaTrigFail=8 fb=True active=True wSpec=2 hpaDes=2 unsafe=False cpu=20.67% mem=371.3MB
+2026-11-26T20:47:50.015Z   [RESULT BVC-O3-S4_STALE-R1] detectMs=4036 fbMs=19474 minW=2 maxW=2 maxQ=57 throughput=0.782 compMs=89525 recMs=37990 lost=0 unsafe=0 cpuMean=8.16% memMean=358.85MB
+2026-11-26T20:47:50.041Z === [BASELINE_VS_CANDIDATE] BVC-O3-S4_STALE-R2 config=O3_CANDIDATE scenario=S4_STALE backlog=70 adapter=True fallback=True minRep=1 FT=2/3 ===
+2026-11-26T20:48:21.698Z   [BVC-O3-S4_STALE-R2 poll=1/9 t=4132ms] q=54 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=60 kedaTrigFail=2 fb=False active=False wSpec=5 hpaDes=5 unsafe=False cpu=400% mem=438.2MB
+2026-11-26T20:48:33.542Z   [BVC-O3-S4_STALE-R2 poll=2/9 t=17750ms] q=46 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=60 kedaTrigFail=5 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=415.56% mem=518.5MB
+2026-11-26T20:48:49.702Z   [BVC-O3-S4_STALE-R2 poll=3/9 t=29667ms] q=36 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=60 kedaTrigFail=6 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=413.31% mem=609.48MB
+2026-11-26T20:49:01.862Z   [BVC-O3-S4_STALE-R2 poll=4/9 t=45735ms] q=26 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=60 kedaTrigFail=6 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=401.68% mem=744.2MB
+2026-11-26T20:49:15.436Z   [BVC-O3-S4_STALE-R2 poll=5/9 t=57912ms] q=17 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=60 kedaTrigFail=7 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=408.95% mem=866.1MB
+2026-11-26T20:49:23.698Z   [BVC-O3-S4_STALE-R2 poll=6/9 t=71495ms] q=0 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=60 kedaTrigFail=8 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=23.52% mem=915.7MB
+2026-11-26T20:49:31.250Z   [BVC-O3-S4_STALE-R2 poll=7/9 t=79718ms] q=0 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=60 kedaTrigFail=9 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=18.49% mem=907.9MB
+2026-11-26T20:49:38.882Z   [BVC-O3-S4_STALE-R2 poll=8/9 t=87276ms] q=0 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=60 kedaTrigFail=9 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=16.36% mem=908.9MB
+2026-11-26T20:49:46.700Z   [BVC-O3-S4_STALE-R2 poll=9/9 t=94907ms] q=0 msHttp=200 adp=SAFE_DEGRADED/STALE_METRIC/eff=60 kedaTrigFail=10 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=17.61% mem=909.8MB
+2026-11-26T20:50:34.793Z   [RESULT BVC-O3-S4_STALE-R2] detectMs=4132 fbMs=17750 minW=5 maxW=5 maxQ=60 throughput=0.597 compMs=117160 recMs=42189 lost=0 unsafe=0 cpuMean=139.95% memMean=814.12MB
+2026-11-26T20:50:34.826Z === [BASELINE_VS_CANDIDATE] BVC-O3-S5_FALSE_ZERO-R1 config=O3_CANDIDATE scenario=S5_FALSE_ZERO backlog=70 adapter=True fallback=True minRep=1 FT=2/3 ===
+2026-11-26T20:51:16.038Z   [BVC-O3-S5_FALSE_ZERO-R1 poll=1/9 t=4026ms] q=49 msHttp=200 adp=SAFE_DEGRADED/FALSE_ZERO_ANOMALY/eff=57 kedaTrigFail=0 fb=False active=False wSpec=2 hpaDes=2 unsafe=False cpu=1.22% mem=376.7MB
+2026-11-26T20:51:23.108Z   [BVC-O3-S5_FALSE_ZERO-R1 poll=2/9 t=11776ms] q=37 msHttp=200 adp=SAFE_DEGRADED/FALSE_ZERO_ANOMALY/eff=57 kedaTrigFail=2 fb=False active=False wSpec=2 hpaDes=2 unsafe=False cpu=14.34% mem=378.1MB
+2026-11-26T20:51:30.760Z   [BVC-O3-S5_FALSE_ZERO-R1 poll=3/9 t=18846ms] q=29 msHttp=200 adp=SAFE_DEGRADED/FALSE_ZERO_ANOMALY/eff=57 kedaTrigFail=4 fb=True active=True wSpec=2 hpaDes=2 unsafe=False cpu=1.01% mem=378.1MB
+2026-11-26T20:51:38.815Z   [BVC-O3-S5_FALSE_ZERO-R1 poll=4/9 t=26513ms] q=17 msHttp=200 adp=SAFE_DEGRADED/FALSE_ZERO_ANOMALY/eff=57 kedaTrigFail=5 fb=True active=True wSpec=2 hpaDes=2 unsafe=False cpu=1.52% mem=378.6MB
+2026-11-26T20:51:45.228Z   [BVC-O3-S5_FALSE_ZERO-R1 poll=5/9 t=34554ms] q=6 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=5 fb=True active=True wSpec=2 hpaDes=2 unsafe=True cpu=3.74% mem=379.3MB
+2026-11-26T20:51:52.227Z   [BVC-O3-S5_FALSE_ZERO-R1 poll=6/9 t=40964ms] q=0 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=1 hpaDes=1 unsafe=False cpu=2.2% mem=195.1MB
+2026-11-26T20:52:00.384Z   [BVC-O3-S5_FALSE_ZERO-R1 poll=7/9 t=47979ms] q=0 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=1 hpaDes=1 unsafe=False cpu=5.84% mem=195.1MB
+2026-11-26T20:52:08.000Z   [BVC-O3-S5_FALSE_ZERO-R1 poll=8/9 t=56132ms] q=0 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=1 hpaDes=1 unsafe=False cpu=2.83% mem=195.1MB
+2026-11-26T20:52:15.850Z   [BVC-O3-S5_FALSE_ZERO-R1 poll=9/9 t=63734ms] q=0 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=1 hpaDes=1 unsafe=False cpu=2.07% mem=195.1MB
+2026-11-26T20:52:22.781Z   [RESULT BVC-O3-S5_FALSE_ZERO-R1] detectMs=4026 fbMs=18846 minW=1 maxW=2 maxQ=57 throughput=0.888 compMs=78819 recMs=3026 lost=0 unsafe=1 cpuMean=3.54% memMean=286.62MB
+2026-11-26T20:52:22.800Z === [BASELINE_VS_CANDIDATE] BVC-O3-S5_FALSE_ZERO-R2 config=O3_CANDIDATE scenario=S5_FALSE_ZERO backlog=70 adapter=True fallback=True minRep=1 FT=2/3 ===
+2026-11-26T20:52:46.198Z   [BVC-O3-S5_FALSE_ZERO-R2 poll=1/9 t=4131ms] q=58 msHttp=200 adp=SAFE_DEGRADED/FALSE_ZERO_ANOMALY/eff=62 kedaTrigFail=0 fb=False active=True wSpec=5 hpaDes=5 unsafe=False cpu=410.89% mem=368.92MB
+2026-11-26T20:52:56.695Z   [BVC-O3-S5_FALSE_ZERO-R2 poll=2/9 t=14364ms] q=50 msHttp=200 adp=SAFE_DEGRADED/FALSE_ZERO_ANOMALY/eff=62 kedaTrigFail=3 fb=False active=False wSpec=5 hpaDes=5 unsafe=False cpu=406.38% mem=430.73MB
+2026-11-26T20:53:08.698Z   [BVC-O3-S5_FALSE_ZERO-R2 poll=3/9 t=24866ms] q=44 msHttp=200 adp=SAFE_DEGRADED/FALSE_ZERO_ANOMALY/eff=62 kedaTrigFail=5 fb=False active=True wSpec=5 hpaDes=5 unsafe=False cpu=424.34% mem=513.33MB
+2026-11-26T20:53:20.569Z   [BVC-O3-S5_FALSE_ZERO-R2 poll=4/9 t=36891ms] q=34 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=True wSpec=4 hpaDes=4 unsafe=True cpu=428.36% mem=601.94MB
+2026-11-26T20:53:31.842Z   [BVC-O3-S5_FALSE_ZERO-R2 poll=5/9 t=48728ms] q=26 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=4 hpaDes=4 unsafe=True cpu=403.83% mem=723.3MB
+2026-11-26T20:53:42.652Z   [BVC-O3-S5_FALSE_ZERO-R2 poll=6/9 t=60020ms] q=18 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=3 hpaDes=3 unsafe=True cpu=403.05% mem=807.8MB
+2026-11-26T20:53:52.485Z   [BVC-O3-S5_FALSE_ZERO-R2 poll=7/9 t=70811ms] q=12 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=2 hpaDes=2 unsafe=True cpu=7.72% mem=370.9MB
+2026-11-26T20:53:59.656Z   [BVC-O3-S5_FALSE_ZERO-R2 poll=8/9 t=80652ms] q=0 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=2 hpaDes=2 unsafe=False cpu=2.98% mem=371.4MB
+2026-11-26T20:54:07.946Z   [BVC-O3-S5_FALSE_ZERO-R2 poll=9/9 t=87812ms] q=0 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=1 hpaDes=1 unsafe=False cpu=9.07% mem=195.5MB
+2026-11-26T20:54:14.871Z   [RESULT BVC-O3-S5_FALSE_ZERO-R2] detectMs=4131 fbMs= minW=1 maxW=5 maxQ=62 throughput=0.66 compMs=106021 recMs=3029 lost=0 unsafe=4 cpuMean=249.72% memMean=457.92MB
+2026-11-26T20:54:14.916Z [CLEANUP] Restoring authoritative Kubernetes manifests (kubernetes/worker-scaledobject.yaml + FAILURE_THRESHOLD=2)...
+2026-11-26T20:56:40.682Z ====== SUITE 2: ABLATION STUDY (ABL-0..ABL-3) ======
+2026-11-26T20:56:41.051Z [CONFIG] Updating ConfigMap FAILURE_THRESHOLD=2 and restarting adapter...
+2026-11-26T20:57:28.887Z === [ABLATION] ABL-ABL-0-S1_503 config=ABL-0_NO_ADAPTER_NO_FALLBACK scenario=S1_503 backlog=70 adapter=False fallback=False minRep=0 FT=0/0 ===
+2026-11-26T20:58:20.770Z   [ABL-ABL-0-S1_503 poll=1/6 t=4128ms] q=70 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=596.33% mem=542.87MB
+2026-11-26T20:58:33.024Z   [ABL-ABL-0-S1_503 poll=2/6 t=17208ms] q=70 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=671.78% mem=715.37MB
+2026-11-26T20:58:44.375Z   [ABL-ABL-0-S1_503 poll=3/6 t=29468ms] q=69 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=573.74% mem=854.43MB
+2026-11-26T20:58:56.739Z   [ABL-ABL-0-S1_503 poll=4/6 t=40803ms] q=62 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=604.91% mem=1005.5MB
+2026-11-26T20:59:07.612Z   [ABL-ABL-0-S1_503 poll=5/6 t=53178ms] q=52 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=413% mem=1175.3MB
+2026-11-26T20:59:17.009Z   [ABL-ABL-0-S1_503 poll=6/6 t=64027ms] q=26 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=232.23% mem=1239.1MB
+2026-11-26T20:59:25.176Z   [RESULT ABL-ABL-0-S1_503] detectMs= fbMs= minW=7 maxW=7 maxQ=70 throughput=0.655 compMs=106919 recMs=3084 lost=0 unsafe=0 cpuMean=446.06% memMean=840.98MB
+2026-11-26T20:59:25.630Z === [ABLATION] ABL-ABL-0-S5_FALSE_ZERO config=ABL-0_NO_ADAPTER_NO_FALLBACK scenario=S5_FALSE_ZERO backlog=70 adapter=False fallback=False minRep=0 FT=0/0 ===
+2026-11-26T21:00:38.772Z   [ABL-ABL-0-S5_FALSE_ZERO poll=1/6 t=4173ms] q=70 msHttp=200 adp=SAFE_DEGRADED/FALSE_ZERO_ANOMALY/eff=70 kedaTrigFail=0 fb=False active=False wSpec=6 hpaDes=7 unsafe=True cpu=561.22% mem=524.28MB
+2026-11-26T21:00:49.214Z   [ABL-ABL-0-S5_FALSE_ZERO poll=2/6 t=15785ms] q=70 msHttp=200 adp=SAFE_DEGRADED/FALSE_ZERO_ANOMALY/eff=70 kedaTrigFail=0 fb=False active=False wSpec=6 hpaDes=6 unsafe=True cpu=588.72% mem=684MB
+2026-11-26T21:01:01.451Z   [ABL-ABL-0-S5_FALSE_ZERO poll=3/6 t=26200ms] q=70 msHttp=200 adp=SAFE_DEGRADED/FALSE_ZERO_ANOMALY/eff=70 kedaTrigFail=0 fb=False active=False wSpec=0 hpaDes=5 unsafe=True cpu=499.94% mem=677.81MB
+2026-11-26T21:01:11.487Z   [ABL-ABL-0-S5_FALSE_ZERO poll=4/6 t=38470ms] q=69 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=0 hpaDes=0 unsafe=True cpu=198.07% mem=286.5MB
+2026-11-26T21:01:18.541Z   [ABL-ABL-0-S5_FALSE_ZERO poll=5/6 t=48476ms] q=69 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=0 hpaDes=0 unsafe=True cpu=99.75% mem=166.1MB
+2026-11-26T21:01:25.323Z   [ABL-ABL-0-S5_FALSE_ZERO poll=6/6 t=55511ms] q=69 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=0 hpaDes=0 unsafe=True cpu=0% mem=0MB
+2026-11-26T21:03:14.520Z   [RESULT ABL-ABL-0-S5_FALSE_ZERO] detectMs= fbMs= minW=0 maxW=7 maxQ=70 throughput=0.354 compMs=197462 recMs=8047 lost=0 unsafe=6 cpuMean=386.16% memMean=572.43MB
+2026-11-26T21:03:18.076Z === [ABLATION] ABL-ABL-1-S1_503 config=ABL-1_FALLBACK_ONLY_NO_ADAPTER scenario=S1_503 backlog=70 adapter=False fallback=True minRep=1 FT=0/3 ===
+2026-11-26T21:04:09.403Z   [ABL-ABL-1-S1_503 poll=1/6 t=4012ms] q=54 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=62 kedaTrigFail=0 fb=False active=False wSpec=2 hpaDes=2 unsafe=False cpu=0.97% mem=363.5MB
+2026-11-26T21:04:15.404Z   [ABL-ABL-1-S1_503 poll=2/6 t=10137ms] q=42 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=62 kedaTrigFail=2 fb=False active=False wSpec=2 hpaDes=2 unsafe=False cpu=5.15% mem=364.1MB
+2026-11-26T21:04:21.464Z   [ABL-ABL-1-S1_503 poll=3/6 t=16138ms] q=34 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=62 kedaTrigFail=3 fb=False active=False wSpec=2 hpaDes=2 unsafe=False cpu=4.82% mem=364.5MB
+2026-11-26T21:04:27.700Z   [ABL-ABL-1-S1_503 poll=4/6 t=22204ms] q=26 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=62 kedaTrigFail=5 fb=True active=True wSpec=2 hpaDes=2 unsafe=False cpu=11.58% mem=364.9MB
+2026-11-26T21:04:34.396Z   [ABL-ABL-1-S1_503 poll=5/6 t=28433ms] q=18 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=62 kedaTrigFail=5 fb=True active=True wSpec=2 hpaDes=2 unsafe=False cpu=10.13% mem=365.6MB
+2026-11-26T21:04:41.630Z   [ABL-ABL-1-S1_503 poll=6/6 t=35138ms] q=10 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=62 kedaTrigFail=6 fb=True active=True wSpec=2 hpaDes=2 unsafe=False cpu=4.02% mem=365.8MB
+2026-11-26T21:04:59.606Z   [RESULT ABL-ABL-1-S1_503] detectMs=10137 fbMs=22204 minW=2 maxW=2 maxQ=58 throughput=1.447 compMs=48371 recMs=13722 lost=0 unsafe=0 cpuMean=4.77% memMean=344.54MB
+2026-11-26T21:04:59.628Z === [ABLATION] ABL-ABL-1-S5_FALSE_ZERO config=ABL-1_FALLBACK_ONLY_NO_ADAPTER scenario=S5_FALSE_ZERO backlog=70 adapter=False fallback=True minRep=1 FT=0/3 ===
+2026-11-26T21:05:14.828Z   [ABL-ABL-1-S5_FALSE_ZERO poll=1/6 t=4016ms] q=60 msHttp=200 adp=SAFE_DEGRADED/FALSE_ZERO_ANOMALY/eff=64 kedaTrigFail=0 fb=False active=False wSpec=1 hpaDes=1 unsafe=True cpu=1% mem=180.7MB
+2026-11-26T21:05:21.282Z   [ABL-ABL-1-S5_FALSE_ZERO poll=2/6 t=10608ms] q=56 msHttp=200 adp=SAFE_DEGRADED/FALSE_ZERO_ANOMALY/eff=64 kedaTrigFail=0 fb=False active=False wSpec=1 hpaDes=1 unsafe=True cpu=6.97% mem=180.5MB
+2026-11-26T21:05:28.389Z   [ABL-ABL-1-S5_FALSE_ZERO poll=3/6 t=17066ms] q=52 msHttp=200 adp=SAFE_DEGRADED/FALSE_ZERO_ANOMALY/eff=64 kedaTrigFail=0 fb=False active=False wSpec=1 hpaDes=1 unsafe=True cpu=0.57% mem=180.6MB
+2026-11-26T21:05:35.055Z   [ABL-ABL-1-S5_FALSE_ZERO poll=4/6 t=24175ms] q=46 msHttp=200 adp=SAFE_DEGRADED/FALSE_ZERO_ANOMALY/eff=64 kedaTrigFail=0 fb=False active=False wSpec=1 hpaDes=1 unsafe=True cpu=2.48% mem=180.8MB
+2026-11-26T21:05:42.026Z   [ABL-ABL-1-S5_FALSE_ZERO poll=5/6 t=30833ms] q=42 msHttp=200 adp=SAFE_DEGRADED/FALSE_ZERO_ANOMALY/eff=64 kedaTrigFail=0 fb=False active=False wSpec=1 hpaDes=1 unsafe=True cpu=0.58% mem=180.9MB
+2026-11-26T21:05:48.074Z   [ABL-ABL-1-S5_FALSE_ZERO poll=6/6 t=37801ms] q=38 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=1 hpaDes=1 unsafe=True cpu=0.83% mem=181MB
+2026-11-26T21:06:47.415Z   [RESULT ABL-ABL-1-S5_FALSE_ZERO] detectMs= fbMs= minW=1 maxW=4 maxQ=64 throughput=0.686 compMs=102021 recMs=3013 lost=0 unsafe=6 cpuMean=133.52% memMean=303.8MB
+2026-11-26T21:06:52.374Z === [ABLATION] ABL-ABL-2-S1_503 config=ABL-2_ADAPTER_ONLY_NO_FALLBACK scenario=S1_503 backlog=70 adapter=True fallback=False minRep=0 FT=2/0 ===
+2026-11-26T21:07:12.573Z   [ABL-ABL-2-S1_503 poll=1/6 t=4088ms] q=60 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=64 kedaTrigFail=0 fb=False active=True wSpec=5 hpaDes=5 unsafe=False cpu=402.09% mem=457.46MB
+2026-11-26T21:07:21.695Z   [ABL-ABL-2-S1_503 poll=2/6 t=13609ms] q=52 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=64 kedaTrigFail=0 fb=False active=False wSpec=5 hpaDes=5 unsafe=False cpu=395.82% mem=512.75MB
+2026-11-26T21:07:31.078Z   [ABL-ABL-2-S1_503 poll=3/6 t=22766ms] q=46 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=64 kedaTrigFail=0 fb=False active=False wSpec=5 hpaDes=5 unsafe=False cpu=399.33% mem=600.22MB
+2026-11-26T21:07:40.481Z   [ABL-ABL-2-S1_503 poll=4/6 t=32123ms] q=40 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=64 kedaTrigFail=0 fb=False active=False wSpec=5 hpaDes=5 unsafe=False cpu=413.14% mem=748.7MB
+2026-11-26T21:07:48.982Z   [ABL-ABL-2-S1_503 poll=5/6 t=41535ms] q=34 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=64 kedaTrigFail=0 fb=False active=False wSpec=5 hpaDes=5 unsafe=False cpu=407.6% mem=824.5MB
+2026-11-26T21:07:57.354Z   [ABL-ABL-2-S1_503 poll=6/6 t=50025ms] q=25 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=64 kedaTrigFail=0 fb=False active=False wSpec=5 hpaDes=5 unsafe=False cpu=159.87% mem=900.4MB
+2026-11-26T21:08:36.987Z   [RESULT ABL-ABL-2-S1_503] detectMs=4088 fbMs= minW=5 maxW=5 maxQ=64 throughput=1.044 compMs=67020 recMs=35747 lost=0 unsafe=0 cpuMean=184.34% memMean=791.23MB
+2026-11-26T21:08:37.022Z === [ABLATION] ABL-ABL-2-S5_FALSE_ZERO config=ABL-2_ADAPTER_ONLY_NO_FALLBACK scenario=S5_FALSE_ZERO backlog=70 adapter=True fallback=False minRep=0 FT=2/0 ===
+2026-11-26T21:09:25.289Z   [ABL-ABL-2-S5_FALSE_ZERO poll=1/6 t=4055ms] q=70 msHttp=200 adp=SAFE_DEGRADED/FALSE_ZERO_ANOMALY/eff=70 kedaTrigFail=0 fb=False active=False wSpec=7 hpaDes=7 unsafe=False cpu=688.04% mem=612.56MB
+2026-11-26T21:09:57.307Z   [ABL-ABL-2-S5_FALSE_ZERO poll=2/6 t=16917ms] q=70 msHttp=200 adp=SAFE_DEGRADED/FALSE_ZERO_ANOMALY/eff=70 kedaTrigFail=0 fb=False active=False wSpec=0 hpaDes=7 unsafe=True cpu=693.74% mem=953.45MB
+2026-11-26T21:10:12.458Z   [ABL-ABL-2-S5_FALSE_ZERO poll=3/6 t=48899ms] q=70 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=0 hpaDes=0 unsafe=True cpu=301.05% mem=473.8MB
+2026-11-26T21:10:20.443Z   [ABL-ABL-2-S5_FALSE_ZERO poll=4/6 t=64040ms] q=70 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=0 hpaDes=0 unsafe=True cpu=0% mem=0MB
+2026-11-26T21:10:26.994Z   [ABL-ABL-2-S5_FALSE_ZERO poll=5/6 t=72032ms] q=70 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=0 hpaDes=0 unsafe=True cpu=0% mem=0MB
+2026-11-26T21:10:33.050Z   [ABL-ABL-2-S5_FALSE_ZERO poll=6/6 t=78566ms] q=70 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=0 hpaDes=0 unsafe=True cpu=0% mem=0MB
+2026-11-26T21:12:23.882Z   [RESULT ABL-ABL-2-S5_FALSE_ZERO] detectMs=4055 fbMs= minW=0 maxW=7 maxQ=70 throughput=0.316 compMs=221679 recMs=3016 lost=0 unsafe=5 cpuMean=357.32% memMean=583.89MB
+2026-11-26T21:12:27.415Z === [ABLATION] ABL-ABL-3-S1_503 config=ABL-3_FULL_ADAPTER_PLUS_FALLBACK scenario=S1_503 backlog=70 adapter=True fallback=True minRep=1 FT=2/3 ===
+2026-11-26T21:13:44.042Z   [ABL-ABL-3-S1_503 poll=1/6 t=4022ms] q=54 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=62 kedaTrigFail=0 fb=False active=False wSpec=2 hpaDes=2 unsafe=False cpu=10.5% mem=360.4MB
+2026-11-26T21:13:50.068Z   [ABL-ABL-3-S1_503 poll=2/6 t=9981ms] q=46 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=62 kedaTrigFail=1 fb=False active=False wSpec=2 hpaDes=2 unsafe=False cpu=1.66% mem=361.4MB
+2026-11-26T21:13:56.262Z   [ABL-ABL-3-S1_503 poll=3/6 t=16002ms] q=34 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=62 kedaTrigFail=3 fb=False active=False wSpec=2 hpaDes=2 unsafe=False cpu=0.81% mem=361.3MB
+2026-11-26T21:14:02.428Z   [ABL-ABL-3-S1_503 poll=4/6 t=22203ms] q=26 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=62 kedaTrigFail=5 fb=True active=True wSpec=2 hpaDes=2 unsafe=False cpu=0.97% mem=361.6MB
+2026-11-26T21:14:08.465Z   [ABL-ABL-3-S1_503 poll=5/6 t=28363ms] q=18 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=62 kedaTrigFail=5 fb=True active=True wSpec=2 hpaDes=2 unsafe=False cpu=9.42% mem=362.1MB
+2026-11-26T21:14:14.772Z   [ABL-ABL-3-S1_503 poll=6/6 t=34403ms] q=10 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=62 kedaTrigFail=5 fb=True active=True wSpec=2 hpaDes=2 unsafe=False cpu=17.74% mem=362.6MB
+2026-11-26T21:14:35.947Z   [RESULT ABL-ABL-3-S1_503] detectMs=4022 fbMs=22203 minW=2 maxW=2 maxQ=58 throughput=1.369 compMs=51132 recMs=18296 lost=0 unsafe=0 cpuMean=5.71% memMean=344.07MB
+2026-11-26T21:14:35.970Z === [ABLATION] ABL-ABL-3-S5_FALSE_ZERO config=ABL-3_FULL_ADAPTER_PLUS_FALLBACK scenario=S5_FALSE_ZERO backlog=70 adapter=True fallback=True minRep=1 FT=2/3 ===
+2026-11-26T21:14:52.654Z   [ABL-ABL-3-S5_FALSE_ZERO poll=1/6 t=4022ms] q=60 msHttp=200 adp=SAFE_DEGRADED/FALSE_ZERO_ANOMALY/eff=64 kedaTrigFail=0 fb=False active=False wSpec=5 hpaDes=5 unsafe=False cpu=400.24% mem=327.33MB
+2026-11-26T21:15:03.971Z   [ABL-ABL-3-S5_FALSE_ZERO poll=2/6 t=13017ms] q=54 msHttp=200 adp=SAFE_DEGRADED/FALSE_ZERO_ANOMALY/eff=64 kedaTrigFail=0 fb=False active=True wSpec=5 hpaDes=5 unsafe=False cpu=423.68% mem=416.29MB
+2026-11-26T21:15:15.043Z   [ABL-ABL-3-S5_FALSE_ZERO poll=3/6 t=24312ms] q=46 msHttp=200 adp=SAFE_DEGRADED/FALSE_ZERO_ANOMALY/eff=64 kedaTrigFail=3 fb=False active=False wSpec=5 hpaDes=5 unsafe=False cpu=411.84% mem=491.86MB
+2026-11-26T21:15:28.155Z   [ABL-ABL-3-S5_FALSE_ZERO poll=4/6 t=35361ms] q=39 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=5 fb=False active=True wSpec=5 hpaDes=5 unsafe=True cpu=405.61% mem=590.24MB
+2026-11-26T21:15:40.287Z   [ABL-ABL-3-S5_FALSE_ZERO poll=5/6 t=48487ms] q=30 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=4 hpaDes=4 unsafe=True cpu=404.2% mem=756.3MB
+2026-11-26T21:15:49.526Z   [ABL-ABL-3-S5_FALSE_ZERO poll=6/6 t=60617ms] q=22 msHttp=200 adp=HEALTHY/NONE/eff=0 kedaTrigFail=0 fb=False active=False wSpec=3 hpaDes=3 unsafe=True cpu=401.47% mem=807.3MB
+2026-11-26T21:16:08.570Z   [RESULT ABL-ABL-3-S5_FALSE_ZERO] detectMs=4022 fbMs= minW=1 maxW=5 maxQ=64 throughput=0.784 compMs=89276 recMs=3084 lost=0 unsafe=3 cpuMean=284.64% memMean=538.41MB
+2026-11-26T21:16:08.585Z [CLEANUP] Restoring authoritative Kubernetes manifests (kubernetes/configmap.yaml + worker-scaledobject.yaml)...
+2026-11-26T21:16:46.691Z ====== SUITE 3: SENSITIVITY TESTING (QUEUE DEPTH & FAILURE THRESHOLD) ======
+2026-11-26T21:16:47.006Z [CONFIG] Updating ConfigMap FAILURE_THRESHOLD=2 and restarting adapter...
+2026-11-26T21:17:24.028Z === [SENSITIVITY_QUEUE_DEPTH] SENS-QD-20-S1_503 config=O3_QD_20 scenario=S1_503 backlog=20 adapter=True fallback=True minRep=1 FT=2/3 ===
+2026-11-26T21:17:38.146Z   [SENS-QD-20-S1_503 poll=1/7 t=4017ms] q=12 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=16 kedaTrigFail=0 fb=False active=True wSpec=2 hpaDes=2 unsafe=False cpu=103.97% mem=235.57MB
+2026-11-26T21:17:44.875Z   [SENS-QD-20-S1_503 poll=2/7 t=10634ms] q=6 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=16 kedaTrigFail=0 fb=False active=True wSpec=2 hpaDes=2 unsafe=False cpu=107.67% mem=266.49MB
+2026-11-26T21:17:50.841Z   [SENS-QD-20-S1_503 poll=3/7 t=17369ms] q=2 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=16 kedaTrigFail=1 fb=False active=True wSpec=2 hpaDes=2 unsafe=False cpu=109.64% mem=298.7MB
+2026-11-26T21:17:58.524Z   [SENS-QD-20-S1_503 poll=4/7 t=23339ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=16 kedaTrigFail=3 fb=False active=False wSpec=2 hpaDes=2 unsafe=False cpu=100.71% mem=333.9MB
+2026-11-26T21:18:06.211Z   [SENS-QD-20-S1_503 poll=5/7 t=31021ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=16 kedaTrigFail=5 fb=True active=True wSpec=2 hpaDes=2 unsafe=False cpu=7.38% mem=358.6MB
+2026-11-26T21:18:12.079Z   [SENS-QD-20-S1_503 poll=6/7 t=38702ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=16 kedaTrigFail=5 fb=True active=True wSpec=2 hpaDes=2 unsafe=False cpu=4.62% mem=356.4MB
+2026-11-26T21:18:17.928Z   [SENS-QD-20-S1_503 poll=7/7 t=44569ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=16 kedaTrigFail=5 fb=True active=True wSpec=2 hpaDes=2 unsafe=False cpu=6.57% mem=356.7MB
+2026-11-26T21:19:07.509Z   [RESULT SENS-QD-20-S1_503] detectMs=4017 fbMs=31021 minW=1 maxW=2 maxQ=14 throughput=0.357 compMs=56059 recMs=46246 lost=0 unsafe=0 cpuMean=28.07% memMean=329.89MB
+2026-11-26T21:19:07.526Z === [SENSITIVITY_QUEUE_DEPTH] SENS-QD-60-S1_503 config=O3_QD_60 scenario=S1_503 backlog=60 adapter=True fallback=True minRep=1 FT=2/3 ===
+2026-11-26T21:19:25.922Z   [SENS-QD-60-S1_503 poll=1/7 t=4020ms] q=50 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=54 kedaTrigFail=0 fb=False active=True wSpec=5 hpaDes=5 unsafe=False cpu=415.19% mem=344.12MB
+2026-11-26T21:19:34.984Z   [SENS-QD-60-S1_503 poll=2/7 t=14101ms] q=44 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=54 kedaTrigFail=0 fb=False active=True wSpec=5 hpaDes=5 unsafe=False cpu=410.85% mem=428.93MB
+2026-11-26T21:19:45.068Z   [SENS-QD-60-S1_503 poll=3/7 t=23144ms] q=36 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=54 kedaTrigFail=3 fb=False active=False wSpec=5 hpaDes=5 unsafe=False cpu=412.04% mem=508.7MB
+2026-11-26T21:19:53.992Z   [SENS-QD-60-S1_503 poll=4/7 t=33235ms] q=30 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=54 kedaTrigFail=5 fb=False active=True wSpec=5 hpaDes=5 unsafe=False cpu=401.02% mem=597.83MB
+2026-11-26T21:20:07.963Z   [SENS-QD-60-S1_503 poll=5/7 t=42179ms] q=24 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=54 kedaTrigFail=5 fb=False active=True wSpec=5 hpaDes=5 unsafe=False cpu=431.38% mem=768.1MB
+2026-11-26T21:20:32.701Z   [SENS-QD-60-S1_503 poll=6/7 t=56181ms] q=12 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=54 kedaTrigFail=7 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=99.99% mem=905.3MB
+2026-11-26T21:20:41.894Z   [SENS-QD-60-S1_503 poll=7/7 t=80874ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=54 kedaTrigFail=8 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=35.23% mem=905.2MB
+2026-11-26T21:21:32.748Z   [RESULT SENS-QD-60-S1_503] detectMs=4020 fbMs=56181 minW=1 maxW=5 maxQ=54 throughput=0.622 compMs=96457 recMs=35707 lost=0 unsafe=0 cpuMean=244.38% memMean=700.31MB
+2026-11-26T21:21:32.921Z === [SENSITIVITY_QUEUE_DEPTH] SENS-QD-100-S1_503 config=O3_QD_100 scenario=S1_503 backlog=100 adapter=True fallback=True minRep=1 FT=2/3 ===
+2026-11-26T21:22:11.158Z   [SENS-QD-100-S1_503 poll=1/7 t=4030ms] q=80 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=90 kedaTrigFail=1 fb=False active=False wSpec=2 hpaDes=2 unsafe=False cpu=2.28% mem=370.1MB
+2026-11-26T21:22:18.357Z   [SENS-QD-100-S1_503 poll=2/7 t=13038ms] q=68 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=90 kedaTrigFail=3 fb=False active=False wSpec=2 hpaDes=2 unsafe=False cpu=44.76% mem=370.7MB
+2026-11-26T21:22:25.867Z   [SENS-QD-100-S1_503 poll=3/7 t=20242ms] q=60 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=90 kedaTrigFail=5 fb=True active=True wSpec=2 hpaDes=2 unsafe=False cpu=14.25% mem=371MB
+2026-11-26T21:22:33.592Z   [SENS-QD-100-S1_503 poll=4/7 t=27741ms] q=48 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=90 kedaTrigFail=5 fb=True active=True wSpec=2 hpaDes=2 unsafe=False cpu=5.66% mem=371.3MB
+2026-11-26T21:22:41.685Z   [SENS-QD-100-S1_503 poll=5/7 t=35472ms] q=36 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=90 kedaTrigFail=6 fb=True active=True wSpec=2 hpaDes=2 unsafe=False cpu=10.98% mem=371.8MB
+2026-11-26T21:22:48.844Z   [SENS-QD-100-S1_503 poll=6/7 t=43564ms] q=26 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=90 kedaTrigFail=6 fb=True active=True wSpec=2 hpaDes=2 unsafe=False cpu=14.96% mem=372.3MB
+2026-11-26T21:22:58.906Z   [SENS-QD-100-S1_503 poll=7/7 t=50732ms] q=12 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=90 kedaTrigFail=7 fb=True active=True wSpec=2 hpaDes=2 unsafe=False cpu=18.87% mem=372.6MB
+2026-11-26T21:23:14.651Z   [RESULT SENS-QD-100-S1_503] detectMs=4030 fbMs=20242 minW=2 maxW=2 maxQ=88 throughput=1.328 compMs=75300 recMs=10452 lost=0 unsafe=0 cpuMean=13.28% memMean=351.33MB
+2026-11-26T21:23:14.699Z [CONFIG] Updating ConfigMap FAILURE_THRESHOLD=1 and restarting adapter...
+2026-11-26T21:24:17.035Z === [SENSITIVITY_FAILURE_THRESHOLD] SENS-FT-1-K1 config=O3_FT_1_KEDA_1 scenario=S1_503 backlog=60 adapter=True fallback=True minRep=1 FT=1/1 ===
+2026-11-26T21:24:44.532Z   [SENS-FT-1-K1 poll=1/7 t=4107ms] q=48 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=52 kedaTrigFail=0 fb=False active=True wSpec=5 hpaDes=5 unsafe=False cpu=416.16% mem=383.2MB
+2026-11-26T21:24:55.748Z   [SENS-FT-1-K1 poll=2/7 t=18077ms] q=38 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=52 kedaTrigFail=4 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=413.95% mem=466.35MB
+2026-11-26T21:25:10.387Z   [SENS-FT-1-K1 poll=3/7 t=29541ms] q=30 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=52 kedaTrigFail=6 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=400.9% mem=516.96MB
+2026-11-26T21:25:24.715Z   [SENS-FT-1-K1 poll=4/7 t=43919ms] q=20 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=52 kedaTrigFail=7 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=396.94% mem=589.33MB
+2026-11-26T21:25:37.142Z   [SENS-FT-1-K1 poll=5/7 t=58292ms] q=11 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=52 kedaTrigFail=8 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=455.19% mem=709MB
+2026-11-26T21:25:49.096Z   [SENS-FT-1-K1 poll=6/7 t=70671ms] q=3 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=52 kedaTrigFail=9 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=400.77% mem=797MB
+2026-11-26T21:26:02.695Z   [SENS-FT-1-K1 poll=7/7 t=82641ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=52 kedaTrigFail=10 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=234.22% mem=892.5MB
+2026-11-26T21:26:51.684Z   [RESULT SENS-FT-1-K1] detectMs=4107 fbMs=18077 minW=5 maxW=5 maxQ=52 throughput=0.56 compMs=107205 recMs=30519 lost=0 unsafe=0 cpuMean=257% memMean=703.07MB
+2026-11-26T21:26:52.694Z [CONFIG] Updating ConfigMap FAILURE_THRESHOLD=2 and restarting adapter...
+2026-11-26T21:28:11.944Z === [SENSITIVITY_FAILURE_THRESHOLD] SENS-FT-2-K3 config=O3_FT_2_KEDA_3 scenario=S1_503 backlog=60 adapter=True fallback=True minRep=1 FT=2/3 ===
+2026-11-26T21:28:51.291Z   [SENS-FT-2-K3 poll=1/7 t=4061ms] q=42 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=48 kedaTrigFail=2 fb=False active=False wSpec=5 hpaDes=5 unsafe=False cpu=413.65% mem=466.4MB
+2026-11-26T21:29:29.495Z   [SENS-FT-2-K3 poll=2/7 t=19511ms] q=26 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=48 kedaTrigFail=5 fb=False active=True wSpec=5 hpaDes=5 unsafe=False cpu=411.32% mem=770.7MB
+2026-11-26T21:29:46.891Z   [SENS-FT-2-K3 poll=3/7 t=57710ms] q=6 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=48 kedaTrigFail=7 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=167.94% mem=895.8MB
+2026-11-26T21:30:04.088Z   [SENS-FT-2-K3 poll=4/7 t=75075ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=48 kedaTrigFail=8 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=7.33% mem=894.3MB
+2026-11-26T21:30:16.734Z   [SENS-FT-2-K3 poll=5/7 t=92351ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=48 kedaTrigFail=9 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=8.76% mem=896MB
+2026-11-26T21:30:27.477Z   [SENS-FT-2-K3 poll=6/7 t=104947ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=48 kedaTrigFail=10 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=16.03% mem=896.3MB
+2026-11-26T21:30:37.761Z   [SENS-FT-2-K3 poll=7/7 t=115666ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=48 kedaTrigFail=11 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=18.65% mem=898.2MB
+2026-11-26T21:31:24.102Z   [RESULT SENS-FT-2-K3] detectMs=4061 fbMs=57710 minW=5 maxW=5 maxQ=48 throughput=0.421 compMs=142472 recMs=32587 lost=0 unsafe=0 cpuMean=97.37% memMean=831.18MB
+2026-11-26T21:31:24.915Z [CONFIG] Updating ConfigMap FAILURE_THRESHOLD=4 and restarting adapter...
+2026-11-26T21:32:23.911Z === [SENSITIVITY_FAILURE_THRESHOLD] SENS-FT-4-K5 config=O3_FT_4_KEDA_5 scenario=S1_503 backlog=60 adapter=True fallback=True minRep=1 FT=4/5 ===
+2026-11-26T21:33:05.277Z   [SENS-FT-4-K5 poll=1/7 t=4062ms] q=44 msHttp=503 adp=DEGRADED_STALE/HTTP_ERROR/eff=48 kedaTrigFail=0 fb=False active=True wSpec=5 hpaDes=5 unsafe=False cpu=408.98% mem=503.76MB
+2026-11-26T21:33:47.971Z   [SENS-FT-4-K5 poll=2/7 t=25040ms] q=26 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=48 kedaTrigFail=6 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=324.97% mem=844.5MB
+2026-11-26T21:34:06.674Z   [SENS-FT-4-K5 poll=3/7 t=67627ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=48 kedaTrigFail=10 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=11.81% mem=893.6MB
+2026-11-26T21:34:17.983Z   [SENS-FT-4-K5 poll=4/7 t=86305ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=48 kedaTrigFail=11 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=29.09% mem=895.2MB
+2026-11-26T21:34:29.673Z   [SENS-FT-4-K5 poll=5/7 t=97613ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=48 kedaTrigFail=12 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=9.98% mem=896MB
+2026-11-26T21:34:41.113Z   [SENS-FT-4-K5 poll=6/7 t=109299ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=48 kedaTrigFail=13 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=16.45% mem=897MB
+2026-11-26T21:34:51.557Z   [SENS-FT-4-K5 poll=7/7 t=120741ms] q=0 msHttp=503 adp=SAFE_DEGRADED/HTTP_ERROR/eff=48 kedaTrigFail=13 fb=True active=True wSpec=5 hpaDes=5 unsafe=False cpu=5.54% mem=898.1MB
+2026-11-26T21:35:45.700Z   [RESULT SENS-FT-4-K5] detectMs=4062 fbMs=25040 minW=5 maxW=5 maxQ=50 throughput=0.41 compMs=146187 recMs=46296 lost=0 unsafe=0 cpuMean=67.24% memMean=850.57MB
+2026-11-26T21:35:46.100Z [CLEANUP] Restoring authoritative Kubernetes manifests (kubernetes/configmap.yaml + worker-scaledobject.yaml)...

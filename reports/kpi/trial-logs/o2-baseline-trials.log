@@ -1,0 +1,19 @@
+phase=o2-baseline datasetId=o2-baseline-existing-evidence configVersion=keda-2.21.0+k8s-authoritative-v1 executed=true capturedAt=2026-11-26T19:37:43.493497Z
+trial=O2-D1-RUN1 cond=D1 status=MEASURED latMs=null respMs=null recovered=null safetyViolated=null src=reports/normal-scaling-summary.json
+trial=O2-D2-RUN1 cond=D2 status=MEASURED latMs=null respMs=null recovered=null safetyViolated=null src=reports/normal-scaling-summary.json
+trial=O2-D3-RUN1 cond=D3 status=MEASURED latMs=null respMs=18632.0 recovered=null safetyViolated=null src=reports/normal-scaling-summary.json
+trial=O2-D4-RUN1 cond=D4 status=MEASURED latMs=null respMs=13005.0 recovered=null safetyViolated=null src=reports/normal-scaling-summary.json
+trial=O2-D5-RUN1 cond=D5 status=MEASURED latMs=null respMs=407.0 recovered=null safetyViolated=null src=reports/normal-scaling-summary.json
+trial=O2-F1-RUN1 cond=F1 status=MEASURED latMs=null respMs=null recovered=null safetyViolated=false src=reports/metric-failure-summary.json
+trial=O2-F2-RUN1 cond=F2 status=MEASURED latMs=null respMs=null recovered=null safetyViolated=false src=reports/metric-failure-summary.json
+trial=O2-F3-RUN1 cond=F3 status=MEASURED latMs=null respMs=null recovered=null safetyViolated=false src=reports/metric-failure-summary.json
+trial=O2-F4-RUN1 cond=F4 status=MEASURED latMs=null respMs=null recovered=null safetyViolated=false src=reports/metric-failure-summary.json
+trial=O2-F5-RUN1 cond=F5 status=MEASURED latMs=null respMs=null recovered=null safetyViolated=true src=reports/metric-failure-summary.json
+trial=O2-R1-RUN1 cond=R1 status=MEASURED latMs=null respMs=74504.0 recovered=true safetyViolated=null src=reports/recovery-summary.json
+trial=O2-R2-RUN1 cond=R2 status=MEASURED latMs=null respMs=35210.0 recovered=true safetyViolated=null src=reports/recovery-summary.json
+trial=O2-R3-RUN1 cond=R3 status=MEASURED latMs=null respMs=9201.0 recovered=true safetyViolated=null src=reports/recovery-summary.json
+trial=O2-NT-1-RUN1 cond=NT-1 status=MEASURED latMs=null respMs=null recovered=true safetyViolated=false src=reports/negative-test-results.csv
+trial=O2-NT-2-RUN1 cond=NT-2 status=MEASURED latMs=null respMs=null recovered=true safetyViolated=false src=reports/negative-test-results.csv
+trial=O2-NT-3-RUN1 cond=NT-3 status=MEASURED latMs=null respMs=null recovered=true safetyViolated=false src=reports/negative-test-results.csv
+trial=O2-NT-4-RUN1 cond=NT-4 status=MEASURED latMs=null respMs=null recovered=true safetyViolated=false src=reports/negative-test-results.csv
+trial=O2-NT-5-RUN1 cond=NT-5 status=MEASURED latMs=null respMs=null recovered=true safetyViolated=false src=reports/negative-test-results.csv

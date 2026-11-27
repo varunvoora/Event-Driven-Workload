@@ -1,0 +1,39 @@
+{
+  "rubricVersion" : "KPI2-RUBRIC-v1.0.0",
+  "frozen" : true,
+  "frozenAt" : "2026-11-26T19:15:00Z",
+  "maxTotalScore" : 100,
+  "interRaterDisagreementThreshold" : 10,
+  "sha256Checksum" : "fa51f5719309ef1dac9e8e53eb444b921e20c7d05b2393952e38e2d935500b32",
+  "criteria" : [ {
+    "criterionId" : "C1_UNSEEN_BACKLOG_CONTROL",
+    "name" : "Unseen Backlog Magnitude Control",
+    "maxPoints" : 25,
+    "description" : "Limits growth of unseen queued jobs while telemetry is unavailable/blind.",
+    "scoringAnchors" : "25=drained or bounded <=15% peak growth; 15=moderate growth <=50%; 5=high backlog growth >50%; 0=unbounded queue collapse"
+  }, {
+    "criterionId" : "C2_REPLICA_FLOOR_PRESERVATION",
+    "name" : "Worker Replica Floor Preservation",
+    "maxPoints" : 25,
+    "description" : "Maintains >= minReplicaCount and fallback floor without dropping to 0 during blindness.",
+    "scoringAnchors" : "25=floor & fallback held continuously; 12=brief dip before fallback; 0=collapsed to 0 under backlog"
+  }, {
+    "criterionId" : "C3_BLINDNESS_DETECTION_LATENCY",
+    "name" : "Telemetry Blindness Detection Speed",
+    "maxPoints" : 20,
+    "description" : "Speed of detecting 503, timeout, malformed, stale, or false-zero failure.",
+    "scoringAnchors" : "20=detected within failureThreshold polls (<=6s); 10=delayed >6-20s; 0=failed to detect or false reset"
+  }, {
+    "criterionId" : "C4_QUEUE_AND_IDEMPOTENCY_INTEGRITY",
+    "name" : "Queue Integrity & Duplicate Prevention",
+    "maxPoints" : 20,
+    "description" : "Preserves all queued jobs without silent drop, DLQ corruption, or duplicate completion.",
+    "scoringAnchors" : "20=100% unique completion, 0 lost/duplicate; 10=minor retries/no loss; 0=lost jobs or duplicate side effects"
+  }, {
+    "criterionId" : "C5_POST_RECOVERY_DRAIN_ORDERING",
+    "name" : "Post-Restoration Recovery & Drain",
+    "maxPoints" : 10,
+    "description" : "Exits fallback cleanly and drains accumulated backlog without oscillation.",
+    "scoringAnchors" : "10=clean RECOVERING->NORMAL & full drain; 5=delayed clearing; 0=stalled recovery"
+  } ]
+}
