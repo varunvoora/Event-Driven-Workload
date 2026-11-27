@@ -58,7 +58,7 @@ export default function App() {
   function renderPage() {
     switch (activePage) {
       case 'overview':
-        return <OverviewPage overview={overview} history={history} loading={loading} />;
+        return <OverviewPage overview={overview} history={history} loading={loading} onRefreshNow={refreshNow} />;
       case 'microservices':
         return <MicroservicesPage overview={overview} />;
       case 'queue':
@@ -74,7 +74,7 @@ export default function App() {
       case 'experiments':
         return <ExperimentResultsPage reports={reports} reportsError={reportsError} />;
       default:
-        return <OverviewPage overview={overview} history={history} loading={loading} />;
+        return <OverviewPage overview={overview} history={history} loading={loading} onRefreshNow={refreshNow} />;
     }
   }
 

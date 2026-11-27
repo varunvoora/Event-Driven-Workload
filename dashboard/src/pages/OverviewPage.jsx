@@ -11,10 +11,11 @@ import MetricCard from '../components/MetricCard';
 import ServiceCard from '../components/ServiceCard';
 import StatusBadge from '../components/StatusBadge';
 import UnavailableBanner from '../components/UnavailableBanner';
+import WorkloadDemoPanel from '../components/WorkloadDemoPanel';
 import QueueHistoryChart from '../charts/QueueHistoryChart';
 import ScalingHistoryChart from '../charts/ScalingHistoryChart';
 
-export default function OverviewPage({ overview, history, loading }) {
+export default function OverviewPage({ overview, history, loading, onRefreshNow }) {
   if (loading && !overview) {
     return <div className="text-sm text-slate-400">Loading live telemetry...</div>;
   }
@@ -109,6 +110,8 @@ export default function OverviewPage({ overview, history, loading }) {
           badge={adpStatus ? <StatusBadge label={adpStatus.mode} /> : null}
         />
       </div>
+
+      <WorkloadDemoPanel overview={overview} onRefreshNow={onRefreshNow} />
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
         <div className="rounded-xl bg-navy-900/90 border border-slate-800 p-4">
