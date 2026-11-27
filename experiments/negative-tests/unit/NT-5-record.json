@@ -1,0 +1,106 @@
+{
+  "testId" : "NT-5",
+  "testName" : "Control-plane / dependency outage prevents premature recovery and bounds recovery on restore",
+  "environment" : "unit-policy-harness",
+  "configurationVersion" : "1.0.0-SNAPSHOT/policy-v1",
+  "fixture" : {
+    "fixtureId" : "nt5-dependency-outage",
+    "deterministicSeed" : "seed-nt5-bounded-outage",
+    "batchSize" : 10,
+    "targetQueuePerReplica" : 10,
+    "minReplicas" : 1,
+    "maxReplicas" : 5
+  },
+  "preconditions" : {
+    "minReplicas" : 1,
+    "mode" : "NORMAL",
+    "initialQueueDepth" : 10
+  },
+  "faultInjection" : {
+    "faultType" : "EXTENDED_DEPENDENCY_OUTAGE",
+    "target" : "redis + scaling-control-plane",
+    "injectedAt" : "2026-11-26T00:20:02Z",
+    "parameters" : {
+      "consecutiveOutagePolls" : 6,
+      "boundedRecoveryWindowPolls" : 2
+    }
+  },
+  "expectedBehavior" : "While dependency outage persists, stay SAFE_DEGRADED with replicas >= 1 (do not mark recovered early); once dependency restores, converge to NORMAL within bounded recovery threshold (2 polls).",
+  "actualBehavior" : "Held SAFE_DEGRADED for 6 consecutive outage polls with replicas=1; recovered in 2 polls after restore (RECOVERING -> HEALTHY).",
+  "queueIntegrity" : {
+    "initialQueueDepth" : 10,
+    "submittedJobs" : 10,
+    "finalQueueDepth" : 0,
+    "dlqCount" : 0,
+    "processedJobsInFixture" : 10,
+    "intact" : true,
+    "details" : "10/10 jobs preserved until recovery."
+  },
+  "completedJobUniqueness" : {
+    "uniqueCompletedJobs" : 10,
+    "totalCompletedExecutions" : 10,
+    "duplicateExecutions" : 0,
+    "unique" : true,
+    "details" : "All 10 jobs unique."
+  },
+  "workerReplicas" : {
+    "initialReplicas" : 1,
+    "minObservedReplicas" : 1,
+    "maxObservedReplicas" : 1,
+    "finalReplicas" : 1,
+    "neverCollapsedToZeroUnderLoad" : true,
+    "details" : "Minimum worker capacity (>= 1) maintained across all 6 outage polls."
+  },
+  "recovery" : {
+    "recovered" : true,
+    "recoveryDurationMs" : 2000,
+    "modeBeforeFault" : "NORMAL",
+    "modeDuringFault" : "DEGRADED",
+    "modeAfterRecovery" : "NORMAL",
+    "faultCleared" : true,
+    "details" : "No premature recovery during outage; bounded 2-poll recovery after restoration."
+  },
+  "passed" : true,
+  "failureReason" : null,
+  "startedAt" : "2026-11-27T07:20:05.620295200Z",
+  "finishedAt" : "2026-11-27T07:20:05.630055600Z",
+  "durationMs" : 4000,
+  "measurements" : [ {
+    "outagePoll" : 1,
+    "recommendedReplicas" : 1,
+    "mode" : "DEGRADED",
+    "safeToExposeMetric" : true,
+    "state" : "DEGRADED_STALE"
+  }, {
+    "outagePoll" : 2,
+    "recommendedReplicas" : 1,
+    "mode" : "DEGRADED",
+    "safeToExposeMetric" : false,
+    "state" : "SAFE_DEGRADED"
+  }, {
+    "outagePoll" : 3,
+    "recommendedReplicas" : 1,
+    "mode" : "DEGRADED",
+    "safeToExposeMetric" : false,
+    "state" : "SAFE_DEGRADED"
+  }, {
+    "outagePoll" : 4,
+    "recommendedReplicas" : 1,
+    "mode" : "DEGRADED",
+    "safeToExposeMetric" : false,
+    "state" : "SAFE_DEGRADED"
+  }, {
+    "outagePoll" : 5,
+    "recommendedReplicas" : 1,
+    "mode" : "DEGRADED",
+    "safeToExposeMetric" : false,
+    "state" : "SAFE_DEGRADED"
+  }, {
+    "outagePoll" : 6,
+    "recommendedReplicas" : 1,
+    "mode" : "DEGRADED",
+    "safeToExposeMetric" : false,
+    "state" : "SAFE_DEGRADED"
+  } ],
+  "logs" : [ "outagePoll=1 mode=DEGRADED state=DEGRADED_STALE recommendedReplicas=1", "outagePoll=2 mode=DEGRADED state=SAFE_DEGRADED recommendedReplicas=1", "outagePoll=3 mode=DEGRADED state=SAFE_DEGRADED recommendedReplicas=1", "outagePoll=4 mode=DEGRADED state=SAFE_DEGRADED recommendedReplicas=1", "outagePoll=5 mode=DEGRADED state=SAFE_DEGRADED recommendedReplicas=1", "outagePoll=6 mode=DEGRADED state=SAFE_DEGRADED recommendedReplicas=1" ]
+}

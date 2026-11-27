@@ -1,0 +1,87 @@
+{
+  "testId" : "NT-2",
+  "testName" : "Metric source becomes unavailable (HTTP 503 outage)",
+  "environment" : "unit-policy-harness",
+  "configurationVersion" : "1.0.0-SNAPSHOT/policy-v1",
+  "fixture" : {
+    "fixtureId" : "nt2-http503-fixture",
+    "deterministicSeed" : "seed-nt2-outage",
+    "batchSize" : 20,
+    "targetQueuePerReplica" : 10,
+    "minReplicas" : 1,
+    "maxReplicas" : 5
+  },
+  "preconditions" : {
+    "mode" : "NORMAL",
+    "initialQueueDepth" : 20,
+    "replicas" : 2
+  },
+  "faultInjection" : {
+    "faultType" : "HTTP_503_UNAVAILABLE",
+    "target" : "metric-source",
+    "injectedAt" : "2026-11-26T00:05:02Z",
+    "parameters" : {
+      "httpStatus" : 503
+    }
+  },
+  "expectedBehavior" : "Never substitute 0 for unavailable telemetry; transition DEGRADED_STALE -> SAFE_DEGRADED, expose 503 fallback signal holding >= 2 replicas, and recover via RECOVERING -> NORMAL.",
+  "actualBehavior" : "Poll 1 held depth=20; Poll 2 entered SAFE_DEGRADED with safeExpose=false recommended=2; recovered to HEALTHY",
+  "queueIntegrity" : {
+    "initialQueueDepth" : 20,
+    "submittedJobs" : 22,
+    "finalQueueDepth" : 0,
+    "dlqCount" : 0,
+    "processedJobsInFixture" : 22,
+    "intact" : true,
+    "details" : "All 22 jobs preserved across outage and drained after recovery."
+  },
+  "completedJobUniqueness" : {
+    "uniqueCompletedJobs" : 22,
+    "totalCompletedExecutions" : 22,
+    "duplicateExecutions" : 0,
+    "unique" : true,
+    "details" : "22 unique jobs completed once each."
+  },
+  "workerReplicas" : {
+    "initialReplicas" : 2,
+    "minObservedReplicas" : 1,
+    "maxObservedReplicas" : 3,
+    "finalReplicas" : 1,
+    "neverCollapsedToZeroUnderLoad" : true,
+    "details" : "Worker capacity held at 2 during 503 outage; scaled to 3 on recovery."
+  },
+  "recovery" : {
+    "recovered" : true,
+    "recoveryDurationMs" : 4000,
+    "modeBeforeFault" : "NORMAL",
+    "modeDuringFault" : "DEGRADED",
+    "modeAfterRecovery" : "NORMAL",
+    "faultCleared" : true,
+    "details" : "Recovered from SAFE_DEGRADED -> RECOVERING -> NORMAL."
+  },
+  "passed" : true,
+  "failureReason" : null,
+  "startedAt" : "2026-11-27T07:20:05.486783Z",
+  "finishedAt" : "2026-11-27T07:20:05.504843900Z",
+  "durationMs" : 6000,
+  "measurements" : [ {
+    "poll" : 1,
+    "recommendedReplicas" : 2,
+    "safeToExposeMetric" : true,
+    "state" : "DEGRADED_STALE",
+    "effectiveDepth" : 20
+  }, {
+    "poll" : 2,
+    "recommendedReplicas" : 2,
+    "safeToExposeMetric" : false,
+    "state" : "SAFE_DEGRADED",
+    "effectiveDepth" : 20
+  }, {
+    "poll" : 3,
+    "recommendedReplicas" : 2,
+    "safeToExposeMetric" : false,
+    "state" : "SAFE_DEGRADED",
+    "effectiveDepth" : 20
+  } ],
+  "logs" : [ "f1=DEGRADED_STALE effective=20 recommended=2", "f2=SAFE_DEGRADED effective=20 recommended=2 safeExpose=false" ]
+}

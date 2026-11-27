@@ -1,0 +1,2 @@
+Incident stale sample rejected reason=STALE_METRIC state=DEGRADED_STALE effectiveDepth=15
+Incident follow-up timeout state=SAFE_DEGRADED safeExpose=false replicas=2

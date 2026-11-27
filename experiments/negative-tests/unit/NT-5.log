@@ -1,0 +1,6 @@
+outagePoll=1 mode=DEGRADED state=DEGRADED_STALE recommendedReplicas=1
+outagePoll=2 mode=DEGRADED state=SAFE_DEGRADED recommendedReplicas=1
+outagePoll=3 mode=DEGRADED state=SAFE_DEGRADED recommendedReplicas=1
+outagePoll=4 mode=DEGRADED state=SAFE_DEGRADED recommendedReplicas=1
+outagePoll=5 mode=DEGRADED state=SAFE_DEGRADED recommendedReplicas=1
+outagePoll=6 mode=DEGRADED state=SAFE_DEGRADED recommendedReplicas=1

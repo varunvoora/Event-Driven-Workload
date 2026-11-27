@@ -7,6 +7,7 @@ target/
 *.class
 *.log
 !reports/**/*.log
+!experiments/**/*.log
 hs_err_pid*
 
 # IDEs

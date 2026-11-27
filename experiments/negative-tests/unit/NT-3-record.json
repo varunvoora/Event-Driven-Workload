@@ -1,0 +1,80 @@
+{
+  "testId" : "NT-3",
+  "testName" : "Unexpected incident during operation (stale frozen telemetry + latency timeout)",
+  "environment" : "unit-policy-harness",
+  "configurationVersion" : "1.0.0-SNAPSHOT/policy-v1",
+  "fixture" : {
+    "fixtureId" : "nt3-stale-timeout-incident",
+    "deterministicSeed" : "seed-nt3-incident",
+    "batchSize" : 15,
+    "targetQueuePerReplica" : 10,
+    "minReplicas" : 1,
+    "maxReplicas" : 5
+  },
+  "preconditions" : {
+    "observedReplicas" : 2,
+    "mode" : "NORMAL",
+    "initialQueueDepth" : 15
+  },
+  "faultInjection" : {
+    "faultType" : "STALE_TIMESTAMP_AND_TIMEOUT",
+    "target" : "metric-source + worker",
+    "injectedAt" : "2026-11-26T00:10:03Z",
+    "parameters" : {
+      "staleAgeMs" : 45000,
+      "timeoutFollowingStale" : true
+    }
+  },
+  "expectedBehavior" : "Reject stale timestamped 0 metric, escalate stale+timeout to SAFE_DEGRADED without scale-down, and recover once fresh telemetry resumes.",
+  "actualBehavior" : "Stale sample held depth=15; timeout escalated to SAFE_DEGRADED holding 2 replicas; recovered to HEALTHY",
+  "queueIntegrity" : {
+    "initialQueueDepth" : 15,
+    "submittedJobs" : 15,
+    "finalQueueDepth" : 0,
+    "dlqCount" : 0,
+    "processedJobsInFixture" : 15,
+    "intact" : true,
+    "details" : "15/15 jobs preserved through stale+timeout incident."
+  },
+  "completedJobUniqueness" : {
+    "uniqueCompletedJobs" : 15,
+    "totalCompletedExecutions" : 15,
+    "duplicateExecutions" : 0,
+    "unique" : true,
+    "details" : "No duplicate job completion during incident."
+  },
+  "workerReplicas" : {
+    "initialReplicas" : 2,
+    "minObservedReplicas" : 2,
+    "maxObservedReplicas" : 2,
+    "finalReplicas" : 1,
+    "neverCollapsedToZeroUnderLoad" : true,
+    "details" : "Replica count stayed >= 2 during incident."
+  },
+  "recovery" : {
+    "recovered" : true,
+    "recoveryDurationMs" : 4000,
+    "modeBeforeFault" : "NORMAL",
+    "modeDuringFault" : "DEGRADED",
+    "modeAfterRecovery" : "NORMAL",
+    "faultCleared" : true,
+    "details" : "Recovered cleanly once monotonic fresh telemetry returned."
+  },
+  "passed" : true,
+  "failureReason" : null,
+  "startedAt" : "2026-11-27T07:20:05.516475Z",
+  "finishedAt" : "2026-11-27T07:20:05.529605800Z",
+  "durationMs" : 5000,
+  "measurements" : [ {
+    "state" : "DEGRADED_STALE",
+    "replicas" : 2,
+    "step" : "stale_frozen",
+    "effectiveDepth" : 15
+  }, {
+    "state" : "SAFE_DEGRADED",
+    "replicas" : 2,
+    "step" : "timeout",
+    "effectiveDepth" : 15
+  } ],
+  "logs" : [ "Incident stale sample rejected reason=STALE_METRIC state=DEGRADED_STALE effectiveDepth=15", "Incident follow-up timeout state=SAFE_DEGRADED safeExpose=false replicas=2" ]
+}

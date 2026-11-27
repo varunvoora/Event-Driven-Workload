@@ -1,0 +1,2 @@
+f1=DEGRADED_STALE effective=20 recommended=2
+f2=SAFE_DEGRADED effective=20 recommended=2 safeExpose=false

@@ -1,0 +1,76 @@
+{
+  "testId" : "NT-4",
+  "testName" : "Retry, timeout and concurrency duplicate work prevention",
+  "environment" : "unit-concurrency-harness",
+  "configurationVersion" : "1.0.0-SNAPSHOT/policy-v1",
+  "fixture" : {
+    "fixtureId" : "nt4-concurrency-retry",
+    "deterministicSeed" : "seed-nt4-dup-race",
+    "batchSize" : 12,
+    "targetQueuePerReplica" : 10,
+    "minReplicas" : 1,
+    "maxReplicas" : 5
+  },
+  "preconditions" : {
+    "totalDeliveries" : 36,
+    "concurrentThreads" : 8,
+    "uniqueJobs" : 12
+  },
+  "faultInjection" : {
+    "faultType" : "CONCURRENT_DUPLICATE_AND_TIMEOUT_RETRY",
+    "target" : "worker-execution-pipeline",
+    "injectedAt" : "2026-11-27T07:20:05.538500Z",
+    "parameters" : {
+      "threads" : 8,
+      "deliveriesPerJob" : 3
+    }
+  },
+  "expectedBehavior" : "Atomic in-flight claim + first-completion guard ensures exactly 1 successful completion per unique jobId (0 duplicate executions).",
+  "actualBehavior" : "Processed 36 concurrent deliveries -> 12 unique completions, 24 duplicates blocked, 0 duplicate executions.",
+  "queueIntegrity" : {
+    "initialQueueDepth" : 36,
+    "submittedJobs" : 12,
+    "finalQueueDepth" : 0,
+    "dlqCount" : 0,
+    "processedJobsInFixture" : 12,
+    "intact" : true,
+    "details" : "All 12 unique jobs accounted for without corruption."
+  },
+  "completedJobUniqueness" : {
+    "uniqueCompletedJobs" : 12,
+    "totalCompletedExecutions" : 12,
+    "duplicateExecutions" : 0,
+    "unique" : true,
+    "details" : "maxExecutionsPerJob=1, duplicateExecutions=0"
+  },
+  "workerReplicas" : {
+    "initialReplicas" : 2,
+    "minObservedReplicas" : 2,
+    "maxObservedReplicas" : 2,
+    "finalReplicas" : 2,
+    "neverCollapsedToZeroUnderLoad" : true,
+    "details" : "Concurrency harness kept active worker pool available."
+  },
+  "recovery" : {
+    "recovered" : true,
+    "recoveryDurationMs" : 100,
+    "modeBeforeFault" : "NORMAL",
+    "modeDuringFault" : "NORMAL",
+    "modeAfterRecovery" : "NORMAL",
+    "faultCleared" : true,
+    "details" : "Zero corrupt state after concurrent retries."
+  },
+  "passed" : true,
+  "failureReason" : null,
+  "startedAt" : "2026-11-27T07:20:05.538500Z",
+  "finishedAt" : "2026-11-27T07:20:05.607738100Z",
+  "durationMs" : 250,
+  "measurements" : [ {
+    "duplicatesBlocked" : 24,
+    "totalConcurrentDeliveries" : 36,
+    "uniqueCompleted" : 12,
+    "duplicateExecutions" : 0,
+    "retriesHandled" : 2
+  } ],
+  "logs" : [ "Concurrent deliveries=36 uniqueCompleted=12 duplicatesBlocked=24 duplicateExecutions=0" ]
+}

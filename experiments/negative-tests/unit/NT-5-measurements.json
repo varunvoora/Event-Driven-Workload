@@ -1,0 +1,37 @@
+[ {
+  "outagePoll" : 1,
+  "recommendedReplicas" : 1,
+  "mode" : "DEGRADED",
+  "safeToExposeMetric" : true,
+  "state" : "DEGRADED_STALE"
+}, {
+  "outagePoll" : 2,
+  "recommendedReplicas" : 1,
+  "mode" : "DEGRADED",
+  "safeToExposeMetric" : false,
+  "state" : "SAFE_DEGRADED"
+}, {
+  "outagePoll" : 3,
+  "recommendedReplicas" : 1,
+  "mode" : "DEGRADED",
+  "safeToExposeMetric" : false,
+  "state" : "SAFE_DEGRADED"
+}, {
+  "outagePoll" : 4,
+  "recommendedReplicas" : 1,
+  "mode" : "DEGRADED",
+  "safeToExposeMetric" : false,
+  "state" : "SAFE_DEGRADED"
+}, {
+  "outagePoll" : 5,
+  "recommendedReplicas" : 1,
+  "mode" : "DEGRADED",
+  "safeToExposeMetric" : false,
+  "state" : "SAFE_DEGRADED"
+}, {
+  "outagePoll" : 6,
+  "recommendedReplicas" : 1,
+  "mode" : "DEGRADED",
+  "safeToExposeMetric" : false,
+  "state" : "SAFE_DEGRADED"
+} ]

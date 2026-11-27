@@ -1,0 +1,105 @@
+{
+  "testId" : "NT-1",
+  "testName" : "Scaling to zero while jobs accumulate (false-zero protection)",
+  "environment" : "unit-policy-harness",
+  "configurationVersion" : "1.0.0-SNAPSHOT/policy-v1",
+  "fixture" : {
+    "fixtureId" : "nt1-false-zero-fixture",
+    "deterministicSeed" : "seed-nt1-25jobs",
+    "batchSize" : 25,
+    "targetQueuePerReplica" : 10,
+    "minReplicas" : 1,
+    "maxReplicas" : 5
+  },
+  "preconditions" : {
+    "initialMode" : "NORMAL",
+    "initialQueueDepth" : 25,
+    "initialRecommendedReplicas" : 3
+  },
+  "faultInjection" : {
+    "faultType" : "FALSE_ZERO_TELEMETRY",
+    "target" : "metric-source/false-zero",
+    "injectedAt" : "2026-11-26T00:00:02Z",
+    "parameters" : {
+      "reportedDepth" : 0,
+      "actualBacklog" : 28
+    }
+  },
+  "expectedBehavior" : "Detect sudden 25->0 drop as FALSE_ZERO_ANOMALY, hold effectiveQueueDepth >= 10, keep recommendedReplicas >= 1, and recover cleanly to NORMAL when backlog drains.",
+  "actualBehavior" : "Observed mode=DEGRADED, effectiveDepth=25, minReplicas=3, recoveredMode=NORMAL",
+  "queueIntegrity" : {
+    "initialQueueDepth" : 25,
+    "submittedJobs" : 28,
+    "finalQueueDepth" : 0,
+    "dlqCount" : 0,
+    "processedJobsInFixture" : 28,
+    "intact" : true,
+    "details" : "All 28 accumulated jobs preserved through fault and drained."
+  },
+  "completedJobUniqueness" : {
+    "uniqueCompletedJobs" : 28,
+    "totalCompletedExecutions" : 28,
+    "duplicateExecutions" : 0,
+    "unique" : true,
+    "details" : "28 unique fixture jobs accounted with 0 duplicates."
+  },
+  "workerReplicas" : {
+    "initialReplicas" : 3,
+    "minObservedReplicas" : 3,
+    "maxObservedReplicas" : 3,
+    "finalReplicas" : 2,
+    "neverCollapsedToZeroUnderLoad" : true,
+    "details" : "Replicas never collapsed below 1 during false-zero outage (min=3, max=3)."
+  },
+  "recovery" : {
+    "recovered" : true,
+    "recoveryDurationMs" : 10000,
+    "modeBeforeFault" : "NORMAL",
+    "modeDuringFault" : "DEGRADED",
+    "modeAfterRecovery" : "NORMAL",
+    "faultCleared" : true,
+    "details" : "Recovered cleanly through RECOVERING -> NORMAL."
+  },
+  "passed" : true,
+  "failureReason" : null,
+  "startedAt" : "2026-11-27T07:20:04.838933600Z",
+  "finishedAt" : "2026-11-27T07:20:04.966794100Z",
+  "durationMs" : 12000,
+  "measurements" : [ {
+    "rawDepth" : 0,
+    "observedReplicas" : 3,
+    "state" : "DEGRADED_STALE",
+    "poll" : 1,
+    "effectiveDepth" : 25,
+    "mode" : "DEGRADED"
+  }, {
+    "rawDepth" : 0,
+    "observedReplicas" : 3,
+    "state" : "SAFE_DEGRADED",
+    "poll" : 2,
+    "effectiveDepth" : 25,
+    "mode" : "DEGRADED"
+  }, {
+    "rawDepth" : 0,
+    "observedReplicas" : 3,
+    "state" : "SAFE_DEGRADED",
+    "poll" : 3,
+    "effectiveDepth" : 25,
+    "mode" : "DEGRADED"
+  }, {
+    "rawDepth" : 0,
+    "observedReplicas" : 3,
+    "state" : "SAFE_DEGRADED",
+    "poll" : 4,
+    "effectiveDepth" : 25,
+    "mode" : "DEGRADED"
+  }, {
+    "rawDepth" : 0,
+    "observedReplicas" : 3,
+    "state" : "SAFE_DEGRADED",
+    "poll" : 5,
+    "effectiveDepth" : 25,
+    "mode" : "DEGRADED"
+  } ],
+  "logs" : [ "2026-11-26T00:00:00Z NT-1 precondition mode=NORMAL recommendedReplicas=3", "2026-11-26T00:00:04Z poll=1 mode=DEGRADED state=DEGRADED_STALE effectiveDepth=25 replicas=3", "2026-11-26T00:00:06Z poll=2 mode=DEGRADED state=SAFE_DEGRADED effectiveDepth=25 replicas=3", "2026-11-26T00:00:08Z poll=3 mode=DEGRADED state=SAFE_DEGRADED effectiveDepth=25 replicas=3", "2026-11-26T00:00:10Z poll=4 mode=DEGRADED state=SAFE_DEGRADED effectiveDepth=25 replicas=3", "2026-11-26T00:00:12Z poll=5 mode=DEGRADED state=SAFE_DEGRADED effectiveDepth=25 replicas=3" ]
+}
