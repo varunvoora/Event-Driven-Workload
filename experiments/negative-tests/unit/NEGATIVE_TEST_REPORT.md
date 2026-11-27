@@ -1,6 +1,6 @@
 # Event-Driven Workload — Unit & Policy Negative Test Report (NT-1 to NT-5)
 
-- **Generated At:** `2026-11-27T07:20:05.655158300Z`
+- **Generated At:** `2026-11-27T07:46:13.957732Z`
 - **Configuration Version:** `1.0.0-SNAPSHOT/policy-v1`
 - **Result Summary:** `5/5` passed, `0` failed
 
@@ -48,7 +48,7 @@
 
 - **Configuration Version:** `1.0.0-SNAPSHOT/policy-v1`
 - **Fixture ID / Seed:** `nt3-stale-timeout-incident` / `seed-nt3-incident`
-- **Preconditions:** `{   "observedReplicas" : 2,   "mode" : "NORMAL",   "initialQueueDepth" : 15 }`
+- **Preconditions:** `{   "mode" : "NORMAL",   "initialQueueDepth" : 15,   "observedReplicas" : 2 }`
 - **Fault Injected:** `STALE_TIMESTAMP_AND_TIMEOUT` on `metric-source + worker` at `2026-11-26T00:10:03Z`
 - **Expected Behaviour:** Reject stale timestamped 0 metric, escalate stale+timeout to SAFE_DEGRADED without scale-down, and recover once fresh telemetry resumes.
 - **Actual Behaviour:** Stale sample held depth=15; timeout escalated to SAFE_DEGRADED holding 2 replicas; recovered to HEALTHY
@@ -62,8 +62,8 @@
 
 - **Configuration Version:** `1.0.0-SNAPSHOT/policy-v1`
 - **Fixture ID / Seed:** `nt4-concurrency-retry` / `seed-nt4-dup-race`
-- **Preconditions:** `{   "totalDeliveries" : 36,   "concurrentThreads" : 8,   "uniqueJobs" : 12 }`
-- **Fault Injected:** `CONCURRENT_DUPLICATE_AND_TIMEOUT_RETRY` on `worker-execution-pipeline` at `2026-11-27T07:20:05.538500Z`
+- **Preconditions:** `{   "concurrentThreads" : 8,   "uniqueJobs" : 12,   "totalDeliveries" : 36 }`
+- **Fault Injected:** `CONCURRENT_DUPLICATE_AND_TIMEOUT_RETRY` on `worker-execution-pipeline` at `2026-11-27T07:46:13.770108300Z`
 - **Expected Behaviour:** Atomic in-flight claim + first-completion guard ensures exactly 1 successful completion per unique jobId (0 duplicate executions).
 - **Actual Behaviour:** Processed 36 concurrent deliveries -> 12 unique completions, 24 duplicates blocked, 0 duplicate executions.
 - **Queue Integrity:** All 12 unique jobs accounted for without corruption.
@@ -76,7 +76,7 @@
 
 - **Configuration Version:** `1.0.0-SNAPSHOT/policy-v1`
 - **Fixture ID / Seed:** `nt5-dependency-outage` / `seed-nt5-bounded-outage`
-- **Preconditions:** `{   "minReplicas" : 1,   "mode" : "NORMAL",   "initialQueueDepth" : 10 }`
+- **Preconditions:** `{   "mode" : "NORMAL",   "initialQueueDepth" : 10,   "minReplicas" : 1 }`
 - **Fault Injected:** `EXTENDED_DEPENDENCY_OUTAGE` on `redis + scaling-control-plane` at `2026-11-26T00:20:02Z`
 - **Expected Behaviour:** While dependency outage persists, stay SAFE_DEGRADED with replicas >= 1 (do not mark recovered early); once dependency restores, converge to NORMAL within bounded recovery threshold (2 polls).
 - **Actual Behaviour:** Held SAFE_DEGRADED for 6 consecutive outage polls with replicas=1; recovered in 2 polls after restore (RECOVERING -> HEALTHY).

@@ -12,17 +12,17 @@
     "maxReplicas" : 5
   },
   "preconditions" : {
-    "observedReplicas" : 2,
     "mode" : "NORMAL",
-    "initialQueueDepth" : 15
+    "initialQueueDepth" : 15,
+    "observedReplicas" : 2
   },
   "faultInjection" : {
     "faultType" : "STALE_TIMESTAMP_AND_TIMEOUT",
     "target" : "metric-source + worker",
     "injectedAt" : "2026-11-26T00:10:03Z",
     "parameters" : {
-      "staleAgeMs" : 45000,
-      "timeoutFollowingStale" : true
+      "timeoutFollowingStale" : true,
+      "staleAgeMs" : 45000
     }
   },
   "expectedBehavior" : "Reject stale timestamped 0 metric, escalate stale+timeout to SAFE_DEGRADED without scale-down, and recover once fresh telemetry resumes.",
@@ -62,8 +62,8 @@
   },
   "passed" : true,
   "failureReason" : null,
-  "startedAt" : "2026-11-27T07:20:05.516475Z",
-  "finishedAt" : "2026-11-27T07:20:05.529605800Z",
+  "startedAt" : "2026-11-27T07:46:13.728585900Z",
+  "finishedAt" : "2026-11-27T07:46:13.758786500Z",
   "durationMs" : 5000,
   "measurements" : [ {
     "state" : "DEGRADED_STALE",

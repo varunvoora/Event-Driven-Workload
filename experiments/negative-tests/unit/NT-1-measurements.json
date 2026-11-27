@@ -1,36 +1,36 @@
 [ {
-  "rawDepth" : 0,
-  "observedReplicas" : 3,
   "state" : "DEGRADED_STALE",
   "poll" : 1,
   "effectiveDepth" : 25,
-  "mode" : "DEGRADED"
-}, {
+  "mode" : "DEGRADED",
   "rawDepth" : 0,
-  "observedReplicas" : 3,
+  "observedReplicas" : 3
+}, {
   "state" : "SAFE_DEGRADED",
   "poll" : 2,
   "effectiveDepth" : 25,
-  "mode" : "DEGRADED"
-}, {
+  "mode" : "DEGRADED",
   "rawDepth" : 0,
-  "observedReplicas" : 3,
+  "observedReplicas" : 3
+}, {
   "state" : "SAFE_DEGRADED",
   "poll" : 3,
   "effectiveDepth" : 25,
-  "mode" : "DEGRADED"
-}, {
+  "mode" : "DEGRADED",
   "rawDepth" : 0,
-  "observedReplicas" : 3,
+  "observedReplicas" : 3
+}, {
   "state" : "SAFE_DEGRADED",
   "poll" : 4,
   "effectiveDepth" : 25,
-  "mode" : "DEGRADED"
-}, {
+  "mode" : "DEGRADED",
   "rawDepth" : 0,
-  "observedReplicas" : 3,
+  "observedReplicas" : 3
+}, {
   "state" : "SAFE_DEGRADED",
   "poll" : 5,
   "effectiveDepth" : 25,
-  "mode" : "DEGRADED"
+  "mode" : "DEGRADED",
+  "rawDepth" : 0,
+  "observedReplicas" : 3
 } ]

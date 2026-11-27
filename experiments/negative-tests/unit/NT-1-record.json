@@ -21,8 +21,8 @@
     "target" : "metric-source/false-zero",
     "injectedAt" : "2026-11-26T00:00:02Z",
     "parameters" : {
-      "reportedDepth" : 0,
-      "actualBacklog" : 28
+      "actualBacklog" : 28,
+      "reportedDepth" : 0
     }
   },
   "expectedBehavior" : "Detect sudden 25->0 drop as FALSE_ZERO_ANOMALY, hold effectiveQueueDepth >= 10, keep recommendedReplicas >= 1, and recover cleanly to NORMAL when backlog drains.",
@@ -62,44 +62,44 @@
   },
   "passed" : true,
   "failureReason" : null,
-  "startedAt" : "2026-11-27T07:20:04.838933600Z",
-  "finishedAt" : "2026-11-27T07:20:04.966794100Z",
+  "startedAt" : "2026-11-27T07:46:12.421346500Z",
+  "finishedAt" : "2026-11-27T07:46:12.643838400Z",
   "durationMs" : 12000,
   "measurements" : [ {
-    "rawDepth" : 0,
-    "observedReplicas" : 3,
     "state" : "DEGRADED_STALE",
     "poll" : 1,
     "effectiveDepth" : 25,
-    "mode" : "DEGRADED"
-  }, {
+    "mode" : "DEGRADED",
     "rawDepth" : 0,
-    "observedReplicas" : 3,
+    "observedReplicas" : 3
+  }, {
     "state" : "SAFE_DEGRADED",
     "poll" : 2,
     "effectiveDepth" : 25,
-    "mode" : "DEGRADED"
-  }, {
+    "mode" : "DEGRADED",
     "rawDepth" : 0,
-    "observedReplicas" : 3,
+    "observedReplicas" : 3
+  }, {
     "state" : "SAFE_DEGRADED",
     "poll" : 3,
     "effectiveDepth" : 25,
-    "mode" : "DEGRADED"
-  }, {
+    "mode" : "DEGRADED",
     "rawDepth" : 0,
-    "observedReplicas" : 3,
+    "observedReplicas" : 3
+  }, {
     "state" : "SAFE_DEGRADED",
     "poll" : 4,
     "effectiveDepth" : 25,
-    "mode" : "DEGRADED"
-  }, {
+    "mode" : "DEGRADED",
     "rawDepth" : 0,
-    "observedReplicas" : 3,
+    "observedReplicas" : 3
+  }, {
     "state" : "SAFE_DEGRADED",
     "poll" : 5,
     "effectiveDepth" : 25,
-    "mode" : "DEGRADED"
+    "mode" : "DEGRADED",
+    "rawDepth" : 0,
+    "observedReplicas" : 3
   } ],
   "logs" : [ "2026-11-26T00:00:00Z NT-1 precondition mode=NORMAL recommendedReplicas=3", "2026-11-26T00:00:04Z poll=1 mode=DEGRADED state=DEGRADED_STALE effectiveDepth=25 replicas=3", "2026-11-26T00:00:06Z poll=2 mode=DEGRADED state=SAFE_DEGRADED effectiveDepth=25 replicas=3", "2026-11-26T00:00:08Z poll=3 mode=DEGRADED state=SAFE_DEGRADED effectiveDepth=25 replicas=3", "2026-11-26T00:00:10Z poll=4 mode=DEGRADED state=SAFE_DEGRADED effectiveDepth=25 replicas=3", "2026-11-26T00:00:12Z poll=5 mode=DEGRADED state=SAFE_DEGRADED effectiveDepth=25 replicas=3" ]
 }

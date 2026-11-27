@@ -12,9 +12,9 @@
     "maxReplicas" : 5
   },
   "preconditions" : {
-    "minReplicas" : 1,
     "mode" : "NORMAL",
-    "initialQueueDepth" : 10
+    "initialQueueDepth" : 10,
+    "minReplicas" : 1
   },
   "faultInjection" : {
     "faultType" : "EXTENDED_DEPENDENCY_OUTAGE",
@@ -62,45 +62,45 @@
   },
   "passed" : true,
   "failureReason" : null,
-  "startedAt" : "2026-11-27T07:20:05.620295200Z",
-  "finishedAt" : "2026-11-27T07:20:05.630055600Z",
+  "startedAt" : "2026-11-27T07:46:13.875072600Z",
+  "finishedAt" : "2026-11-27T07:46:13.899369800Z",
   "durationMs" : 4000,
   "measurements" : [ {
-    "outagePoll" : 1,
-    "recommendedReplicas" : 1,
     "mode" : "DEGRADED",
     "safeToExposeMetric" : true,
-    "state" : "DEGRADED_STALE"
+    "state" : "DEGRADED_STALE",
+    "outagePoll" : 1,
+    "recommendedReplicas" : 1
   }, {
+    "mode" : "DEGRADED",
+    "safeToExposeMetric" : false,
+    "state" : "SAFE_DEGRADED",
     "outagePoll" : 2,
-    "recommendedReplicas" : 1,
+    "recommendedReplicas" : 1
+  }, {
     "mode" : "DEGRADED",
     "safeToExposeMetric" : false,
-    "state" : "SAFE_DEGRADED"
-  }, {
+    "state" : "SAFE_DEGRADED",
     "outagePoll" : 3,
-    "recommendedReplicas" : 1,
+    "recommendedReplicas" : 1
+  }, {
     "mode" : "DEGRADED",
     "safeToExposeMetric" : false,
-    "state" : "SAFE_DEGRADED"
-  }, {
+    "state" : "SAFE_DEGRADED",
     "outagePoll" : 4,
-    "recommendedReplicas" : 1,
+    "recommendedReplicas" : 1
+  }, {
     "mode" : "DEGRADED",
     "safeToExposeMetric" : false,
-    "state" : "SAFE_DEGRADED"
-  }, {
+    "state" : "SAFE_DEGRADED",
     "outagePoll" : 5,
-    "recommendedReplicas" : 1,
-    "mode" : "DEGRADED",
-    "safeToExposeMetric" : false,
-    "state" : "SAFE_DEGRADED"
+    "recommendedReplicas" : 1
   }, {
-    "outagePoll" : 6,
-    "recommendedReplicas" : 1,
     "mode" : "DEGRADED",
     "safeToExposeMetric" : false,
-    "state" : "SAFE_DEGRADED"
+    "state" : "SAFE_DEGRADED",
+    "outagePoll" : 6,
+    "recommendedReplicas" : 1
   } ],
   "logs" : [ "outagePoll=1 mode=DEGRADED state=DEGRADED_STALE recommendedReplicas=1", "outagePoll=2 mode=DEGRADED state=SAFE_DEGRADED recommendedReplicas=1", "outagePoll=3 mode=DEGRADED state=SAFE_DEGRADED recommendedReplicas=1", "outagePoll=4 mode=DEGRADED state=SAFE_DEGRADED recommendedReplicas=1", "outagePoll=5 mode=DEGRADED state=SAFE_DEGRADED recommendedReplicas=1", "outagePoll=6 mode=DEGRADED state=SAFE_DEGRADED recommendedReplicas=1" ]
 }

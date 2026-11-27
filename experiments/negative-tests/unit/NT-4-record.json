@@ -12,14 +12,14 @@
     "maxReplicas" : 5
   },
   "preconditions" : {
-    "totalDeliveries" : 36,
     "concurrentThreads" : 8,
-    "uniqueJobs" : 12
+    "uniqueJobs" : 12,
+    "totalDeliveries" : 36
   },
   "faultInjection" : {
     "faultType" : "CONCURRENT_DUPLICATE_AND_TIMEOUT_RETRY",
     "target" : "worker-execution-pipeline",
-    "injectedAt" : "2026-11-27T07:20:05.538500Z",
+    "injectedAt" : "2026-11-27T07:46:13.770108300Z",
     "parameters" : {
       "threads" : 8,
       "deliveriesPerJob" : 3
@@ -62,15 +62,15 @@
   },
   "passed" : true,
   "failureReason" : null,
-  "startedAt" : "2026-11-27T07:20:05.538500Z",
-  "finishedAt" : "2026-11-27T07:20:05.607738100Z",
+  "startedAt" : "2026-11-27T07:46:13.770108300Z",
+  "finishedAt" : "2026-11-27T07:46:13.860504200Z",
   "durationMs" : 250,
   "measurements" : [ {
-    "duplicatesBlocked" : 24,
     "totalConcurrentDeliveries" : 36,
     "uniqueCompleted" : 12,
     "duplicateExecutions" : 0,
-    "retriesHandled" : 2
+    "retriesHandled" : 2,
+    "duplicatesBlocked" : 24
   } ],
   "logs" : [ "Concurrent deliveries=36 uniqueCompleted=12 duplicatesBlocked=24 duplicateExecutions=0" ]
 }
