@@ -1,0 +1,49 @@
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+
+spring:
+  application:
+    name: worker-service
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 5s
+
+worker:
+  queue-key: ${REDIS_QUEUE_KEY:jobs}
+  dead-letter-queue-key: ${REDIS_DLQ_KEY:jobs:dlq}
+  processed-key-prefix: ${PROCESSED_KEY_PREFIX:jobs:processed:}
+  idempotency-ttl-seconds: ${IDEMPOTENCY_TTL_SECONDS:3600}
+  processing-delay-ms: ${PROCESSING_DELAY_MS:500}
+  job-timeout-ms: ${JOB_TIMEOUT_MS:5000}
+  max-retries: ${MAX_RETRIES:3}
+  concurrency: ${WORKER_CONCURRENCY:2}
+  poll-timeout-seconds: ${POLL_TIMEOUT_SECONDS:2}
+  reconnect-backoff-initial-ms: 1000
+  reconnect-backoff-max-ms: 10000
+  shutdown-await-ms: 15000
+  auto-start: ${WORKER_AUTO_START:true}
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSX} level=%-5level service=${spring.application.name} thread=%thread logger=%logger{36} mdc=%X %msg%n"
+  level:
+    com.eventdriven.workload.worker: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: always
+  health:
+    redis:
+      enabled: false

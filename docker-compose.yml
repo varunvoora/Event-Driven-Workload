@@ -1,0 +1,77 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: edw-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  workload-producer:
+    build:
+      context: .
+      dockerfile: ./workload-producer/Dockerfile
+    image: event-driven-workload/workload-producer:1.0
+    container_name: edw-workload-producer
+    ports:
+      - "8081:8080"
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_QUEUE_KEY=jobs
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  worker-service:
+    build:
+      context: .
+      dockerfile: ./worker-service/Dockerfile
+    image: event-driven-workload/worker-service:1.0
+    container_name: edw-worker-service
+    ports:
+      - "8084:8080"
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_QUEUE_KEY=jobs
+      - PROCESSING_DELAY_MS=500
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  metric-source:
+    build:
+      context: .
+      dockerfile: ./metric-source/Dockerfile
+    image: event-driven-workload/metric-source:1.0
+    container_name: edw-metric-source
+    ports:
+      - "8082:8080"
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_QUEUE_KEY=jobs
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  metric-reliability-adapter:
+    build:
+      context: .
+      dockerfile: ./metric-reliability-adapter/Dockerfile
+    image: event-driven-workload/metric-reliability-adapter:1.0
+    container_name: edw-metric-reliability-adapter
+    ports:
+      - "8083:8080"
+    environment:
+      - METRIC_SOURCE_URL=http://metric-source:8080/metrics/queue-depth
+      - POLL_INTERVAL_MS=2000
+      - REQUEST_TIMEOUT_MS=1500
+      - PROPAGATE_OUTAGE_AS_HTTP503=true
+    depends_on:
+      metric-source:
+        condition: service_started

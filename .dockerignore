@@ -1,0 +1,9 @@
+**/.git
+**/target
+!**/target/*.jar
+.idea
+.vscode
+*.md
+k8s
+scripts
+docs

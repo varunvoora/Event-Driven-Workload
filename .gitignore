@@ -1,0 +1,34 @@
+# Maven / Java
+target/
+**/target/
+*.jar
+*.war
+*.ear
+*.class
+*.log
+!reports/**/*.log
+hs_err_pid*
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS / Misc
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Secrets & Credentials
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+credentials.json
+*secret*.json
+*secret*.yaml

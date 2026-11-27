@@ -1,0 +1,43 @@
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+
+spring:
+  application:
+    name: metric-reliability-adapter
+
+reliability:
+  adapter:
+    metric-source-url: ${METRIC_SOURCE_URL:http://localhost:8082/metrics/queue-depth}
+    metric-source-health-url: ${METRIC_SOURCE_HEALTH_URL:}
+    poll-interval-ms: ${POLL_INTERVAL_MS:2000}
+    request-timeout-ms: ${REQUEST_TIMEOUT_MS:1500}
+    scheduling-enabled: ${SCHEDULING_ENABLED:true}
+    propagate-outage-as-http503: ${PROPAGATE_OUTAGE_AS_HTTP503:true}
+    min-replicas: ${MIN_REPLICAS:1}
+    max-replicas: ${MAX_REPLICAS:5}
+    target-queue-per-replica: ${TARGET_QUEUE_PER_REPLICA:10}
+    failure-threshold: ${FAILURE_THRESHOLD:2}
+    stale-age-threshold-millis: ${STALE_AGE_THRESHOLD_MILLIS:10000}
+    false-zero-drop-threshold: ${FALSE_ZERO_DROP_THRESHOLD:5}
+    false-zero-confirmation-polls: ${FALSE_ZERO_CONFIRMATION_POLLS:15}
+    recovery-success-threshold: ${RECOVERY_SUCCESS_THRESHOLD:2}
+    safe-floor-queue-depth: ${SAFE_FLOOR_QUEUE_DEPTH:10}
+    max-audit-entries: ${MAX_AUDIT_ENTRIES:100}
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSX} level=%-5level service=${spring.application.name} thread=%thread logger=%logger{36} mdc=%X %msg%n"
+  level:
+    com.eventdriven.workload.adapter: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: always

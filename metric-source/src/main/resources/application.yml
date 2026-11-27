@@ -1,0 +1,38 @@
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+
+spring:
+  application:
+    name: metric-source
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 3s
+
+metric:
+  source:
+    queue-key: ${REDIS_QUEUE_KEY:jobs}
+    default-latency-ms: 0
+    default-stale-age-seconds: 60
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSX} level=%-5level service=${spring.application.name} thread=%thread logger=%logger{36} mdc=%X %msg%n"
+  level:
+    com.eventdriven.workload.metricsource: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: always
+  health:
+    redis:
+      enabled: false
